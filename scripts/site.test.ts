@@ -1,7 +1,7 @@
 import { beforeAll, expect, test } from 'bun:test';
 import { createServer } from 'vite';
 import { pages } from '../src/routes';
-import { businessSuite, projectPages } from '../src/projects';
+import { upcoming, projectPages } from '../src/projects';
 import { industries, services, solutions, technologies } from '../src/engineering-catalog';
 
 const base = '/site/';
@@ -50,6 +50,18 @@ test('project summaries have crawlable links, local artwork and metadata for the
     expect(await Bun.file('public/art/share-' + id + '.jpg').exists()).toBe(true);
     expect(await Bun.file('public/brands/' + id + '.svg').exists()).toBe(true);
   }
+});
+
+test('the homepage strip has one keyboard stop per project and a pause control', () => {
+  const strip = html('/').split('aria-label="Projects and products"')[1].split('</nav>')[0];
+  const [main,copy] = strip.split('<div class="project-row" aria-hidden="true">');
+  const urls = projectPages.map(item=>base+item.path.slice(1));
+  for (const row of [main,copy]) {
+    expect([...row.matchAll(/<a href="([^"]+)"/g)].map(result=>result[1])).toEqual(urls);
+  }
+  expect(main).not.toContain('tabindex="-1"');
+  expect(copy.match(/tabindex="-1"/gi)).toHaveLength(urls.length);
+  expect(strip).toContain('aria-label="Pause project scrolling"');
 });
 
 test('each static page includes a heading, the company CIN and a single Contact link in the header', () => {
@@ -107,15 +119,31 @@ test('the Engineering catalogue and legacy redirects share the same destinations
   }
 });
 
-test('Ventures lists all four upcoming products without links to unreleased sites', () => {
-  const suite = html('/ventures/').split('id="business-suite"')[1].split('</section>')[0];
-  expect(suite).toContain('Knoxpo Business Suite');
-  expect(businessSuite).toHaveLength(4);
-  for (const { id, title } of businessSuite) {
-    const listing = suite.split('id="'+id+'"')[1].split('</li>')[0];
-    expect(listing).toContain(title);
+test('upcoming products link directly to their own Ventures previews', async () => {
+  const ventures = html('/ventures/');
+  const listings = ventures.split('id="upcoming"')[1].split('</section>')[0];
+  expect(ventures).not.toContain('Knoxpo Business Suite');
+  for (const anchor of ['business-suite','finopsal','planner','e-contract','e-sign']) {
+    expect(listings).toContain('id="'+anchor+'"');
+  }
+  expect(upcoming.map(p=>p.title)).toEqual(['Knoxpo Finopser','Knoxpo Planner','Knoxpo eContract','Knoxpo eSign']);
+  for (const { id, title, path } of upcoming) {
+    const listing = listings.split('id="'+id+'"')[1].split('</li>')[0];
+    const url = base+path.slice(1);
+    expect(listing).toContain('href="'+url+'"');
     expect(listing).toContain('Early beta starting soon');
-    expect(listing).not.toContain('href=');
+    expect(listing).toContain(title);
+    const preview = html(path);
+    expect(preview).toContain('<h1>'+title+'</h1>');
+    expect(preview).toContain('Early beta starting soon');
+    expect(preview).toContain('Illustrative preview');
+    expect(preview).toContain('href="'+base+'ventures/"');
+    expect(preview).toContain('<link rel="canonical" href="'+origin+url+'">');
+    const data = JSON.parse(preview.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
+    expect(data.image).toBe(origin+base+'art/share-'+id+'.jpg');
+    expect(data.mainEntity).toBeUndefined();
+    expect(files.get('sitemap.xml')).toContain('<loc>'+origin+url+'</loc>');
+    expect(await Bun.file('public/art/share-'+id+'.jpg').exists()).toBe(true);
   }
 });
 

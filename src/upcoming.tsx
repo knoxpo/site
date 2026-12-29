@@ -1,10 +1,12 @@
 import { useId } from 'react';
-import { businessSuite } from './projects';
+import { ArrowRight } from 'lucide-react';
+import { href } from './routes';
+import { upcoming, type Upcoming } from './projects';
 
-type Product = typeof businessSuite[number]['id'];
+type Product = Upcoming['id'];
 
 // A set of desk objects, with shared paper, graphite and enamel finishes.
-function DeskObject({ product }: { product: Product }) {
+export function DeskObject({ product }: { product: Product }) {
   const prefix = useId();
   const paint = (key: string) => 'url(#'+prefix+key+')';
   return <svg viewBox="0 0 220 144" fill="none" aria-hidden>
@@ -20,8 +22,8 @@ function DeskObject({ product }: { product: Product }) {
         </linearGradient>
       )}
     </defs>
-    <g className="suite-object" strokeLinejoin="round" strokeLinecap="round">
-      {product==='finopsal' && <>
+    <g className="upcoming-object" strokeLinejoin="round" strokeLinecap="round">
+      {product==='finopser' && <>
         {[36,54,45,76].map((height,i)=>
           <g key={i} transform={'translate('+(57+i*26)+' '+(106-i*3)+')'}>
             <path d={'M-10 0v-'+height+'l20 5v'+height+'z'} fill={paint(i===3?'enamel':'ink')}/>
@@ -49,7 +51,7 @@ function DeskObject({ product }: { product: Product }) {
         <circle cx="40" cy="28" r="19" fill={paint('enamel')} stroke="white" strokeWidth="2"/>
         <path d="m31 28 6 6 12-14" stroke="white" strokeWidth="4"/>
       </g>}
-      {product==='e-contract' && <g transform="rotate(-9 105 72)">
+      {product==='econtract' && <g transform="rotate(-9 105 72)">
         <rect x="83" y="21" width="76" height="96" rx="5" transform="rotate(19 121 69)" fill={paint('enamel')}/>
         <rect x="74" y="24" width="76" height="96" rx="5" transform="rotate(8 112 72)" fill={paint('ink')}/>
         <rect x="65" y="21" width="76" height="96" rx="5" fill={paint('paper')} stroke="#c5c6ca"/>
@@ -59,7 +61,7 @@ function DeskObject({ product }: { product: Product }) {
         <circle cx="126" cy="94" r="18" fill={paint('enamel')} stroke="white" strokeWidth="1.6"/>
         <path d="m118 94 5 5 11-11" stroke="white" strokeWidth="3"/>
       </g>}
-      {product==='e-sign' && <>
+      {product==='esign' && <>
         <g transform="rotate(-7 110 91)">
           <rect x="43" y="67" width="128" height="49" rx="7" fill={paint('ink')}/>
           <rect x="43" y="63" width="128" height="49" rx="7" fill={paint('paper')} stroke="#b1b4b8"/>
@@ -78,15 +80,23 @@ function DeskObject({ product }: { product: Product }) {
   </svg>;
 }
 
-export function BusinessSuite() {
-  return <section className="frame division-section suite" id="business-suite" aria-labelledby="suite-title">
-    <p className="eyebrow"><span/>Upcoming products</p>
-    <h2 id="suite-title">Knoxpo Business Suite</h2>
+// Keep links shared from the previous Ventures search results working.
+const previousAnchors: Partial<Record<Product,string>> = {
+  finopser:'finopsal', econtract:'e-contract', esign:'e-sign',
+};
+
+export function UpcomingProducts({base}:{base:string}) {
+  return <section className="frame division-section upcoming" id="upcoming" aria-labelledby="upcoming-title">
+    {/* Preserve the previously published section link. */}
+    <span id="business-suite" aria-hidden/>
+    <h2 id="upcoming-title">Upcoming products</h2>
     <ul>
-      {businessSuite.map(product=><li id={product.id} key={product.id}>
-        <div><DeskObject product={product.id}/></div>
-        <h3>{product.title}</h3>
-        <p>Early beta starting soon</p>
+      {upcoming.map(product=><li id={product.id} key={product.id} data-product={product.id}>
+        <a id={previousAnchors[product.id]} href={href(base,product.path)}>
+          <div className="product-tile"><DeskObject product={product.id}/></div>
+          <h3>{product.title}<ArrowRight size={17} aria-hidden/></h3>
+          <p>Early beta starting soon</p>
+        </a>
       </li>)}
     </ul>
   </section>;

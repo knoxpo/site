@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ClipboardList, GitBranch, PackageOpen, ShoppingBag } from 'lucide-react';
 import { EngineeringCatalog } from './engineering';
-import { BusinessSuite } from './business-suite';
+import { UpcomingProducts } from './upcoming';
 import { DivisionArt } from './division-art';
 import { ProjectPlanner, VentureStory } from './labs';
 import { Portfolio } from './showcase';
@@ -26,9 +26,9 @@ const heroes = {
   ventures: {
     name: 'Knoxpo Ventures',
     heading: 'Products for the way businesses work',
-    lead: 'Bidancer helps buyers and suppliers find each other and compare offers. We’re also preparing four new tools for early beta as part of the Knoxpo Business Suite.',
+    lead: 'Bidancer helps buyers and suppliers find each other and compare offers. Explore our upcoming products for managing finances, planning projects, reviewing contracts and signing documents.',
     primary: ['Meet Bidancer',bidancer.path],
-    secondary: ['Business Suite','#business-suite'],
+    secondary: ['Upcoming products','#upcoming'],
   },
 } as const;
 
@@ -128,7 +128,7 @@ const tradeTools = [
 export function Ventures({base}:Props) {
   return <>
     <Hero base={base} kind="ventures"/>
-    <BusinessSuite/>
+    <UpcomingProducts base={base}/>
     <div className="feature-ink"><VentureStory base={base}/></div>
     <section className="frame division-section market-tools" id="marketplace">
       <p className="eyebrow"><span/>Inside the marketplace</p>

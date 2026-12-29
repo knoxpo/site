@@ -8,7 +8,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { externalLink, href, linkProps, pages } from './routes';
 import { contacts, launchArticle, publications, services } from './content';
-import { businessSuite, projectPages, researchProjects } from './projects';
+import { projectPages, researchProjects } from './projects';
 import { services as engineeringServices, solutions, technologies, industries } from './engineering-catalog';
 import { ProjectMark } from './brand';
 
@@ -24,10 +24,7 @@ const destinations = [
   { title: 'Services', text: engineeringServices.map(s=>s.title).join(' '), path: '/engineering/#services' },
   { title: 'Technologies', text: technologies.flatMap(t=>[t.title,...t.items]).join(' '), path: '/engineering/#technologies' },
   { title: 'Industries', text: industries.join(' '), path: '/engineering/#industries' },
-  { title: 'Knoxpo Business Suite', text: 'Ventures early beta', path: '/ventures/#business-suite' },
-  ...businessSuite.map(product=>({
-    title: product.title, text: product.category+' Knoxpo Business Suite', path: '/ventures/#'+product.id,
-  })),
+  { title: 'Upcoming products', text: 'Knoxpo Ventures early beta', path: '/ventures/#upcoming' },
 ];
 
 export function Search({base}:{base:string}) {

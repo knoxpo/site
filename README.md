@@ -16,7 +16,7 @@ Edit the homepage in `src/home.tsx`, the three division homepages in `src/divisi
 
 Project names, parent divisions, URLs and summaries live in `src/projects.ts`. Each entry is a static route with its own description, breadcrumb data and preview card. The page copy and documentation links live in `src/project-pages.tsx`. [Project marks](docs/project-marks.md) lists the original brand assets and their sources.
 
-The Engineering catalogue in `src/engineering-catalog.ts` supplies both the Engineering page and site search. The upcoming Knoxpo Business Suite products in `src/projects.ts` appear on Ventures and in search. They have no public product links during the pre-beta period.
+The Engineering catalogue in `src/engineering-catalog.ts` supplies both the Engineering page and site search. The four upcoming products in `src/projects.ts` have internal Ventures pages. Their illustrations in `src/upcoming.tsx` and sample interfaces in `src/product-preview.tsx` and `src/document-previews.tsx` are concepts for the site. They use fictional data and run entirely in the browser.
 
 ## GitHub Pages
 
@@ -39,11 +39,15 @@ The project uses shadcn/ui Base Nova components in `src/components/ui` with Base
 
 The icons in `src/motion-mark.tsx` share paths between static SVG and Lottie. The light SVG player loads on demand when a mark comes into view and motion is enabled.
 
-- Open the homepage, a project and a direct section link with motion enabled. The X and “Knowledge into power.” should appear before the page animations. A key press, tap or scroll dismisses the intro. Reduced motion skips it. Moving within the same page should keep the current section in view without replaying the intro.
+- Open any page in a fresh tab with motion enabled. The X and “Knowledge into power.” should appear once. A key press, tap or scroll dismisses the intro. Internal links, the logo, reloads and browser history should skip it. A direct section link or reduced motion also skips the intro for that visit.
+- The intro uses a per-tab session flag scoped to the site’s base path. If the browser blocks storage, navigation type and referrer still suppress replays on reloads, history and ordinary internal links.
+- In the footer, verify that the CIN appears in muted 12px text below the copyright.
 - Check that division and project headers show only their own navigation. Confirm the Company menu remains on corporate pages, the footer lists projects as text, and external project links open in new tabs.
-- Expand individual Engineering solutions and services, then use each list’s Expand all and Collapse all controls. Search for a technology and a Business Suite product and follow the results.
+- Expand individual Engineering solutions and services, then use each list’s Expand all and Collapse all controls. Search for a technology and an upcoming product and follow the results.
+- Open each upcoming product on Ventures. Change the month in Finopser, check off a task in Planner, compare the two proposal versions in eContract and toggle the sample signature in eSign.
 - On a phone, scroll down and open the menu. Check for one Contact action and one arrow per division. Close the menu and verify that the page keeps its position. Repeat in landscape and check that the last link is reachable.
-- Switch through the homepage divisions and the Bidancer sample conversation using touch and the keyboard. The content below each panel should stay still, and only the selected panel should accept focus.
+- On a phone, pause and resume the homepage project strip. Verify all four links are reachable by touch and keyboard. With reduced motion, all four should appear in a static grid.
+- Switch through the edge-to-edge homepage division tabs and the Bidancer sample conversation using touch and the keyboard. The content below each panel should stay still, and only the selected panel should accept focus.
 - Select an example in Engineering’s project planner. Start a brief and verify that Contact opens with the matching draft. Switch topics and back to check that edits survive.
 - Check both map queries against the displayed addresses. On Careers, check that the editor draws on first load and remains visible with reduced motion.
 - Open each project from Search. In Auris, wake the pump, put it to sleep and advance 10 ms to see the screen take over from the sensor. Increase the notebook quantity in JoinBud and check for ₹420, preview and reset the SQL in Unified DB, and try both supplier responses on Bidancer.

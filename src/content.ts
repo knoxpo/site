@@ -4,7 +4,7 @@ import relaunch from './content/one-knoxpo.md?raw';
 export const divisions = [
   { name: 'Research', path: '/research/', description: 'We study how embedded devices schedule work, how software reacts to change and how databases evolve. Our three research projects are Auris Micro OS, JoinBud and Unified DB.', cta: 'Explore research', icon: 'research' },
   { name: 'Engineering', path: '/engineering/', description: 'We build web and mobile applications for clients, connect existing business systems and help teams modernize software they already run.', cta: 'Explore engineering', icon: 'engineering' },
-  { name: 'Ventures', path: '/ventures/', description: 'We run Bidancer, a marketplace where buyers and suppliers exchange enquiries. We’re preparing four more products for early beta in the Knoxpo Business Suite.', cta: 'Explore ventures', icon: 'ventures' },
+  { name: 'Ventures', path: '/ventures/', description: 'We run Bidancer, a marketplace where buyers and suppliers exchange enquiries. Our next four products cover finance, project planning, contracts and signatures.', cta: 'Explore ventures', icon: 'ventures' },
 ] as const;
 
 export const publications = [

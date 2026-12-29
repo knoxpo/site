@@ -1,0 +1,111 @@
+.doc-preview {
+  --doc-line: #e3e5ed;
+  --doc-tint: color-mix(in srgb, var(--light) 18%, white);
+  --doc-pad: clamp(14px, 5.5cqi, 30px);
+  color: #212435;
+  font: 400 14px/1.5 var(--font-sans);
+  padding: 0 var(--doc-pad);
+}
+.doc-heading, .doc-actions, .doc-signer, .doc-edits dt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.doc-heading {padding-block: 23px 20px; border-bottom: 1px solid var(--doc-line)}
+.doc-signer strong {display: block; font-weight: 570}
+.doc-heading h2 {font: 570 clamp(18px, 4.4cqi, 22px)/1.25 var(--font-display); letter-spacing: -.035em}
+.doc-heading span, .doc-actions>span, .doc-signer div span {color: #606478}
+.doc-heading span {display: block; margin-top: 3px}
+.doc-edits dl {display: grid; gap: 22px; padding-block: 25px}
+.doc-edits dt {gap: 7px; font-weight: 550; color: var(--shade)}
+.doc-edits dd {margin-top: 5px; font-size: clamp(14px, 3.4cqi, 16px); line-height: 1.9; text-wrap: pretty}
+.doc-change {white-space: nowrap}
+.doc-edits :is(del, ins) {
+  display: inline-block;
+  border-radius: 4px;
+  padding-inline: .38em;
+  font-weight: 520;
+  line-height: 1.6;
+}
+.doc-edits del {color: #983747; background: #ffebee; text-decoration-thickness: 1.5px}
+.doc-edits ins {color: #14624a; background: #ddf7eb; text-underline-offset: .15em}
+.doc-actions {
+  padding-block: 18px;
+  justify-content: space-between;
+  border-top: 1px solid var(--doc-line);
+  gap: 8px;
+}
+.doc-actions button {
+  background: var(--shade);
+  color: white;
+  font: 500 14px/1.4 var(--font-sans);
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 10px;
+}
+.doc-actions button:hover {background: color-mix(in srgb, var(--shade) 85%, black)}
+.doc-actions button:focus-visible {outline: 2px solid var(--shade); outline-offset: 3px}
+.doc-signer {padding-block: 17px}
+.doc-signer>span {
+  background: var(--doc-tint);
+  border-radius: 50%;
+  color: var(--shade);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-weight: 550;
+}
+.doc-signature {color: var(--shade); height: auto}
+.doc-signer .doc-signature {margin-left: auto; width: min(32%, 134px)}
+.doc-field {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 124px;
+  margin-bottom: 20px;
+  border: 1px dashed var(--accent);
+  border-radius: 10px;
+  color: var(--shade);
+  background: var(--doc-tint);
+}
+.doc-field>span:first-child {position: absolute; left: 14px; top: 9px; font-weight: 500}
+.doc-line {position: absolute; inset-inline: 14px; bottom: 19px; border-top: 1px solid var(--light)}
+.doc-line::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  bottom: 6px;
+  background:
+    linear-gradient(45deg, transparent 43%, var(--accent) 44% 56%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, var(--accent) 44% 56%, transparent 57%);
+}
+.doc-field .doc-signature {width: min(74%, 208px); margin-top: 16px}
+@container (width < 490px) {
+  .doc-edits dd {min-height: 2lh}
+}
+@container (width < 400px) {
+  .doc-heading {padding-block: 18px}
+  .doc-heading svg {width: 40px; height: auto}
+  .doc-signer {gap: 8px}
+  .doc-edits :is(del, ins) {padding-inline: .28em}
+  .doc-actions button {padding-inline: 10px}
+}
+@container (width < 310px) {
+  .doc-actions>span {display: none}
+  .doc-actions button {width: 100%}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .doc-edits :is(del, ins) {animation: doc-highlight .3s ease-out}
+  @keyframes doc-highlight {from {transform: translateY(3px); opacity: .5}}
+  .doc-field .doc-signature path {stroke-dasharray: 1; animation: doc-write .35s ease-in-out both}
+  .doc-field .doc-signature path:nth-child(2) {animation-delay: .34s; animation-duration: .06s}
+  .doc-field .doc-signature path:nth-child(3) {animation-delay: .39s}
+  .doc-field .doc-signature path:nth-child(4) {animation-delay: .72s; animation-duration: .48s}
+  .doc-field .doc-signature path:nth-child(5) {animation-delay: 1.18s; animation-duration: .24s}
+  @keyframes doc-write {from {stroke-dashoffset: 1} to {stroke-dashoffset: 0}}
+}
+@media (prefers-reduced-motion: reduce) {
+  .doc-actions button {transition: none}
+}

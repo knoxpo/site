@@ -1,6 +1,6 @@
 // Render from the production preview after building. Rebuild to include the new images.
 import { join } from 'node:path';
-import { projectPages } from '../src/projects.ts';
+import { projectPages, upcoming } from '../src/projects.ts';
 const {chromium} = await import(process.env.PLAYWRIGHT_PATH || 'playwright-core');
 const base = process.argv[2] || 'http://localhost:4173/';
 const output = process.argv[3] || 'public/art';
@@ -75,6 +75,43 @@ try {
       const box = document.querySelector('.share-copy').getBoundingClientRect();
       if (box.right>590 || box.bottom>580) throw new Error('Check type fit: '+JSON.stringify(box));
     });
+    const filename = join(output,'share-'+id+'.jpg');
+    const img = await page.screenshot({path:filename,type:'jpeg',quality:93});
+    console.log(filename, img.length + ' bytes');
+  }
+  for (const {id,title,domain} of upcoming) {
+    const response = await page.goto(new URL('ventures/',base).href);
+    if (!response.ok()) throw new Error('Ventures returned '+response.status());
+    await page.evaluate(({id,title,domain})=>{
+      const tile = document.querySelector('#upcoming [data-product="'+id+'"] .product-tile');
+      const hero = document.createElement('div');
+      hero.className = 'preview-hero';
+      hero.dataset.product = id;
+      const parent = document.createElement('div');
+      parent.className = 'share-parent';
+      const label = document.createElement('span');
+      label.textContent = 'Ventures';
+      parent.append(document.querySelector('header .wordmark img').cloneNode(),label);
+      const copy = document.createElement('div');
+      copy.className = 'share-copy';
+      const heading = document.createElement('h1');
+      const category = document.createElement('p');
+      const status = document.createElement('strong');
+      heading.textContent = title;
+      category.textContent = domain;
+      status.textContent = 'Early beta starting soon';
+      copy.append(category, heading, status);
+      hero.append(parent,copy,tile.querySelector('svg'));
+      document.body.replaceChildren(hero);
+    },{id,title,domain});
+    await page.addStyleTag({content:cardCSS+`
+      .preview-hero {height:100%}
+      .preview-hero>svg {width:540px;position:absolute;top:134px;right:0}
+      .preview-hero h1 {font-size:64px;margin:14px 0 28px}
+      .preview-hero p {font:22px var(--font-mono);text-transform:uppercase;color:var(--color-graphite)}
+      .preview-hero strong {font:500 31px var(--font-sans);color:var(--shade)}
+    `});
+    await page.evaluate(async()=>{await document.fonts.ready;await document.querySelector('img').decode()});
     const filename = join(output,'share-'+id+'.jpg');
     const img = await page.screenshot({path:filename,type:'jpeg',quality:93});
     console.log(filename, img.length + ' bytes');

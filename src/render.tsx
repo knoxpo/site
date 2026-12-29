@@ -2,7 +2,7 @@ import { renderToString } from 'react-dom/server';
 import { renderSite } from './site';
 import { findPage, href, legacy, pages } from './routes';
 import type { Page } from './routes';
-import type { Project } from './projects';
+import type { Project, Upcoming } from './projects';
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (char) => ({
@@ -10,18 +10,18 @@ function escapeHtml(value: string) {
   }[char] ?? char));
 }
 
-function projectMetadata(project: Project, root: string, image: string) {
+function projectMetadata(project: Project | Upcoming, root: string, image: string) {
   const url = href(root, project.path);
   const data = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     url, name: project.title, description: project.description, image,
-    mainEntity: {
+    mainEntity: 'url' in project ? {
       ...('repository' in project
         ? { '@type': 'SoftwareSourceCode', codeRepository: project.repository }
         : { '@type': 'WebSite' }),
       name: project.title, url: project.url,
-    },
+    } : undefined,
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [

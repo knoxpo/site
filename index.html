@@ -5,8 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Knoxpo</title>
   <script>
+    function firstArrival() {
+      // Mark the first page even if reduced motion or a section link skips the intro.
+      const key = 'knoxpo:visited:%BASE_URL%';
+      try {
+        if (sessionStorage.getItem(key)) return false;
+        sessionStorage.setItem(key, '1');
+      } catch {
+        // Some browsers block storage. Navigation timing and referrer still work.
+      }
+      const navigation = performance.getEntriesByType('navigation')[0];
+      return (!navigation || navigation.type === 'navigate')
+        && !location.hash
+        && !document.referrer.startsWith(location.origin + '%BASE_URL%');
+    }
+
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-    if (motion.matches) {
+    if (firstArrival() && motion.matches) {
       const events = new AbortController();
       const options = { signal: events.signal };
       let fallback;
@@ -17,7 +32,7 @@
         document.dispatchEvent(new Event('knoxpo:ready'));
       };
       document.documentElement.classList.add('opening-active');
-      for (const event of ['keydown', 'pointerdown', 'wheel', 'touchstart', 'pagehide']) {
+      for (const event of ['keydown', 'pointerdown', 'wheel', 'touchstart', 'pagehide', 'hashchange']) {
         window.addEventListener(event, finish, { passive: true, signal: events.signal });
       }
       motion.addEventListener('change', finish, options);

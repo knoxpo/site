@@ -1,11 +1,11 @@
 import { createRouteMatcher, defineRoutes, RouteError } from '@joinbud/router';
-import { projectPages } from './projects';
+import { projectPages, upcoming } from './projects';
 
 export const sections = [
   { id: 'home', path: '/', title: 'Knowledge into power.', label: 'Home', description: 'Knoxpo researches computing systems, builds software for clients and develops products for businesses.' },
   { id: 'research', path: '/research/', title: 'Knoxpo Research', label: 'Research', description: 'Explore embedded systems, reactive software and database tools through Auris Micro OS, JoinBud and Unified DB.' },
   { id: 'engineering', path: '/engineering/', title: 'Knoxpo Engineering', label: 'Engineering', description: 'Explore Knoxpo’s software solutions, engineering services, technologies and industries, then plan a first release with our team.' },
-  { id: 'ventures', path: '/ventures/', title: 'Knoxpo Ventures', label: 'Ventures', description: 'Explore Bidancer, our B2B marketplace, and the four upcoming products in the Knoxpo Business Suite.' },
+  { id: 'ventures', path: '/ventures/', title: 'Knoxpo Ventures', label: 'Ventures', description: 'Explore Bidancer and preview four upcoming products from Knoxpo Ventures for finance, planning, contracts and signatures.' },
   { id: 'publications', path: '/publications/', title: 'Inside the work.', label: 'Publications', description: 'Read the decisions behind JoinBud, inspect measurements from Auris and see how we interpret a test result.' },
   { id: 'about', path: '/about/', title: 'Where Knoxpo began.', label: 'About', description: 'We started by building software for clients. Today we also investigate the systems underneath that software and run a business platform of our own.' },
   { id: 'contact', path: '/contact/', title: 'Contact Knoxpo', label: 'Contact', description: 'Reach our teams in Surat and Mumbai about a software project, a research question, a partnership or a career at Knoxpo.' },
@@ -25,7 +25,7 @@ const policies = [
   { id: 'terms-and-conditions', path: '/terms-and-conditions/', title: 'Terms & Conditions', label: 'Knoxpo', description: 'Knoxpo’s terms and conditions.' },
 ] as const;
 
-export const pages = [...sections, ...articles, ...projectPages, ...policies];
+export const pages = [...sections, ...articles, ...projectPages, ...upcoming, ...policies];
 export type Page = (typeof pages)[number];
 
 export const legacy = {

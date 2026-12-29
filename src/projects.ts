@@ -34,13 +34,19 @@ export const bidancer = {
 } as const;
 
 export const researchProjects = [auris, joinbud, unified] as const;
-// Upcoming products have no public sites or sign-ups yet.
-export const businessSuite = [
-  { id: 'finopsal', title: 'FinOpsal', category: 'Financial operations' },
-  { id: 'planner', title: 'Knoxpo Planner', category: 'Project planning' },
-  { id: 'e-contract', title: 'Knoxpo e-contract', category: 'Digital contracts' },
-  { id: 'e-sign', title: 'Knoxpo e-sign', category: 'Electronic signatures' },
+// These are Knoxpo preview pages. The products have no public app URLs yet.
+const preview = { label:'Ventures', division:'ventures', preview:true } as const;
+export const upcoming = [
+  { ...preview, id:'finopser', title:'Knoxpo Finopser', path:'/ventures/finopser/', domain:'Financial operations',
+    description:'Explore a sample monthly spending report in this preview of Knoxpo Finopser. Early beta starting soon.' },
+  { ...preview, id:'planner', title:'Knoxpo Planner', path:'/ventures/planner/', domain:'Project planning',
+    description:'Preview a project plan with tasks, owners and progress in Knoxpo Planner. Early beta starting soon.' },
+  { ...preview, id:'econtract', title:'Knoxpo eContract', path:'/ventures/econtract/', domain:'Digital contracts',
+    description:'Compare two versions of a sample proposal in this preview of Knoxpo eContract. Early beta starting soon.' },
+  { ...preview, id:'esign', title:'Knoxpo eSign', path:'/ventures/esign/', domain:'Electronic signatures',
+    description:'See a sample document before and after a signature in this preview of Knoxpo eSign. Early beta starting soon.' },
 ] as const;
+export type Upcoming = typeof upcoming[number];
 export const projectPages = [...researchProjects, bidancer] as const;
 export type Project = typeof projectPages[number];
 export type ProjectId = Project['id'];

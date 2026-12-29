@@ -6,7 +6,7 @@ Knoxpo Research develops technologies for embedded computing, developer infrastr
 
 [Knoxpo Engineering](/engineering/) works with clients on software products, architecture, and technical delivery. Existing and prospective clients can [contact the engineering team](/contact/#engineering) to discuss their work.
 
-[Knoxpo Ventures](/ventures/) develops commercial products. [Bidancer](/ventures/bidancer/) connects verified buyers and suppliers. Four more products are preparing for early beta under the [Knoxpo Business Suite](/ventures/#business-suite).
+[Knoxpo Ventures](/ventures/) develops commercial products. [Bidancer](/ventures/bidancer/) connects verified buyers and suppliers. Our [upcoming products](/ventures/#upcoming) include [Knoxpo Finopser](/ventures/finopser/), [Knoxpo Planner](/ventures/planner/), [Knoxpo eContract](/ventures/econtract/) and [Knoxpo eSign](/ventures/esign/).
 
 ## Follow the work
 

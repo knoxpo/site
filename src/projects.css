@@ -14,15 +14,26 @@
 .venture-story h2 a {display:inline-block;padding-block:8px;vertical-align:middle}
 .venture-story .bidancer-wordmark {width:204px}
 
-.project-directory,.project-others {
+.project-directory {border-top:1px solid var(--line)}
+.project-directory .rail-toggle {display:none}
+.project-directory .project-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.project-directory .project-row[aria-hidden] {display:none}
+.project-directory a {
+  display:flex;align-items:center;justify-content:center;gap:10px;position:relative;
+  min-height:60px;--mark:25px;font:550 17px/1.2 var(--font-display);letter-spacing:-.03em;
+}
+.project-directory a:focus-visible {outline-offset:-4px}
+.project-directory a+a::before {
+  content:'';position:absolute;left:0;width:1px;height:24px;background:var(--line);
+}
+.project-others {
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
   padding-block:26px;border-top:1px solid var(--line)
 }
-.project-directory a,.project-others a {
+.project-others a {
   display:flex;align-items:center;justify-content:center;gap:14px;min-height:54px;
   font:550 clamp(18px,1.5vw,21px)/1.2 var(--font-display);letter-spacing:-.035em;
 }
-.project-directory a+a {border-left:1px solid var(--line)}
 .project-directory a svg,.project-others a svg {color:var(--color-graphite);flex:none}
 :is(.project-others,.project-directory) a:is(:hover,:focus-visible) {color:var(--color-link)}
 .project-others {margin-bottom:24px}
@@ -103,14 +114,48 @@
   @keyframes bd-check {from{stroke-dashoffset:1}}
 }
 @media(max-width:970px) {
-  .project-directory a,.project-others a {gap:9px;--mark:26px;font-size:17px}
+  .project-others a {gap:9px;--mark:26px;font-size:17px}
   .project-hero .frame {grid-template-columns:1.07fr 1fr;gap:1%}
+  .project-directory a {gap:8px;--mark:23px;font-size:16px}
   .project-directory a svg {display:none}
 }
 @media(max-width:760px) {
-  .project-directory {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding-block:16px}
-  .project-directory a {justify-content:start}
-  .project-directory a+a {border:none}
+  .project-directory {display:flex;align-items:center;width:100%}
+  .project-window {
+    flex:1;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;
+  }
+  .project-window::-webkit-scrollbar {display:none}
+  /* Keep native swiping independent of the loop, even at the end of the scroll range. */
+  .project-directory .project-rail {position:relative;width:max-content;min-width:100%;overflow:clip}
+  .project-directory .project-row {display:flex}
+  .project-directory a {flex:1 0 auto;min-height:56px;padding-inline:clamp(16px,5vw,32px)}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference) and (scripting:enabled) {
+  .project-directory .rail-toggle {
+    display:grid;place-items:center;width:44px;height:44px;cursor:pointer;outline-offset:-3px;
+    color:var(--color-graphite);border-left:1px solid var(--line);
+  }
+  .project-directory:not(:has(a:focus-visible)) {
+    .project-window {mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}
+    .project-row[aria-hidden] {display:flex;position:absolute;top:0;left:100%;width:100%}
+    .project-row {animation:project-flow 24s linear infinite}
+    &[data-paused=true] .project-row,.project-window:active .project-row {animation-play-state:paused}
+    .project-row a:last-child::after {
+      content:'';position:absolute;right:0;width:1px;height:24px;background:var(--line);
+    }
+  }
+  @keyframes project-flow {to {transform:translateX(-100%)}}
+}
+@media(max-width:760px) and (hover:hover) {
+  .project-directory:not(:has(a:focus-visible)) .project-window:hover .project-row {animation-play-state:paused}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce), (max-width:760px) and (scripting:none) {
+  .project-directory .project-rail {width:100%}
+  .project-directory .project-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-directory a {min-height:48px;padding-inline:4px;gap:6px;font-size:14px;--mark:21px}
+  .project-directory a:nth-child(odd)::before {display:none}
+}
+@media(max-width:760px) {
   .project-hero .frame {grid-template-columns:minmax(0,1fr);padding-block:24px;gap:18px}
   .project-hero {background:radial-gradient(ellipse 75% 32% at 65% 81%,var(--tint),transparent),#fcfbf9}
   .project-hero::before {mask-image:radial-gradient(ellipse 55% 34% at 55% 78%,#000,transparent)}
@@ -132,7 +177,6 @@
   .project-guides {gap:16px}
 }
 @media(max-width:410px) {
-  .project-directory a {font-size:15px;--mark:24px}
   .project-hero .actions {align-items:flex-start;flex-direction:column}
   .project-hero .actions a {min-height:44px}
 }

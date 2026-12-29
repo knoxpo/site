@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
 import { Study } from './assembly';
 import { divisions } from './content';
@@ -7,23 +8,39 @@ import { projectPages, researchProjects } from './projects';
 import { ProjectMark } from './brand';
 
 export function ProjectDirectory({base}:{base:string}) {
-  return <nav className="frame project-directory" aria-label="Projects and products">
-    {projectPages.map(project=><a key={project.id} href={href(base,project.path)}>
-      <ProjectMark base={base} id={project.id}/>{project.title}<ArrowRight size={16} aria-hidden/>
-    </a>)}
+  const [paused,setPaused] = useState(false);
+  const Control = paused ? Play : Pause;
+  return <nav className="frame project-directory" aria-label="Projects and products" data-paused={paused}
+    onFocus={event=>{
+      if (event.target.matches('a:focus-visible')) event.target.scrollIntoView({inline:'nearest',block:'nearest'});
+    }}>
+    <div className="project-window">
+      <div className="project-rail">
+        {['original','copy'].map(row=><div key={row} className="project-row" aria-hidden={row==='copy' || undefined}>
+          {projectPages.map(project=><a key={project.id} href={href(base,project.path)}
+            tabIndex={row==='copy' ? -1 : undefined}>
+            <ProjectMark base={base} id={project.id}/>{project.title}<ArrowRight size={16} aria-hidden/>
+          </a>)}
+        </div>)}
+      </div>
+    </div>
+    <button type="button" className="rail-toggle" onClick={()=>setPaused(value=>!value)}
+      aria-label={paused?'Resume project scrolling':'Pause project scrolling'}>
+      <Control size={15} aria-hidden/>
+    </button>
   </nav>;
 }
 
 const highlights = [
   [['All projects','/research/#projects'],['Publications','/publications/']],
   [['Services','/engineering/#services'],['How we work','/engineering/#process']],
-  [['Meet Bidancer','/ventures/bidancer/'],['Business Suite','/ventures/#business-suite']],
+  [['Meet Bidancer','/ventures/bidancer/'],['Upcoming products','/ventures/#upcoming']],
 ];
 
 export function Showcase({base}:{base:string}) {
   return <section id="work" className="divisions">
     <Tabs defaultValue="research" className="frame stacked-tabs">
-      <TabsList aria-label="Knoxpo divisions">
+      <TabsList aria-label="Knoxpo divisions" activateOnFocus>
         {divisions.map(item=><TabsTrigger value={item.icon} key={item.icon}>
           <span>Knoxpo </span>{item.name}
         </TabsTrigger>)}

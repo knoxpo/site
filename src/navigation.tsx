@@ -1,7 +1,7 @@
 import { useLayoutEffect, useEffect, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Blocks, Building2, ChevronDown, FileText, GitBranch, Handshake, Layers, PanelsTopLeft, Users, Workflow, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BookOpen, ChartColumn, CalendarDays, Files, PenLine, Building2, ChevronDown, FileText, GitBranch, Handshake, Layers, PanelsTopLeft, Users, Workflow, type LucideIcon } from 'lucide-react';
 import { href } from './routes';
-import { auris, bidancer, joinbud, unified, type Project } from './projects';
+import { auris, bidancer, joinbud, unified, upcoming, type Project } from './projects';
 import { ProjectMark } from './brand';
 
 type Entry = [LucideIcon | Project,string,string,string];
@@ -20,10 +20,12 @@ const engineering:Group = {label:'Engineering',path:'/engineering/',items:[
   [Layers,'Technologies','Browse our tools, frameworks and platforms.','/engineering/#technologies'],
   [Building2,'Industries','See the sectors we work in.','/engineering/#industries'],
 ]};
+const previewIcons = {finopser:ChartColumn,planner:CalendarDays,econtract:Files,esign:PenLine};
 const ventures:Group = {label:'Ventures',path:'/ventures/',items:[
   projectLink(bidancer,'Meet verified buyers and suppliers.'),
-  [Blocks,'Knoxpo Business Suite','Four upcoming products. Early beta starting soon.','/ventures/#business-suite'],
-  [Handshake,'Partnerships','Discuss a commercial collaboration.','/partnerships/'],
+  ...upcoming.map(({id,title,domain,path}):Entry => [
+    previewIcons[id], title, domain+' · Early beta soon', path,
+  ]),
 ]};
 const company:Group = {label:'Company',path:'/about/',items:[
   [FileText,'Insights','Company news and updates.','/insights/'],

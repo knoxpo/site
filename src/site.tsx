@@ -52,7 +52,7 @@ function Navigation({ base, page }: SiteProps) {
   const local = {
     research: [['Projects','/research/#projects'],['Publications','/publications/'],['Open source','/open-source/']],
     engineering: [['Solutions','/engineering/#solutions'],['Services','/engineering/#services'],['Technologies','/engineering/#technologies'],['Industries','/engineering/#industries'],['Project planner','/engineering/#capabilities']],
-    ventures: [['Bidancer',bidancer.path],['Business Suite','/ventures/#business-suite'],['Partnerships','/partnerships/']],
+    ventures: [['Bidancer',bidancer.path],['Upcoming products','/ventures/#upcoming'],['Partnerships','/partnerships/']],
   };
   const contact = division && division.icon !== 'engineering' ? '/contact/#'+(division.icon==='ventures'?'partnerships':division.icon) : '/contact/';
   useEffect(() => {
@@ -272,6 +272,11 @@ async function pageContent({ base, page }: SiteProps) {
     <p className="lede">This link may have changed.</p>
     <Link to="/" className="button">Back to Knoxpo <Arrow /></Link>
   </section>;
+
+  if ('preview' in page) {
+    const { ProductPreview } = await import('./product-preview');
+    return <ProductPreview product={page} base={base}/>;
+  }
 
   switch (page.id) {
     case 'home':
