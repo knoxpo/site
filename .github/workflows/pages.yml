@@ -29,13 +29,13 @@ jobs:
       - name: Read Pages settings
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6.0.0
       - name: Build static site
         env:
           SITE_BASE: ${{ steps.pages.outputs.base_path && format('{0}/', steps.pages.outputs.base_path) || (github.event_name == 'pull_request' && '/site/') || '/' }}
           SITE_ORIGIN: ${{ steps.pages.outputs.origin || 'https://knoxpo.github.io' }}
         run: bun run build
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5.0.1
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
@@ -53,4 +53,4 @@ jobs:
     steps:
       - name: Deploy to Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1

@@ -21,5 +21,9 @@ The Website workflow validates and builds pull requests. It deploys pushes to `m
 ## Assets and dependencies
 
 - `public/knoxpo.png` is the original light-background wordmark from the previous corporate website.
-- `public/art/planes-*.webp` are responsive exports of an original ImageGen illustration. The prompt called for intersecting, precision-machined graphite planes and a single orange seam in a dark architectural study.
+- `public/art/planes-*.webp` are responsive exports of an original ImageGen illustration. The built-in ImageGen [prompt](#hero-artwork-prompt) is recorded below.
 - The Delta packages in `vendor/` are unchanged packages built from [JoinBud commit 5927b07](https://github.com/knoxpo/joinbud/tree/5927b070a5221adf0197d61ec6850ac5672b836e). They include their upstream licenses. Use the registry packages when both start publishing compatible versions.
+
+### Hero artwork prompt
+
+> Use case: stylized-concept. Asset type: finished corporate website hero artwork, landscape 3:2. Create a high-end macro architectural study of two intersecting arrays of thin precision-machined carbon and graphite planes, overlapping across the image and converging into a single strong diagonal from lower left to upper right. Along the intersection a single sharp luminous signal-orange (#FF6B1E) seam, no other colored light. A deep near-black background. Fine parallel linework, tactile satin black metal, restrained edge lighting, quiet shadows, very slight warm ambient reflection, exceptional geometric clarity. Strong legibility at thumbnail scale with full-bleed cropping, no text, typography, branding, logos, product, circuit board, landscape, frames, or UI. Sophisticated black architectural photography meets a precision industrial design rendering.
