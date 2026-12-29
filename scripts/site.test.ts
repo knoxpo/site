@@ -1,7 +1,8 @@
 import { beforeAll, expect, test } from 'bun:test';
 import { createServer } from 'vite';
 import { pages } from '../src/routes';
-import { projectPages } from '../src/projects';
+import { businessSuite, projectPages } from '../src/projects';
+import { industries, services, solutions, technologies } from '../src/engineering-catalog';
 
 const base = '/site/';
 const origin = 'https://knoxpo.github.io';
@@ -59,6 +60,74 @@ test('each static page includes a heading, the company CIN and a single Contact 
     const header = source.match(/<header\b.*?<\/header>/s)?.[0];
     expect(header?.match(/href="\/site\/contact\//g)?.length, path).toBe(1);
   }
+});
+
+test('all pages share the opening and text-only footer while division menus stay local', () => {
+  for (const { path } of pages) {
+    const source = html(path);
+    const header = source.match(/<header\b.*?<\/header>/s)![0];
+    const footer = source.match(/<footer\b.*?<\/footer>/s)![0];
+    const isDivision = /^\/(research|engineering|ventures)\//.test(path);
+    expect(source.match(/class="opening"/g), path).toHaveLength(1);
+    expect(header, path).not.toContain('All Knoxpo');
+    expect(header.includes('aria-label="Company menu"'), path).toBe(!isDivision);
+    expect(header.includes('class="local-menu"'), path).toBe(isDivision);
+    expect(footer, path).not.toContain('project-mark');
+    for (const project of projectPages) expect(footer).toContain('>'+project.title+'</a>');
+  }
+});
+
+test('external sites open separately and internal links keep the current tab', () => {
+  for (const { path } of pages) {
+    for (const [tag, link] of html(path).matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)) {
+      if (/^https?:\/\//.test(link)) {
+        expect(tag, link).toContain('target="_blank"');
+        expect(tag, link).toContain('rel="noopener noreferrer"');
+      } else {
+        expect(tag, link).not.toContain('target="_blank"');
+      }
+    }
+  }
+});
+
+test('the Engineering catalogue and legacy redirects share the same destinations', () => {
+  const engineering = html('/engineering/');
+  const groups = {
+    solutions: solutions.map(item => item.title),
+    services: services.map(item => item.title),
+    technologies: technologies.flatMap(group => group.items),
+    industries,
+  };
+  for (const [section, entries] of Object.entries(groups)) {
+    const target = base+'engineering/#'+section;
+    expect(files.get(section+'/index.html')).toContain('url='+target);
+    expect(engineering).toContain('href="'+target+'"');
+    const body = engineering.split('<section id="'+section+'"')[1].split('</section>')[0];
+    for (const name of entries) expect(body).toContain(name);
+  }
+});
+
+test('Ventures lists all four upcoming products without links to unreleased sites', () => {
+  const suite = html('/ventures/').split('id="business-suite"')[1].split('</section>')[0];
+  expect(suite).toContain('Knoxpo Business Suite');
+  expect(businessSuite).toHaveLength(4);
+  for (const { id, title } of businessSuite) {
+    const listing = suite.split('id="'+id+'"')[1].split('</li>')[0];
+    expect(listing).toContain(title);
+    expect(listing).toContain('Early beta starting soon');
+    expect(listing).not.toContain('href=');
+  }
+});
+
+test('Contact offers an accessible topic picker and Auris opens with the scheduler', () => {
+  const trigger = html('/contact/').match(/<button\b[^>]*id="inquiry-topic"[^>]*>/)?.[0];
+  expect(trigger).toContain('role="combobox"');
+  expect(trigger).toContain('data-slot="select-trigger"');
+  const auris = html('/research/auris-micro-os/');
+  expect(auris).toContain('id="scheduler"');
+  expect(auris).toContain('aria-label="Wake Pump"');
+  expect(auris).not.toContain('device-toggle');
+  expect(html('/research/')).not.toContain('boot-preview');
 });
 
 test('visitor addresses and map queries use the same locations', () => {

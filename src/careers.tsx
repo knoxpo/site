@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 import type { AnimationItem } from 'lottie-web';
+import { observeAfterOpening } from './opening';
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Cpu, GitBranch, Mail, MessagesSquare } from 'lucide-react';
 import { contacts } from './content';
 import { auris, joinbud } from './projects';
-import { href } from './routes';
+import { href, linkProps } from './routes';
 
 // Each editor stroke has the same position in Lottie and the static SVG.
 const code = [
@@ -73,12 +74,12 @@ function Editor() {
       visible = entry.isIntersecting;
       sync();
     });
-    observer.observe(node);
+    const stopObserving = observeAfterOpening(observer, node);
     reduce.addEventListener('change', sync);
     desk.addEventListener('pointerenter', play);
     return () => {
       disposed = true;
-      observer.disconnect();
+      stopObserving();
       desk.removeEventListener('pointerenter', play);
       reduce.removeEventListener('change', sync);
       player?.destroy();
@@ -232,9 +233,9 @@ function Keycaps() {
 
 const examples = [
   {
-    icon: Cpu, title: 'Recovering from a power cut',
-    copy: 'A device loses power halfway through a firmware update. Try the Auris Micro OS simulation and see which version starts when power returns.',
-    action: 'Try the recovery demo', url: auris.path + '#recovery',
+    icon: Cpu, title: 'Scheduling work on a device',
+    copy: 'A pump needs to start while a device is updating its screen. See how the Auris Micro OS scheduler decides which task gets the processor.',
+    action: 'Try the scheduler', url: auris.path + '#scheduler',
   },
   {
     icon: GitBranch, title: 'Following a change through an app',
@@ -282,7 +283,7 @@ export function Careers({ base }: { base: string }) {
           {examples.map(({icon: Icon, title, copy, action, url}) => {
             const Arrow = url.startsWith('/') ? ArrowRight : ArrowUpRight;
             return <li key={title}>
-              <a href={href(base, url)}>
+              <a {...linkProps(base, url)}>
                 <Icon size={23} strokeWidth={1.6} aria-hidden/>
                 <div>
                   <h3>{title}</h3>

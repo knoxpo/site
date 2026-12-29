@@ -1,5 +1,5 @@
 import { useLayoutEffect, useEffect, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, BriefcaseBusiness, Building2, ChevronDown, FileText, GitBranch, Handshake, Layers, Microscope, Package, PanelsTopLeft, Users, Workflow, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BookOpen, Blocks, Building2, ChevronDown, FileText, GitBranch, Handshake, Layers, PanelsTopLeft, Users, Workflow, type LucideIcon } from 'lucide-react';
 import { href } from './routes';
 import { auris, bidancer, joinbud, unified, type Project } from './projects';
 import { ProjectMark } from './brand';
@@ -10,21 +10,22 @@ function projectLink(project: Project, detail: string): Entry {
 }
 type Group = { label:string; path:string; items:Entry[] };
 const research:Group = {label:'Research',path:'/research/',items:[
-  projectLink(auris,'Explore embedded systems and firmware recovery.'),
+  projectLink(auris,'See how a real-time system schedules work.'),
   projectLink(joinbud,'Build web and desktop apps with TypeScript.'),
   projectLink(unified,'Plan changes for PostgreSQL and Redis.'),
 ]};
 const engineering:Group = {label:'Engineering',path:'/engineering/',items:[
-  [PanelsTopLeft,'Product development','Design and build web and mobile apps.','/engineering/#product-engineering'],
-  [Layers,'Architecture','Review an existing system and plan changes.','/engineering/#architecture'],
-  [Workflow,'Integration','Connect enterprise software and data.','/engineering/#enterprise'],
+  [PanelsTopLeft,'Solutions','Explore the software we build.','/engineering/#solutions'],
+  [Workflow,'Services','From product design to testing and delivery.','/engineering/#services'],
+  [Layers,'Technologies','Browse our tools, frameworks and platforms.','/engineering/#technologies'],
+  [Building2,'Industries','See the sectors we work in.','/engineering/#industries'],
 ]};
 const ventures:Group = {label:'Ventures',path:'/ventures/',items:[
   projectLink(bidancer,'Meet verified buyers and suppliers.'),
+  [Blocks,'Knoxpo Business Suite','Four upcoming products. Early beta starting soon.','/ventures/#business-suite'],
   [Handshake,'Partnerships','Discuss a commercial collaboration.','/partnerships/'],
 ]};
 const company:Group = {label:'Company',path:'/about/',items:[
-  [Building2,'About Knoxpo','Our origins and how the divisions work together.','/about/'],
   [FileText,'Insights','Company news and updates.','/insights/'],
   [Users,'Careers','See how to work with us.','/careers/'],
   [Handshake,'Partnerships','Explore ways to collaborate.','/partnerships/'],
@@ -33,12 +34,7 @@ const resources:Group = {label:'Resources',path:'/publications/',items:[
   [BookOpen,'Publications','Research notes, tests and design decisions.','/publications/'],
   [GitBranch,'Open source','Browse projects and contribution guides.','/open-source/'],
 ]};
-const all:Group = {label:'All Knoxpo',path:'/',items:[
-  [Microscope,'Knoxpo Research','Computing systems and developer tools.',research.path],
-  [BriefcaseBusiness,'Knoxpo Engineering','Software development for clients.',engineering.path],
-  [Package,'Knoxpo Ventures','Products built and operated by Knoxpo.',ventures.path],
-  [Building2,'Company','Learn about Knoxpo’s origins.',company.path],
-]};
+const corporateGroups = [research,engineering,ventures,resources,company];
 
 function highlight(tile:HTMLElement) {
   const menu=tile.parentElement!;
@@ -47,12 +43,12 @@ function highlight(tile:HTMLElement) {
   menu.dataset.tracking='true';
 }
 
-export function DesktopNav({base,division,local}:{base:string;division?:string;local:string[][]}) {
+export function DesktopNav({base,local}:{base:string;local:string[][]}) {
   const [active,setActive]=useState('');
   const nav=useRef<HTMLElement>(null);
   const hoverOnly=useRef(false);
   const timer=useRef<number|undefined>(undefined);
-  const groups=division ? [all,company] : [research,engineering,ventures,resources,company];
+  const groups=local.length ? [] : corporateGroups;
   const panel=useRef<HTMLDivElement>(null);
   const current=groups.find(group=>group.label===active);
   useLayoutEffect(()=>{
@@ -84,6 +80,7 @@ export function DesktopNav({base,division,local}:{base:string;division?:string;l
     setActive(label);
   }
   useEffect(()=>{
+    if (local.length) return;
     const reset=()=>show('');
     window.addEventListener('resize',reset);
     const outside=(e:Event)=>{if(!nav.current?.contains(e.target as Node)) show('')};
@@ -100,7 +97,7 @@ export function DesktopNav({base,division,local}:{base:string;division?:string;l
       document.removeEventListener('pointerdown',outside);
       document.removeEventListener('focusin',outside);
     };
-  },[]);
+  },[local.length]);
   return <nav className="desktop-nav" ref={nav} aria-label="Main"
     onPointerEnter={()=>clearTimeout(timer.current)}
     onFocusCapture={()=>clearTimeout(timer.current)}
@@ -156,7 +153,7 @@ export function DesktopNav({base,division,local}:{base:string;division?:string;l
         </div>
       </div>;
     })}
-    <div ref={panel} className="flyout" id="nav-panel" hidden={!current}
+    {!local.length && <div ref={panel} className="flyout" id="nav-panel" hidden={!current}
       onClick={e=>{if((e.target as Element).closest('a'))show('')}}>
       {current && <div key={active} className="panel-body">
         <div className="menu-items" onPointerLeave={e=>{e.currentTarget.dataset.tracking='false'}}>
@@ -167,8 +164,8 @@ export function DesktopNav({base,division,local}:{base:string;division?:string;l
             <ArrowRight size={15} aria-hidden/>
           </a>)}
         </div>
-        <a className="nav-overview" href={href(base,current.path)}>{active==='All Knoxpo'?'Knoxpo home':active==='Company'?'About Knoxpo':active==='Resources'?'Browse publications':'Explore Knoxpo '+active}<ArrowRight size={15}/></a>
+        <a className="nav-overview" href={href(base,current.path)}>{active==='Company'?'About Knoxpo':active==='Resources'?'Browse publications':'Explore Knoxpo '+active}<ArrowRight size={15}/></a>
       </div>}
-    </div>
+    </div>}
   </nav>;
 }

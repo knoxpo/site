@@ -1,0 +1,28 @@
+.suite {border-top:1px solid var(--line)}
+.suite ul {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 2.2%;margin-top:32px}
+.suite li {scroll-margin-top:26px}
+.suite #finopsal {--light:#8ae2c2;--accent:#1e9b7c;--shade:#126250}
+.suite #planner {--light:#ffc797;--accent:#ff7126;--shade:#b33a04}
+.suite #e-contract {--light:#aaa8ff;--accent:#746de5;--shade:#413498}
+.suite #e-sign {--light:#98dcfd;--accent:#308fd0;--shade:#155393}
+.suite li>div {
+  border-radius:14px;
+  background:radial-gradient(#0001 .7px,transparent .9px) center / 13px 13px,
+    linear-gradient(145deg,#f7f7f5,color-mix(in srgb,var(--light) 27%,#f8f7f4));
+}
+.suite svg {width:100%;max-height:190px}
+.suite-object {filter:drop-shadow(0 9px 6px #191d2730)}
+.suite h3 {font-size:clamp(18px,1.65vw,22px);letter-spacing:-.035em;line-height:1.25;margin:20px 0 6px}
+.suite li p {color:var(--color-graphite)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .suite-object {transition:translate .32s cubic-bezier(.2,.85,.35,1.55)}
+  .suite li:hover .suite-object {translate:0 -5px}
+}
+@media(max-width:880px){
+  .suite ul {grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 5%}
+}
+@media(max-width:560px){
+  .suite ul {margin-top:22px;gap:24px 12px}
+  .suite h3 {font-size:clamp(15px,4.2vw,18px);margin:12px 0 4px}
+  .suite li p {font-size:13px;line-height:1.4;text-wrap:balance}
+}

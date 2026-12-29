@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { AnimationItem } from 'lottie-web';
+import { observeAfterOpening } from './opening';
 
 type SymbolName = 'research' | 'engineering' | 'ventures' | 'spark';
 type Point = [number, number];
@@ -86,13 +87,13 @@ export function MotionMark({name='spark'}:{name?:SymbolName}) {
       else player?.goToAndStop(0,true);
     };
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
-    observer.observe(node);
+    const stopObserving = observeAfterOpening(observer, node);
     reduce.addEventListener('change',sync);
     target.addEventListener('pointerenter',play);
     target.addEventListener('focusin',play);
     return ()=>{
       disposed=true;
-      observer.disconnect();
+      stopObserving();
       reduce.removeEventListener('change',sync);
       target.removeEventListener('pointerenter',play);
       target.removeEventListener('focusin',play);

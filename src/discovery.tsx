@@ -1,13 +1,15 @@
 import { Textarea } from './components/ui/textarea';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from './components/ui/select';
 import { Button } from './components/ui/button';
 import {
   ArrowRight, ArrowUpRight, BookOpen, ChevronDown, FileText,
   List, Minus, Plus, Search as SearchIcon, X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { pages, href } from './routes';
+import { externalLink, href, linkProps, pages } from './routes';
 import { contacts, launchArticle, publications, services } from './content';
-import { projectPages, researchProjects } from './projects';
+import { businessSuite, projectPages, researchProjects } from './projects';
+import { services as engineeringServices, solutions, technologies, industries } from './engineering-catalog';
 import { ProjectMark } from './brand';
 
 const suggested = new Set(['/research/', '/engineering/', '/ventures/', ...projectPages.map(p => p.path)]);
@@ -18,14 +20,28 @@ const destinations = [
     path: page.path,
   })),
   ...publications.slice(1).map(p=>({title:p.title,text:p.description,path:p.path})),
+  { title: 'Solutions', text: solutions.map(s=>s.title).join(' '), path: '/engineering/#solutions' },
+  { title: 'Services', text: engineeringServices.map(s=>s.title).join(' '), path: '/engineering/#services' },
+  { title: 'Technologies', text: technologies.flatMap(t=>[t.title,...t.items]).join(' '), path: '/engineering/#technologies' },
+  { title: 'Industries', text: industries.join(' '), path: '/engineering/#industries' },
+  { title: 'Knoxpo Business Suite', text: 'Ventures early beta', path: '/ventures/#business-suite' },
+  ...businessSuite.map(product=>({
+    title: product.title, text: product.category+' Knoxpo Business Suite', path: '/ventures/#'+product.id,
+  })),
 ];
 
 export function Search({base}:{base:string}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState('');
   const term = query.trim().toLowerCase();
+  function titleRank(item: typeof destinations[number]) {
+    const title = item.title.toLowerCase();
+    if (title === term) return 3;
+    if (title.startsWith(term)) return 2;
+    return title.includes(term) ? 1 : 0;
+  }
   const hits = term ? destinations.filter(d=>(d.title+' '+d.text).toLowerCase().includes(term))
-    .sort((a,b)=>Number(b.title.toLowerCase().startsWith(term))-Number(a.title.toLowerCase().startsWith(term))) :
+    .sort((a,b)=>titleRank(b)-titleRank(a)) :
     destinations.filter(item=>suggested.has(item.path));
   useEffect(()=>{
     function shortcut(event:KeyboardEvent) {
@@ -56,14 +72,19 @@ export function Search({base}:{base:string}) {
         <div>
           <SearchIcon size={18} aria-hidden/>
           <input type="search" aria-label="Search pages and projects" placeholder="Search Knoxpo" value={query} onChange={e=>setQuery(e.target.value)}
-            onKeyDown={e=>{if(e.key==='Enter' && hits[0] && !e.nativeEvent.isComposing) location.assign(href(base,hits[0].path))}}/>
+            onKeyDown={e=>{
+              if(e.key==='Enter' && !e.nativeEvent.isComposing && !e.repeat) {
+                e.preventDefault();
+                dialog.current?.querySelector<HTMLAnchorElement>('nav a')?.click();
+              }
+            }}/>
           <button onClick={()=>dialog.current?.close()} aria-label="Close search"><X size={18} aria-hidden/></button>
         </div>
         <p className="eyebrow" role="status">{term ? hits.length+' '+(hits.length===1?'result':'results') : 'Suggested'}</p>
         <nav aria-label="Search results">
           {hits.map(d=>{
             const project = projectPages.find(p=>p.path===d.path);
-            return <a key={d.path} href={href(base,d.path)}>
+            return <a key={d.path} {...linkProps(base,d.path)} onClick={()=>dialog.current?.close()}>
               {project && <ProjectMark id={project.id} base={base}/>}
               {['Research','Engineering','Ventures'].includes(d.title)?'Knoxpo ':''}{d.title}
               {d.path.startsWith('/')?<ArrowRight size={16} aria-hidden/>:<ArrowUpRight size={16} aria-hidden/>}
@@ -76,7 +97,7 @@ export function Search({base}:{base:string}) {
 }
 
 export function Brief() {
-  const [index, select] = useState(0);
+  const [contact, select] = useState<(typeof contacts)[number]>(contacts[0]);
   const [drafts, setDrafts] = useState<Record<string,string>>({});
   useEffect(()=>{
     const id = new URLSearchParams(location.search).get('service');
@@ -85,14 +106,14 @@ export function Brief() {
   },[]);
   useEffect(()=>{
     const sync = () => {
-      const next = contacts.findIndex(c=>location.hash==='#'+c.id);
-      if (next>=0) select(next);
+      const next = contacts.find(c=>location.hash==='#'+c.id);
+      if (next) select(next);
     };
     sync();
     window.addEventListener('hashchange',sync);
     return ()=>window.removeEventListener('hashchange',sync);
   },[]);
-  const contact = contacts[index];
+  const topics = contacts.map(({id, title})=>({value:id, label:title}));
   const message = drafts[contact.id] ?? '';
   function write(value:string) {
     setDrafts(previous=>({...previous,[contact.id]:value}));
@@ -100,13 +121,20 @@ export function Brief() {
   return <div className="brief">
     {contacts.map(item=><span className="topic-anchor" key={item.id} id={item.id} aria-hidden/>)}
     <h2>Start a conversation</h2>
-    <label>Inquiry topic<select value={index} onChange={event=>{
-      const next = Number(event.target.value);
-      history.replaceState(history.state,'','#'+contacts[next].id);
+    <label htmlFor="inquiry-topic">Inquiry topic</label>
+    <Select items={topics} value={contact.id} onValueChange={id=>{
+      const next = contacts.find(item=>item.id===id);
+      if (!next) return;
+      history.replaceState(history.state,'','#'+next.id);
       select(next);
     }}>
-      {contacts.map((item,i)=><option value={i} key={item.id}>{item.title}</option>)}
-    </select></label>
+      <SelectTrigger id="inquiry-topic"><SelectValue/></SelectTrigger>
+      <SelectContent alignItemWithTrigger={false} sideOffset={6} className="inquiry-topics">
+        <SelectGroup>
+          {topics.map(({value,label})=><SelectItem key={value} value={value}>{label}</SelectItem>)}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
     <label>Message <span className="counter">{message.length} / 700</span><Textarea value={message} maxLength={700} onChange={event=>write(event.target.value)} placeholder={contact.description}/></label>
     <p className="draft-note">You’ll review and send the message in your email app.</p>
     <div className="actions"><a className="button" href={'mailto:'+contact.email+'?subject='+encodeURIComponent(contact.subject)+'&body='+encodeURIComponent(message)}>Open email draft <ArrowUpRight size={16} aria-hidden/></a>
@@ -123,7 +151,7 @@ export function PublicationList({base, topic}:{base:string; topic:number}) {
     <div aria-live="polite">
       {records.map(item=>{
         const external = item.path.startsWith('https:');
-        return <a className="library-entry" key={item.path} href={href(base,item.path)}>
+        return <a className="library-entry" key={item.path} {...linkProps(base,item.path)}>
           <div>
             <p className="eyebrow">{item.category}</p>
             <h3>{item.title}</h3>
@@ -149,9 +177,9 @@ export function Repositories({base}:{base:string}) {
           <h3><a href={href(base,project.path)}>{project.title}<ArrowRight aria-hidden size={16}/></a></h3>
           <p>{project.description}</p>
           <div className="repository-links">
-            <a href={project.repository}>Browse source<ArrowUpRight aria-hidden size={15}/></a>
-            <a href={project.repository+'/issues'}>View issues<ArrowUpRight aria-hidden size={15}/></a>
-            <a href={project.url}>Project site<ArrowUpRight aria-hidden size={15}/></a>
+            <a href={project.repository} {...externalLink}>Browse source<ArrowUpRight aria-hidden size={15}/></a>
+            <a href={project.repository+'/issues'} {...externalLink}>View issues<ArrowUpRight aria-hidden size={15}/></a>
+            <a href={project.url} {...externalLink}>Project site<ArrowUpRight aria-hidden size={15}/></a>
           </div>
         </article>;
       })}

@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Paths } from './paths';
 import { Button } from './components/ui/button';
 import { useState } from 'react';
-import { href } from './routes';
+import { linkProps } from './routes';
 import { auris, joinbud, unified } from './projects';
 
 const guides = {
@@ -40,7 +40,7 @@ export function Guide({ id, base }: { id: keyof typeof guides; base: string }) {
         <div key={label} aria-hidden={index!==i}>
           {!diagram && index===i && <MotionMark name={symbols[i]}/>}
           <h2>{title}</h2><p>{detail}</p>
-          <a className="text-link" href={href(base,url)}>
+          <a className="text-link" {...linkProps(base,url)}>
             {id==='about' ? 'Explore '+symbols[i] : id==='open-source' ? 'Open project' : 'Get in touch'}
             {url.startsWith('/')?<ArrowRight size={16} aria-hidden/>:<ArrowUpRight size={16} aria-hidden/>}
           </a>

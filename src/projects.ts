@@ -5,7 +5,7 @@ export const auris = {
   url: 'https://auris.knoxpo.com/',
   repository: 'https://github.com/knoxpo/auris-micro-os',
   description: 'A real-time operating system written in Rust for small devices with limited memory.',
-  example: 'Interrupt a firmware update and see which version the device starts when power returns.',
+  example: 'Wake a pump and see why it takes priority over a sensor reading.',
 } as const;
 
 export const joinbud = {
@@ -34,6 +34,13 @@ export const bidancer = {
 } as const;
 
 export const researchProjects = [auris, joinbud, unified] as const;
+// Upcoming products have no public sites or sign-ups yet.
+export const businessSuite = [
+  { id: 'finopsal', title: 'FinOpsal', category: 'Financial operations' },
+  { id: 'planner', title: 'Knoxpo Planner', category: 'Project planning' },
+  { id: 'e-contract', title: 'Knoxpo e-contract', category: 'Digital contracts' },
+  { id: 'e-sign', title: 'Knoxpo e-sign', category: 'Electronic signatures' },
+] as const;
 export const projectPages = [...researchProjects, bidancer] as const;
 export type Project = typeof projectPages[number];
 export type ProjectId = Project['id'];

@@ -16,6 +16,8 @@ Edit the homepage in `src/home.tsx`, the three division homepages in `src/divisi
 
 Project names, parent divisions, URLs and summaries live in `src/projects.ts`. Each entry is a static route with its own description, breadcrumb data and preview card. The page copy and documentation links live in `src/project-pages.tsx`. [Project marks](docs/project-marks.md) lists the original brand assets and their sources.
 
+The Engineering catalogue in `src/engineering-catalog.ts` supplies both the Engineering page and site search. The upcoming Knoxpo Business Suite products in `src/projects.ts` appear on Ventures and in search. They have no public product links during the pre-beta period.
+
 ## GitHub Pages
 
 The Website workflow validates and builds pull requests. It deploys pushes to `main` using the repository's Pages settings. Set **Settings → Pages → Source** to **GitHub Actions**. After Knoxpo maps the custom domain in Pages and DNS, run the Website workflow on `main` to rebuild URLs for the new origin and base path.
@@ -37,10 +39,12 @@ The project uses shadcn/ui Base Nova components in `src/components/ui` with Base
 
 The icons in `src/motion-mark.tsx` share paths between static SVG and Lottie. The light SVG player loads on demand when a mark comes into view and motion is enabled.
 
-- Refresh the homepage twice with motion enabled. The X and “Knowledge into power.” should appear each time. A direct link to `#work` or a system preference for reduced motion should skip the entrance.
+- Open the homepage, a project and a direct section link with motion enabled. The X and “Knowledge into power.” should appear before the page animations. A key press, tap or scroll dismisses the intro. Reduced motion skips it. Moving within the same page should keep the current section in view without replaying the intro.
+- Check that division and project headers show only their own navigation. Confirm the Company menu remains on corporate pages, the footer lists projects as text, and external project links open in new tabs.
+- Expand individual Engineering solutions and services, then use each list’s Expand all and Collapse all controls. Search for a technology and a Business Suite product and follow the results.
 - On a phone, scroll down and open the menu. Check for one Contact action and one arrow per division. Close the menu and verify that the page keeps its position. Repeat in landscape and check that the last link is reachable.
 - Switch through the homepage divisions and the Bidancer sample conversation using touch and the keyboard. The content below each panel should stay still, and only the selected panel should accept focus.
 - Select an example in Engineering’s project planner. Start a brief and verify that Contact opens with the matching draft. Switch topics and back to check that edits survive.
 - Check both map queries against the displayed addresses. On Careers, check that the editor draws on first load and remains visible with reduced motion.
-- Open each project from Search. Interrupt an Auris update before and after confirmation, increase the notebook quantity in JoinBud and check for ₹420, preview and reset the SQL in Unified DB, and try both supplier responses on Bidancer.
+- Open each project from Search. In Auris, wake the pump, put it to sleep and advance 10 ms to see the screen take over from the sensor. Increase the notebook quantity in JoinBud and check for ₹420, preview and reset the SQL in Unified DB, and try both supplier responses on Bidancer.
 - Open the privacy policy or terms on a narrow screen. Change the reading size and follow a section link from Contents. The selected section should remain visible below the header.

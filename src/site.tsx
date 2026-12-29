@@ -6,15 +6,14 @@ import { Button } from './components/ui/button';
 import { Paths } from './paths';
 import { Search, Reading, PublicationList, Repositories, Updates, topicNames } from './discovery';
 import { Guide } from './explore';
-import { InsideMark } from './assembly';
+import { InsideMark, Opening } from './assembly';
 import { signal } from '@joinbud/delta';
 import { useDeltaValue } from '@joinbud/delta-react';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { contacts, divisions, launchArticle, publications } from './content';
-import { href, sections } from './routes';
+import { href, linkProps, sections } from './routes';
 import { bidancer, projectPages } from './projects';
-import { ProjectMark } from './brand';
 import privacy from './content/privacy-policy.html?raw';
 import terms from './content/terms-and-conditions.html?raw';
 import type { Page } from './routes';
@@ -26,7 +25,7 @@ const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 
 
 function createLinks(base: string) {
   return function Link({ to, children, className }: LinkProps) {
-    return <a href={href(base, to)} className={className}>{children}</a>;
+    return <a {...linkProps(base, to)} className={className}>{children}</a>;
   };
 }
 
@@ -52,8 +51,8 @@ function Navigation({ base, page }: SiteProps) {
   const library = sections.filter(item=>['publications','open-source'].includes(item.id));
   const local = {
     research: [['Projects','/research/#projects'],['Publications','/publications/'],['Open source','/open-source/']],
-    engineering: [['Services','/engineering/#services'],['Project planner','/engineering/#capabilities'],['How we work','/engineering/#process']],
-    ventures: [['Bidancer',bidancer.path],['Marketplace','/ventures/#marketplace'],['Partnerships','/partnerships/']],
+    engineering: [['Solutions','/engineering/#solutions'],['Services','/engineering/#services'],['Technologies','/engineering/#technologies'],['Industries','/engineering/#industries'],['Project planner','/engineering/#capabilities']],
+    ventures: [['Bidancer',bidancer.path],['Business Suite','/ventures/#business-suite'],['Partnerships','/partnerships/']],
   };
   const contact = division && division.icon !== 'engineering' ? '/contact/#'+(division.icon==='ventures'?'partnerships':division.icon) : '/contact/';
   useEffect(() => {
@@ -91,24 +90,22 @@ function Navigation({ base, page }: SiteProps) {
         <Wordmark base={base}/>
         {division && <a href={href(base,division.path)}>{division.name}</a>}
       </div>
-      <DesktopNav base={base} division={division?.icon} local={division?local[division.icon]:[]}/>
+      <DesktopNav base={base} local={division?local[division.icon]:[]}/>
       <Search base={base}/>
       <a className="header-contact" href={href(base,contact)}>Contact <Arrow /></a>
       <details className="mobile-nav" onToggle={event => isOpen.set(event.currentTarget.open)}>
         <summary aria-label={open?'Close menu':'Open menu'}><span /></summary>
         <nav aria-label="Mobile main" onClick={e=>{if ((e.target as Element).closest("a")) e.currentTarget.closest("details")!.open=false;}}>
-          {division && <div className="local-menu">
-            {local[division.icon].map(([name,url])=><a key={name} href={href(base,url)}>{name}</a>)}
-          </div>}
-          <div className="menu-divisions">
-            {divisions.map(item=><a key={item.icon} href={href(base,item.path)}
-              aria-current={division===item?'page':undefined}>
-              <MotionMark name={item.icon}/>Knoxpo {item.name}<Arrow/>
-            </a>)}
-          </div>
-          <div className="menu-more">
-            {[...company,...library].filter(item=>!division || !local[division.icon].some(([,url])=>url===item.path)).map(link)}
-          </div>
+          {division ? <div className="local-menu">
+            {local[division.icon].map(([name,url])=><a key={name} href={href(base,url)}>{name}<Arrow/></a>)}
+          </div> : <>
+            <div className="menu-divisions">
+              {divisions.map(item=><a key={item.icon} href={href(base,item.path)}>
+                <MotionMark name={item.icon}/>Knoxpo {item.name}<Arrow/>
+              </a>)}
+            </div>
+            <div className="menu-more">{[...company,...library].map(link)}</div>
+          </>}
         </nav>
       </details>
     </div>
@@ -131,9 +128,7 @@ function Footer({ base }: { base: string }) {
           </div>
           <div>
             <h2>Projects</h2>
-            {projectPages.map(item=><Link key={item.id} to={item.path}>
-              <ProjectMark id={item.id} base={base} small/>{item.title}
-            </Link>)}
+            {projectPages.map(item=><Link key={item.id} to={item.path}>{item.title}</Link>)}
           </div>
           {Object.entries({
             Resources: ['publications','open-source','insights'],
@@ -203,8 +198,13 @@ async function articleBody(page: Page, base: string) {
   const { marked } = await import('marked');
   const article = page.id === 'embedded-validation' ? publications[0] : launchArticle;
   const html = marked.parse(article.markdown, { async: false }).replace(
-    /href="(\/(?!\/)[^"]*)"/g,
-    (_match, link: string) => 'href="' + href(base, link) + '"',
+    /<a href="([^"]*)"/g,
+    (_match, link: string) => {
+      const props = linkProps(base, link);
+      return 'target' in props
+        ? `<a href="${props.href}" target="${props.target}" rel="${props.rel}"`
+        : `<a href="${props.href}"`;
+    },
   );
   return html;
 }
@@ -310,6 +310,7 @@ export async function renderSite({ base, page }: SiteProps) {
   const content = await pageContent({ base, page });
   return (
     <>
+      <Opening/>
       <a className="skip" href="#main">Skip to content</a>
       <Navigation base={base} page={page} />
       <main id="main" data-page={page?.id}>

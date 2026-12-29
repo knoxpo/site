@@ -1,3 +1,5 @@
+import type { PointerEvent } from 'react';
+
 // The horizontal faces share one isometric projection. Heights stay in screen space.
 const face = 'matrix(.86 .48 -.86 .48 0 0)';
 const sides = [0, 90, 180, 270];
@@ -136,8 +138,22 @@ function Lens() {
   </g>;
 }
 
+function tilt(event: PointerEvent<SVGSVGElement>) {
+  if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const svg = event.currentTarget;
+  const box = svg.getBoundingClientRect();
+  svg.style.setProperty('--auris-turn', ((event.clientX - box.left) / box.width - .5) * 16 + 'deg');
+  svg.style.setProperty('--auris-tip', (.5 - (event.clientY - box.top) / box.height) * 12 + 'deg');
+}
+
+function settle(event: PointerEvent<SVGSVGElement>) {
+  event.currentTarget.style.removeProperty('--auris-turn');
+  event.currentTarget.style.removeProperty('--auris-tip');
+}
+
 export function Processor() {
-  return <svg viewBox="-340 -310 680 660" className="assembly" aria-hidden="true">
+  return <svg viewBox="-340 -310 680 660" className="assembly" aria-hidden="true"
+    onPointerMove={tilt} onPointerLeave={settle} onPointerCancel={settle}>
     <Materials/>
 
     <g className="traces" transform={`translate(0 125) ${face}`}>
@@ -146,11 +162,13 @@ export function Processor() {
     <g className="instrument">
       <ellipse cy="160" rx="343" ry="162" fill="url(#shade)"/>
       <Foundation/>
-      <Engine/>
-      <g className="beam">
-        <path d="M-42 0L-13 -102H13L42 0Z" fill="#8173ff" opacity=".65" filter="url(#bloom)"/>
-        <path d="M0 -102V0" stroke="#8978ff" strokeWidth="6"/>
-        <path d="M0 -102V0" stroke="#f5f4ff" strokeWidth="2"/>
+      <g className="core">
+        <Engine/>
+        <g className="beam">
+          <path d="M-42 0L-13 -102H13L42 0Z" fill="#8173ff" opacity=".65" filter="url(#bloom)"/>
+          <path d="M0 -102V0" stroke="#8978ff" strokeWidth="6"/>
+          <path d="M0 -102V0" stroke="#f5f4ff" strokeWidth="2"/>
+        </g>
       </g>
       <Lens/>
     </g>

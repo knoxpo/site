@@ -6,6 +6,7 @@ import { ProjectMark } from './brand';
 import { projectPages } from './projects';
 import { contacts } from './content';
 import { Brief } from './discovery';
+import { externalLink } from './routes';
 
 // Use Knoxpo's visitor addresses. Keep each directions link in sync with its text.
 const offices = [
@@ -76,7 +77,7 @@ export function Contact({base}:{base:string}) {
               <h3>{city}</h3>
               <address>{address}<br/>{region}</address>
               <a className="text-link" aria-label={'View '+city+' office on Google Maps'}
-                href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', '+region)}>
+                href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address+', '+region)} {...externalLink}>
                 <MapPin size={16} aria-hidden/> View on Google Maps <ArrowUpRight size={15} aria-hidden/>
               </a>
             </div>
@@ -92,7 +93,7 @@ export function Contact({base}:{base:string}) {
       </div>
       <div>
         {projectPages.map(({id,title,url})=>
-          <a key={id} href={url}><ProjectMark id={id} base={base}/>{title} <ArrowUpRight size={17} aria-hidden/></a>)}
+          <a key={id} href={url} {...externalLink}><ProjectMark id={id} base={base}/>{title} <ArrowUpRight size={17} aria-hidden/></a>)}
       </div>
     </section>
   </>;

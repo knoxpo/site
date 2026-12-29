@@ -1,0 +1,35 @@
+.device {min-width:0}
+.assembly {display:block;width:100%;overflow:visible}
+.assembly .traces {
+  opacity:.52;
+  mask-image:radial-gradient(ellipse,black 35%,transparent 72%);
+}
+
+@media (max-width:780px) {
+  .device {overflow:clip}
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .assembly .instrument {
+    transform-origin:center;
+    transform:perspective(920px) rotateY(var(--auris-turn,0deg)) rotateX(var(--auris-tip,0deg));
+    transition:transform .32s ease-out;
+  }
+  .assembly .foundation {--folded:translateY(-42px);--lift:translateY(4px)}
+  .assembly .core {--folded:translateY(0);--lift:translateY(-8px)}
+  .assembly .lens {--folded:translateY(61.2px);--lift:translateY(-18.2px)}
+  /* The beam spans 102 units from the core to the lens, even as they separate. */
+  .assembly .beam {
+    transform-box:fill-box;
+    transform-origin:bottom center;
+    --folded:scaleY(.4);
+    --lift:scaleY(1.1);
+  }
+  .assembly :is(.foundation,.core,.lens,.beam) {
+    animation:auris-open 1.25s cubic-bezier(.25,.8,.25,1),auris-float 5.8s 1.25s ease-in-out infinite;
+  }
+  .assembly .traces {animation:auris-trace 1.8s ease;stroke-dasharray:500}
+  @keyframes auris-open {from {transform:var(--folded)}}
+  @keyframes auris-float {50% {transform:var(--lift)}}
+  @keyframes auris-trace {from {stroke-dashoffset:500;opacity:0}}
+}

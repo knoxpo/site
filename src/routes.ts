@@ -3,9 +3,9 @@ import { projectPages } from './projects';
 
 export const sections = [
   { id: 'home', path: '/', title: 'Knowledge into power.', label: 'Home', description: 'Knoxpo researches computing systems, builds software for clients and develops products for businesses.' },
-  { id: 'research', path: '/research/', title: 'Knoxpo Research', label: 'Research', description: 'We study how devices recover from a failed update, how applications react to change and how data moves between databases.' },
-  { id: 'engineering', path: '/engineering/', title: 'Knoxpo Engineering', label: 'Engineering', description: 'We work with your team to design software, connect existing systems and bring web and mobile products into production.' },
-  { id: 'ventures', path: '/ventures/', title: 'Knoxpo Ventures', label: 'Ventures', description: 'Our first venture, Bidancer, connects verified businesses. Buyers can describe what they need and suppliers can respond to a specific opportunity.' },
+  { id: 'research', path: '/research/', title: 'Knoxpo Research', label: 'Research', description: 'Explore embedded systems, reactive software and database tools through Auris Micro OS, JoinBud and Unified DB.' },
+  { id: 'engineering', path: '/engineering/', title: 'Knoxpo Engineering', label: 'Engineering', description: 'Explore Knoxpo’s software solutions, engineering services, technologies and industries, then plan a first release with our team.' },
+  { id: 'ventures', path: '/ventures/', title: 'Knoxpo Ventures', label: 'Ventures', description: 'Explore Bidancer, our B2B marketplace, and the four upcoming products in the Knoxpo Business Suite.' },
   { id: 'publications', path: '/publications/', title: 'Inside the work.', label: 'Publications', description: 'Read the decisions behind JoinBud, inspect measurements from Auris and see how we interpret a test result.' },
   { id: 'about', path: '/about/', title: 'Where Knoxpo began.', label: 'About', description: 'We started by building software for clients. Today we also investigate the systems underneath that software and run a business platform of our own.' },
   { id: 'contact', path: '/contact/', title: 'Contact Knoxpo', label: 'Contact', description: 'Reach our teams in Surat and Mumbai about a software project, a research question, a partnership or a career at Knoxpo.' },
@@ -29,10 +29,10 @@ export const pages = [...sections, ...articles, ...projectPages, ...policies];
 export type Page = (typeof pages)[number];
 
 export const legacy = {
-  '/services/': '/engineering/',
-  '/solutions/': '/engineering/#capabilities',
-  '/technologies/': '/engineering/#architecture',
-  '/industries/': '/engineering/#capabilities',
+  '/services/': '/engineering/#services',
+  '/solutions/': '/engineering/#solutions',
+  '/technologies/': '/engineering/#technologies',
+  '/industries/': '/engineering/#industries',
   '/contact-us/': '/contact/',
   '/vendor-partners/': '/partnerships/',
   '/privacy-policy-2/': '/privacy-policy/',
@@ -57,4 +57,12 @@ export async function findPage(pathname: string, base: string): Promise<Page | u
 
 export function href(base: string, path: string) {
   return path.startsWith('/') ? base + path.slice(1) : path;
+}
+
+export const externalLink = { target: '_blank', rel: 'noopener noreferrer' } as const;
+
+export function linkProps(base: string, path: string) {
+  return /^(?:https?:)?\/\//i.test(path)
+    ? { href: path, ...externalLink }
+    : { href: href(base, path) };
 }

@@ -5,9 +5,7 @@
 .search-box nav .project-mark {--mark:24px}
 .search-box nav a:has(.project-mark) svg,.product-support a>svg {margin-left:auto}
 .product-support a {--mark:26px;gap:14px}
-.footer-main .project-mark {--mark:18px;margin-right:3px}
-.footer-main nav a:has(.project-mark) {gap:7px}
-.repositories h3 a,.project-label {display:inline-flex;align-items:center;gap:10px}
+.repositories h3 a {display:inline-flex;align-items:center;gap:10px}
 .repositories h3 svg {color:var(--color-link)}
 .paths button.endpoint:has(img) {background:white}
 .paths button.endpoint[aria-pressed=true]:has(img) {outline:2px solid var(--color-signal);outline-offset:3px}
@@ -15,10 +13,6 @@
 .bidancer-wordmark {width:min(100%,330px);height:auto}
 .venture-story h2 a {display:inline-block;padding-block:8px;vertical-align:middle}
 .venture-story .bidancer-wordmark {width:204px}
-.project-label {--mark:26px;color:#f5f4ff;font-size:16px;font-weight:550;margin-bottom:18px}
-.project-label svg {color:#b6b5ff}
-.project-label:hover {text-decoration:underline}
-.project-label+h2 {margin-bottom:18px}
 
 .project-directory,.project-others {
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
@@ -85,17 +79,9 @@
 .project-hero .text-link,.project-topics h3 svg,.project-guides .text-link,.project-guides svg {color:var(--accent)}
 .project-artwork {display:block;width:100%;height:auto;max-width:600px;justify-self:center}
 .project-hero .assembly {max-height:408px}
-.project-hero .device-toggle {min-height:40px;height:auto;background:#ffffffc9;color:var(--accent);border:1px solid #c6c6e4}
-.project-hero .device-toggle:hover {background:var(--tint)}
 .project-example {background:radial-gradient(ellipse at 76% 50%,var(--glow),transparent 65%),#141517}
 .project-example .eyebrow>span:first-child:empty {background:var(--bright)}
 .project-example .text-link {color:var(--bright)}
-.project-example .console button:focus-visible {outline:2px solid var(--bright);outline-offset:3px}
-.project-example .console {background:#1d1d2b;border:1px solid #ffffff26}
-.project-example .console .button {background:var(--bright);color:var(--color-ink)}
-.project-example .console .written {background:var(--bright)}
-.project-example .console :is(.slots span,.readout strong) {color:var(--bright)}
-.project-example .console .slots [data-restored=true] {background:var(--glow);border-color:var(--bright)}
 .project-topics>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-top:32px}
 .project-topics article {border-top:1px solid var(--line);padding-top:24px}
 .project-topics h3 a,.project-guides>div+div a {display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -149,5 +135,4 @@
   .project-directory a {font-size:15px;--mark:24px}
   .project-hero .actions {align-items:flex-start;flex-direction:column}
   .project-hero .actions a {min-height:44px}
-  .footer-main nav a:has(.project-mark) {gap:4px}
 }

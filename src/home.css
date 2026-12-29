@@ -79,24 +79,18 @@
   .divisions [data-slot=tabs-trigger] {font-size:13px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .opening svg {animation:brand-fold 1.4s cubic-bezier(.4,0,.2,1) both}
-  .opening path {animation-duration:1s}
-  .opening strong {text-align:center;font-weight:550;letter-spacing:-.04em;animation:brand-words 1.14s 1.08s both}
-  .opening-active .opening {animation-duration:2.4s}
-  .opening-active .hero-copy {animation:home-enter .5s 1.95s both}
-  .opening-active .lamina {animation-delay:calc(1.9s + var(--layer)*18ms)}
+  .home-hero .hero-copy {animation:home-enter .5s both}
+  .home-hero .lamina {animation:stack .82s cubic-bezier(.18,.65,.2,1) calc(var(--layer)*18ms) both}
   .divisions [data-slot=tabs-list]::after {transition:transform .32s cubic-bezier(.2,.76,.28,1)}
   .divisions [data-slot=tabs-content]:not([inert]) {animation:home-enter .28s ease-out both}
   .divisions .drawing {animation:none}
   .home-library li svg,.home-library h3,.hero-copy .text-link svg {transition:transform .2s ease,color .2s}
   .home-library li a:is(:focus-visible,:hover) svg,.hero-copy .text-link:hover svg {transform:translateX(3px)}
   @keyframes home-enter {from {opacity:0;transform:translateY(6px)}}
-  @keyframes brand-fold {0%,69% {opacity:1} 100% {opacity:0;transform:scale(.84) translateY(-12px)}}
-  @keyframes brand-words {0% {opacity:0;transform:translateY(10px)} 28%,78% {opacity:1;transform:none} 100% {opacity:0}}
 }
 @media(max-width:760px) and (prefers-reduced-motion:no-preference){
   /* Composite the entire mark once on phones, avoiding one timeline per SVG slice. */
-  .opening-active .home-hero .lamina {animation:none}
-  .opening-active .home-hero .sculpture {animation:home-enter .55s 2.04s both}
+  .home-hero .lamina {animation:none}
+  .home-hero .sculpture {animation:home-enter .55s both}
   .home-hero .sculpture:is(:hover,:active) .slice-depth {translate:none}
 }

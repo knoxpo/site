@@ -1,14 +1,13 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { Assembly, Opening } from './assembly';
+import { Assembly } from './assembly';
 import { publications } from './content';
 import { MotionMark } from './motion-mark';
-import { href } from './routes';
+import { href, linkProps } from './routes';
 import { Showcase, ProjectDirectory } from './showcase';
 
 export function Home({ base }: { base: string }) {
   return (
     <>
-      <Opening />
       <section className="frame home-hero" aria-labelledby="home-title">
         <div className="hero-copy">
           <p className="eyebrow"><span />Research, engineering &amp; ventures</p>
@@ -34,7 +33,7 @@ export function Home({ base }: { base: string }) {
           {publications.map(item=>{
             const Icon = item.path.startsWith('https:') ? ArrowUpRight : ArrowRight;
             return <li key={item.path}>
-              <a href={href(base,item.path)}>
+              <a {...linkProps(base,item.path)}>
                 <span className="eyebrow">{item.type}</span>
                 <h3>{item.title}</h3>
                 <Icon size={18} aria-hidden/>

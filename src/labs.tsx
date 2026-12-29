@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Layers, Package, PanelsTopLeft, Power, RotateCcw, Workflow } from 'lucide-react';
+import { ArrowRight, Check, Layers, Package, PanelsTopLeft, Workflow } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
 import { Button } from './components/ui/button';
 import { services } from './content';
@@ -93,36 +93,4 @@ export function VentureStory({base}:{base:string}) {
       </TabsContent>)}
     </Tabs>
   </section>;
-}
-
-export function AurisDemo() {
-  const [phase, select] = useState(1);
-  const [restarted, restart] = useState(false);
-  const stages = ['Transfer','Verify','Trial boot','Confirmed'];
-  const outcomes = [
-    'The transfer stops before the new image is complete. The previous firmware remains available.',
-    'The new firmware has yet to be selected for a trial. The device returns to the previous version.',
-    'The trial ended without confirmation. The bootloader returns to the last confirmed version.',
-    'The new version was already confirmed. It starts again when power returns.',
-  ];
-  const confirmed = phase === 3;
-  const imageStatus = [
-    confirmed ? 'Backup' : 'Confirmed',
-    ['Partial','Pending',restarted ? 'Unconfirmed' : 'Trial','Confirmed'][phase],
-  ];
-  const selectedImage = confirmed ? 1 : 0;
-  const running = restarted ? selectedImage : -1;
-  return <div className="console">
-    <div className="readout">Firmware update <strong>{restarted?'Restarted':stages[phase]}</strong></div>
-    <div className="switch" role="group" aria-label="Update stage">{stages.map((stage,i)=><Button variant="ghost" key={stage} aria-pressed={phase===i} onClick={()=>{select(i);restart(false)}}>{stage}</Button>)}</div>
-    <div className="slots">{['Previous image','New image'].map((label,i)=><div key={label} data-restored={running===i}>
-      <b>{label}</b>
-      <div className="blocks" aria-hidden="true">{Array.from({length:32},(_,n)=><i key={n} className={i===0 || phase>0 || n<15?'written':''}/>)}</div>
-      <span>{running===i ? 'Running' : imageStatus[i]}</span>
-    </div>)}</div>
-    <Button className="button" onClick={()=>restart(!restarted)}>
-      {restarted?<><RotateCcw aria-hidden/>Reset example</>:<><Power aria-hidden/>Interrupt power</>}
-    </Button>
-    <p aria-live="polite">{restarted ? outcomes[phase] : 'Choose a stage to explore the restart behavior.'}</p>
-  </div>;
 }

@@ -1,11 +1,9 @@
-import { useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Layers } from 'lucide-react';
-import { Button } from './components/ui/button';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { BidancerWordmark, ProjectMark } from './brand';
 import { projectPages, type Project, type ProjectId } from './projects';
-import { href } from './routes';
+import { externalLink, href, linkProps } from './routes';
 import { Processor } from './processor';
-import { AurisDemo } from './labs';
+import { AurisDemo } from './auris-demo';
 import { JoinBudDemo } from './joinbud-demo';
 import { UnifiedDemo } from './unified-demo';
 import { BidancerDemo } from './bidancer-demo';
@@ -27,14 +25,14 @@ type Detail = {
 
 const details:Record<ProjectId,Detail> = {
   auris: {
-    heading: 'Software for devices that need to recover on their own.',
-    introduction: 'Auris is a real-time operating system written in Rust. It handles scheduling, startup and firmware updates on small computers such as the ESP32.',
+    heading: 'A real-time operating system for small devices.',
+    introduction: 'Auris uses Rust to bring scheduling, startup and firmware updates to microcontrollers such as the ESP32. Its kernel gives urgent work priority, even when the device is busy.',
     demo: {
-      id:'recovery', action:'Try the recovery demo', title:'What survives a power cut?',
-      detail:'Pick a stage of a firmware update and interrupt power. This simulation shows how the Lite and Micro profiles keep a working version until the new one starts successfully.',
-      link:['How firmware recovery works','micro-os/ota/'],
+      id:'scheduler', action:'Try the scheduler', title:'Which task runs next?',
+      detail:'Wake the pump and watch it take over immediately. Put it back to sleep, then advance the clock by 10 ms. The sensor and screen take turns because they have the same priority.',
+      link:['How Auris schedules threads','docs/kernel/threads/#which-thread-runs'],
     },
-    features:'From a sensor reading to a running device',
+    features:'Inside Auris Micro OS',
     topics:[
       ['The kernel','A sensor triggers an interrupt while a device is writing a log. The kernel runs the highest-priority ready thread first. It does this without allocating memory at runtime.','micro-os/kernel/'],
       ['The board','The board and chip layers isolate hardware details from the program. The ESP32 DevKit V1 is the first port. The startup guide traces execution from reset to the first thread.','docs/boards/espressif/esp32-devkit-v1/start-up/'],
@@ -45,6 +43,7 @@ const details:Record<ProjectId,Detail> = {
       ['Build your first ESP32 project','docs/quick-start/'],
       ['Compare Nano, Lite and Micro flash budgets','docs/boards/profiles/'],
       ['Inspect kernel measurements','docs/kernel/performance/'],
+      ['How firmware recovery works','micro-os/ota/'],
       ['How Knoxpo validates embedded systems','/publications/validating-embedded-systems/'],
     ],
   },
@@ -117,13 +116,7 @@ const details:Record<ProjectId,Detail> = {
 };
 
 function AurisArt() {
-  const [expanded, expand] = useState(true);
-  return <div className="device" data-expanded={expanded}>
-    <Processor/>
-    <Button variant="outline" className="device-toggle" onClick={()=>expand(!expanded)}>
-      <Layers data-icon="inline-start" aria-hidden/>{expanded?'Assemble layers':'Separate layers'}
-    </Button>
-  </div>;
+  return <div className="device"><Processor/></div>;
 }
 
 const artwork = {auris:AurisArt,joinbud:JoinBudArt,'unified-db':UnifiedArt,bidancer:BidancerArt};
@@ -152,7 +145,7 @@ export function ProjectPage({base,project}:Props) {
           <p className="project-statement">{heading}</p>
           <p className="project-summary">{introduction}</p>
           <div className="actions">
-            <a className="button" href={url}>Visit {title}<ArrowUpRight size={16} aria-hidden/></a>
+            <a className="button" href={url} {...externalLink}>Visit {title}<ArrowUpRight size={16} aria-hidden/></a>
             <a className="text-link" href={'#'+demo.id}>{demo.action}<ArrowDown size={16} aria-hidden/></a>
           </div>
         </div>
@@ -165,7 +158,7 @@ export function ProjectPage({base,project}:Props) {
           <p className="eyebrow"><span/>Interactive example</p>
           <h2>{demo.title}</h2>
           <p>{demo.detail}</p>
-          <a className="text-link" href={url+demo.link[1]}>{demo.link[0]}<ArrowUpRight size={16} aria-hidden/></a>
+          <a className="text-link" href={url+demo.link[1]} {...externalLink}>{demo.link[0]}<ArrowUpRight size={16} aria-hidden/></a>
         </div>
         <Example base={base}/>
       </div>
@@ -173,7 +166,7 @@ export function ProjectPage({base,project}:Props) {
     <section className="frame division-section project-topics">
       <h2>{features}</h2>
       <div>{topics.map(([name,text,path])=><article key={name}>
-        <h3><a href={url+path}>{name}<ArrowUpRight size={17} aria-hidden/></a></h3>
+        <h3><a href={url+path} {...externalLink}>{name}<ArrowUpRight size={17} aria-hidden/></a></h3>
         <p>{text}</p>
       </article>)}</div>
     </section>
@@ -181,15 +174,15 @@ export function ProjectPage({base,project}:Props) {
       <div>
         <p className="eyebrow"><span/>Resources</p>
         <h2>{resourceTitle}</h2>
-        <a className="text-link" href={url}>{new URL(url).hostname}<ArrowUpRight size={16} aria-hidden/></a>
+        <a className="text-link" href={url} {...externalLink}>{new URL(url).hostname}<ArrowUpRight size={16} aria-hidden/></a>
       </div>
       <div>
         {resources.map(([name,path])=>{
           const internal = path.startsWith('/');
           const Arrow = internal ? ArrowRight : ArrowUpRight;
-          return <a key={path} href={internal?href(base,path):url+path}>{name}<Arrow size={17} aria-hidden/></a>;
+          return <a key={path} {...linkProps(base, internal ? path : url+path)}>{name}<Arrow size={17} aria-hidden/></a>;
         })}
-        {'repository' in project && <a href={project.repository}>View {title} on GitHub<ArrowUpRight size={17} aria-hidden/></a>}
+        {'repository' in project && <a href={project.repository} {...externalLink}>View {title} on GitHub<ArrowUpRight size={17} aria-hidden/></a>}
       </div>
     </section>
     <nav className="frame project-others" aria-label="Other Knoxpo projects">
