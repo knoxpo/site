@@ -1,17 +1,22 @@
 import { Textarea } from './components/ui/textarea';
 import { Button } from './components/ui/button';
 import {
-  ArrowRight, ArrowUpRight, BookOpen, ChevronDown, CodeXml, Cpu, Database, FileText,
+  ArrowRight, ArrowUpRight, BookOpen, ChevronDown, FileText,
   List, Minus, Plus, Search as SearchIcon, X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { pages, href } from './routes';
-import { contacts, launchArticle, projects, publications, services } from './content';
+import { contacts, launchArticle, publications, services } from './content';
+import { projectPages, researchProjects } from './projects';
+import { ProjectMark } from './brand';
 
+const suggested = new Set(['/research/', '/engineering/', '/ventures/', ...projectPages.map(p => p.path)]);
 const destinations = [
-  ...pages.map(p=>({title:p.id==='home'?'Home':p.path.split('/').length>3?p.title:p.label==='Knoxpo'?p.title:p.label, text:p.title+' '+p.description,path:p.path})),
-  {title:'Bidancer',text:'Knoxpo Ventures B2B commerce',path:'https://bidancer.com/'},
-  ...projects.slice(1).map(p=>({title:p.name,text:p.description,path:p.url})),
+  ...pages.map(page => ({
+    title: 'division' in page || page.label === 'Knoxpo' || page.path.split('/').length > 3 ? page.title : page.label,
+    text: [page.title, page.description, 'domain' in page && page.domain, 'example' in page && page.example].filter(Boolean).join(' '),
+    path: page.path,
+  })),
   ...publications.slice(1).map(p=>({title:p.title,text:p.description,path:p.path})),
 ];
 
@@ -21,7 +26,7 @@ export function Search({base}:{base:string}) {
   const term = query.trim().toLowerCase();
   const hits = term ? destinations.filter(d=>(d.title+' '+d.text).toLowerCase().includes(term))
     .sort((a,b)=>Number(b.title.toLowerCase().startsWith(term))-Number(a.title.toLowerCase().startsWith(term))) :
-    destinations.filter(item=>['/research/','/engineering/','/ventures/','/research/auris-micro-os/'].includes(item.path));
+    destinations.filter(item=>suggested.has(item.path));
   useEffect(()=>{
     function shortcut(event:KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase()==='k') {
@@ -56,10 +61,13 @@ export function Search({base}:{base:string}) {
         </div>
         <p className="eyebrow" role="status">{term ? hits.length+' '+(hits.length===1?'result':'results') : 'Suggested'}</p>
         <nav aria-label="Search results">
-          {hits.map(d=><a key={d.path} href={href(base,d.path)}>
-            {['Research','Engineering','Ventures'].includes(d.title)?'Knoxpo ':''}{d.title}
-            {d.path.startsWith('/')?<ArrowRight size={16} aria-hidden/>:<ArrowUpRight size={16} aria-hidden/>}
-          </a>)}
+          {hits.map(d=>{
+            const project = projectPages.find(p=>p.path===d.path);
+            return <a key={d.path} href={href(base,d.path)}>
+              {project && <ProjectMark id={project.id} base={base}/>}
+              {['Research','Engineering','Ventures'].includes(d.title)?'Knoxpo ':''}{d.title}
+              {d.path.startsWith('/')?<ArrowRight size={16} aria-hidden/>:<ArrowUpRight size={16} aria-hidden/>}
+          </a>})}
           {!hits.length && <p>No matches. Try a project or team name.</p>}
         </nav>
       </div>
@@ -131,21 +139,18 @@ export function PublicationList({base, topic}:{base:string; topic:number}) {
   </section>;
 }
 
-export function Repositories() {
+export function Repositories({base}:{base:string}) {
   return <section className="frame library">
     <h2>Projects and repositories</h2>
     <div className="repositories">
-      {projects.map((project,i)=>{
-        const Icon = [Cpu, CodeXml, Database][i];
-        return <article key={project.name}>
-          <div className="repository-label"><Icon size={18} aria-hidden/>{project.domain}</div>
-          <h3>{project.name}</h3>
+      {researchProjects.map(project=>{
+        return <article key={project.id}>
+          <div className="repository-label"><ProjectMark base={base} id={project.id}/>{project.domain}</div>
+          <h3><a href={href(base,project.path)}>{project.title}<ArrowRight aria-hidden size={16}/></a></h3>
           <p>{project.description}</p>
           <div className="repository-links">
-            {'repository' in project && <>
-              <a href={project.repository}>Browse source<ArrowUpRight aria-hidden size={15}/></a>
-              <a href={project.repository+'/issues'}>View issues<ArrowUpRight aria-hidden size={15}/></a>
-            </>}
+            <a href={project.repository}>Browse source<ArrowUpRight aria-hidden size={15}/></a>
+            <a href={project.repository+'/issues'}>View issues<ArrowUpRight aria-hidden size={15}/></a>
             <a href={project.url}>Project site<ArrowUpRight aria-hidden size={15}/></a>
           </div>
         </article>;

@@ -1,17 +1,20 @@
+import { ProjectMark } from './brand';
+import { researchProjects } from './projects';
 import { useState } from 'react';
-import { Blocks, BookOpen, Boxes, BriefcaseBusiness, CodeXml, Cpu, Database, FileCheck2, GitBranch, Layers3, Microscope, Network } from 'lucide-react';
+import { BookOpen, Boxes, BriefcaseBusiness, CodeXml, FileCheck2, GitBranch, Layers3, Microscope, Network } from 'lucide-react';
 import { Button } from './components/ui/button';
 
 const diagrams = {
   about: [Boxes, Microscope, CodeXml, BriefcaseBusiness],
-  'open-source': [GitBranch, Cpu, Blocks, Database],
+  'open-source': [GitBranch, ...researchProjects],
   publications: [BookOpen, FileCheck2, Layers3, Network],
 } as const;
 
 export type Diagram = keyof typeof diagrams;
 
 // The routes and endpoint controls share a single 480 × 240 coordinate system.
-export function Paths({kind, labels, active, select}:{
+export function Paths({kind, labels, active, select, base}:{
+  base:string;
   kind:Diagram; labels:string[]; active:number; select:(index:number)=>void
 }) {
   const [Hub,...nodes] = diagrams[kind];
@@ -36,6 +39,6 @@ export function Paths({kind, labels, active, select}:{
     <span className="hub"><Hub aria-hidden/></span>
     {nodes.map((Icon,i)=><Button key={i} variant="ghost" className="endpoint" style={{left:(i+.5)*100/3+'%'}}
       aria-label={'Show '+labels[i]} aria-pressed={active===i} onPointerEnter={()=>preview(i)}
-      onClick={()=>{select(i);preview(null)}}><Icon aria-hidden/></Button>)}
+      onClick={()=>{select(i);preview(null)}}>{'division' in Icon?<ProjectMark base={base} id={Icon.id}/>:<Icon aria-hidden/>}</Button>)}
   </div>;
 }

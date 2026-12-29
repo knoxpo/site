@@ -1,0 +1,18 @@
+.joinbud-flow {stroke-dasharray: .16 1; stroke-dashoffset: -.45}
+@media (prefers-reduced-motion: no-preference) {
+  .joinbud-flow {animation: joinbud-link 2.5s linear infinite}
+  .joinbud-cursor {animation: joinbud-blink .9s steps(2, jump-none) 4}
+  .joinbud-tile {animation: joinbud-arrive 1.2s cubic-bezier(.18,.78,.24,1)}
+  .joinbud-terminal {animation: joinbud-arrive 1s cubic-bezier(.18,.78,.24,1)}
+  @keyframes joinbud-link {from {stroke-dashoffset:.16} to {stroke-dashoffset:-1}}
+  @keyframes joinbud-blink {50% {opacity:0}}
+  @keyframes joinbud-arrive {
+    from {transform:translateY(22px)}
+    60% {transform:translateY(-3px)}
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .joinbud-tile, .joinbud-terminal {transition: translate .58s cubic-bezier(.18,.75,.3,1)}
+  .project-artwork:hover .joinbud-tile {translate: 0 -9px}
+  .project-artwork:hover .joinbud-terminal {translate: -3px -4px}
+}

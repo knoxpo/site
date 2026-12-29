@@ -14,6 +14,8 @@ The build writes one HTML document per route to `dist/`. For a local build and p
 
 Edit the homepage in `src/home.tsx`, the three division homepages in `src/division-pages.tsx`, Careers in `src/careers.tsx`, and office locations in `src/contact.tsx`. The shared header and footer live in `src/site.tsx`, shared content in `src/content.ts`, and article bodies in `src/content/`. Update `src/routes.ts` when adding a route or moving a legacy URL.
 
+Project names, parent divisions, URLs and summaries live in `src/projects.ts`. Each entry is a static route with its own description, breadcrumb data and preview card. The page copy and documentation links live in `src/project-pages.tsx`. [Project marks](docs/project-marks.md) lists the original brand assets and their sources.
+
 ## GitHub Pages
 
 The Website workflow validates and builds pull requests. It deploys pushes to `main` using the repository's Pages settings. Set **Settings → Pages → Source** to **GitHub Actions**. After Knoxpo maps the custom domain in Pages and DNS, run the Website workflow on `main` to rebuild URLs for the new origin and base path.
@@ -21,6 +23,7 @@ The Website workflow validates and builds pull requests. It deploys pushes to `m
 ## Assets and dependencies
 
 - `public/knoxpo.png` is the original light-background wordmark from the previous corporate website.
+- The 1200 × 630 previews in `public/art/share-*.jpg` use the actual project page artwork. To refresh them, run `node scripts/project-cards.mjs http://localhost:4173/` against a running production preview, including the trailing slash and any base path. This optional command uses Node 24, Chrome and `playwright-core`. Set `PLAYWRIGHT_PATH` to its absolute module entry point if installed elsewhere. Rebuild to include the updated previews.
 - `public/art/planes-*.webp` are responsive exports of an original ImageGen illustration. The built-in ImageGen [prompt](#hero-artwork-prompt) is recorded below.
 - The Delta packages in `vendor/` are unchanged packages built from [JoinBud commit 5927b07](https://github.com/knoxpo/joinbud/tree/5927b070a5221adf0197d61ec6850ac5672b836e). They include their upstream licenses. Use the registry packages when both start publishing compatible versions.
 
@@ -39,4 +42,5 @@ The icons in `src/motion-mark.tsx` share paths between static SVG and Lottie. Th
 - Switch through the homepage divisions and the Bidancer sample conversation using touch and the keyboard. The content below each panel should stay still, and only the selected panel should accept focus.
 - Select an example in Engineering’s project planner. Start a brief and verify that Contact opens with the matching draft. Switch topics and back to check that edits survive.
 - Check both map queries against the displayed addresses. On Careers, check that the editor draws on first load and remains visible with reduced motion.
+- Open each project from Search. Interrupt an Auris update before and after confirmation, increase the notebook quantity in JoinBud and check for ₹420, preview and reset the SQL in Unified DB, and try both supplier responses on Bidancer.
 - Open the privacy policy or terms on a narrow screen. Change the reading size and follow a section link from Contents. The selected section should remain visible below the header.

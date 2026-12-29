@@ -9,6 +9,12 @@ import './division-art.css';
 import './careers.css';
 import './contact.css';
 import './city-art.css';
+import './projects.css';
+import './joinbud-demo.css';
+import './unified-demo.css';
+import './bidancer-demo.css';
+import './joinbud-art.css';
+import './unified-art.css';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing root element');

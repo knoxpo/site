@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 import type { AnimationItem } from 'lottie-web';
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Cpu, GitBranch, Mail, MessagesSquare } from 'lucide-react';
-import { contacts, projects } from './content';
-import { auris, href } from './routes';
+import { contacts } from './content';
+import { auris, joinbud } from './projects';
+import { href } from './routes';
 
 // Each editor stroke has the same position in Lottie and the static SVG.
 const code = [
@@ -238,7 +239,7 @@ const examples = [
   {
     icon: GitBranch, title: 'Following a change through an app',
     copy: 'When a value changes, which parts of a screen need to update? Explore how JoinBud tracks what components read and review the decisions behind its design.',
-    action: 'Explore JoinBud', url: projects[1].url,
+    action: 'Explore JoinBud', url: joinbud.path+'#delta',
   },
   {
     icon: MessagesSquare, title: 'Getting an order right',

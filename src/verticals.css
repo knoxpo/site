@@ -1,10 +1,4 @@
 .portfolio .text-link,.venture-story .text-link {gap:7px}
-.auris .device-toggle:focus-visible,.console button:focus-visible {outline:2px solid #ff9853;outline-offset:3px}
-@media(max-width:760px){
-  .auris .actions {gap:8px 14px}
-  .auris .actions a {gap:7px}
-}
-
 /* Research and client services */
 .portfolio article>div {padding-top:8px;gap:0 16px}
 .portfolio article>div::before {content:'';flex-basis:100%;border-top:1px solid var(--line);margin-bottom:6px}
@@ -57,32 +51,18 @@
 }
 
 /* Firmware example */
-.auris .button,.console .button {border-radius:24px}
-.auris .assembly {max-height:440px}
-.auris .device-toggle {color:var(--color-paper);border-color:#ffffff42;background:#ffffff0d;gap:10px}
-.auris .device-toggle:hover {color:#ff995c;border-color:currentColor}
+.console .button {border-radius:24px}
 .console {container-type:inline-size}
 .console .switch {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .console .switch button {padding-inline:2px;font-size:13px}
 .console .readout strong {font-size:14px;font-weight:400}
 .console .slots>div {min-width:0;padding:14px;gap:12px}
 .console .slots b {font-weight:500}
-.console .slots [data-restored=true] {border-color:#ff8842;background:#ff88420e}
-.console .slots [data-restored=true] span {color:#ffa063}
 .console .slots>div span {font-family:var(--font-mono)}
 .console .blocks i {max-height:16px;aspect-ratio:auto;height:3cqi}
 @container (width < 380px) {
   .console .switch {grid-template-columns:repeat(2,minmax(0,1fr))}
   .console .slots>div {padding:10px}
-}
-.auris-resources {grid-template-columns:1fr 2fr;gap:6%;padding-block:clamp(36px,5vw,70px);border-top:1px solid var(--line)}
-.auris-resources a {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px 10px;font-weight:500}
-.auris-resources a:first-child {border-top:none}
-.auris-resources a::before {content:none}
-.auris-resources a svg:first-child {color:var(--color-link)}
-@media(max-width:760px){
-  .auris-resources {grid-template-columns:1fr;gap:0}
-  .auris-resources a {padding-inline:4px;gap:10px}
 }
 @media(prefers-reduced-motion:no-preference) {
   .console .blocks i {animation:none;transition:background-color .2s}

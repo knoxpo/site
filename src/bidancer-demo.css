@@ -1,0 +1,49 @@
+.bd-enquiry {
+  --bd-pad: clamp(16px, 5.5cqi, 32px);
+  --bd-green: #116348;
+  container-type: inline-size;
+  min-width: 0;
+  background: white;
+  color: var(--color-ink);
+  border-radius: 16px;
+}
+.bd-heading, .bd-order, .bd-enquiry dl, .bd-privacy, .bd-response {margin-inline: var(--bd-pad)}
+.bd-heading, .bd-enquiry dl div {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.bd-heading {padding-block: 23px; color: var(--color-graphite)}
+.bd-enquiry .bidancer-wordmark {width: clamp(110px, 29cqi, 130px); height: auto}
+.bd-order {display: flex; align-items: center; gap: 16px; padding-block: 24px 12px}
+.bd-carton {width: clamp(56px, 16cqi, 78px); height: auto; flex: none}
+.bd-order span {display: inline-flex; align-items: center; gap: 6px; color: var(--bd-green); font-weight: 500}
+.bd-order h3 {font-size: clamp(18px, 5cqi, 25px); line-height: 1.15; letter-spacing: -.04em; margin-top: 3px}
+.bd-enquiry dl div {padding-block: 9px}
+.bd-enquiry dt {color: var(--color-graphite)}
+.bd-enquiry dd {font-weight: 500; text-align: right}
+.bd-privacy {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+  margin-block: 18px; background: #f5f4f1; border-radius: 10px;
+  color: var(--color-graphite); line-height: 1.5;
+}
+.bd-privacy svg {flex: none}
+.bd-enquiry[data-decision=accepted] .bd-privacy {color: var(--bd-green); background: #e7f7ef}
+.bd-response {display: flex; gap: 10px; padding-bottom: var(--bd-pad)}
+.bd-response button {flex: 1; min-height: 44px; border-radius: 10px}
+.bd-response button:first-child {background: var(--color-ink); color: white}
+.bd-response button:first-child:hover {background: #36383b}
+.bd-response button[data-variant=outline] {border-color: #868680}
+.bd-response button[data-variant=outline]:hover {background: #f5f4f1}
+.bd-response button:focus-visible {outline: 2px solid var(--color-link); outline-offset: 3px}
+@container (width < 440px) {
+  .bd-privacy {min-height: calc(3em + 24px)}
+}
+@container (width < 340px) {
+  .bd-heading {padding-block: 18px; font-size: 13px}
+  .bd-order {gap: 12px; padding-top: 18px}
+  .bd-privacy {padding-inline: 10px; gap: 8px}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bd-enquiry[data-decision=accepted] .bd-privacy svg {animation: bd-unlock .35s ease-out}
+  @keyframes bd-unlock {50% {transform: translateY(-3px) rotate(-10deg)}}
+}

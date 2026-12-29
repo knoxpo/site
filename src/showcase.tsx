@@ -1,29 +1,23 @@
-import { ArrowRight, ArrowUpRight, Atom, Braces, Route, Server, Wind, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
 import { Study } from './assembly';
-import { divisions, projects } from './content';
-import { auris, href } from './routes';
+import { divisions } from './content';
+import { href } from './routes';
+import { projectPages, researchProjects } from './projects';
+import { ProjectMark } from './brand';
 
-const stack = [
-  [Route,'JoinBud Router'],[Zap,'Delta'],[Atom,'React'],[Braces,'TypeScript'],
-  [Wind,'Tailwind CSS'],[Server,'Bun'],
-] as const;
-
-export function Stack() {
-  return <div className="toolstrip">
-    <div className="frame">
-      <span className="eyebrow" id="stack-label">Behind this site</span>
-      <ul aria-labelledby="stack-label">
-        {stack.map(([Icon,name])=><li key={name}><Icon aria-hidden size={17}/>{name}</li>)}
-      </ul>
-    </div>
-  </div>;
+export function ProjectDirectory({base}:{base:string}) {
+  return <nav className="frame project-directory" aria-label="Projects and products">
+    {projectPages.map(project=><a key={project.id} href={href(base,project.path)}>
+      <ProjectMark base={base} id={project.id}/>{project.title}<ArrowRight size={16} aria-hidden/>
+    </a>)}
+  </nav>;
 }
 
 const highlights = [
-  [['Auris Micro OS',auris.path],['JoinBud',projects[1].url],['Unified DB',projects[2].url]],
+  [['All projects','/research/#projects'],['Publications','/publications/']],
   [['Services','/engineering/#services'],['How we work','/engineering/#process']],
-  [['Visit Bidancer','https://bidancer.com/'],['Partnerships','/partnerships/']],
+  [['Sample enquiry','/ventures/#bidancer'],['Partnerships','/partnerships/']],
 ];
 
 export function Showcase({base}:{base:string}) {
@@ -50,44 +44,20 @@ export function Showcase({base}:{base:string}) {
   </section>;
 }
 
-function ProjectDrawing({index}:{index:number}) {
-  return <svg className="project-art" viewBox="0 0 360 174" fill="none" stroke="currentColor" aria-hidden>
-    {index===0 ? <>
-      {Array.from({length:8},(_,i)=><path key={i} transform={'translate(0 '+(i*7-21)+')'}
-        d="M0 94H54L73 75H112L128 29L152 129L177 60L190 94H253L268 79H360"
-        opacity={i===3?1:.18} stroke={i===3?'#ff762b':'currentColor'} strokeWidth={i===3?3:1}/>)}
-      <circle cx="128" cy="29" r="5" fill="#ff762b" stroke="none"/>
-      <path className="scan" d="M0 0V174" stroke="#ff762b"/>
-    </> : index===1 ? <>
-      {[28,87,146].map(y=><g key={y}>
-        <path d={'M42 87 C130 87 100 '+y+' 180 '+y+' S230 87 318 87'} opacity=".5"/>
-        <path className="packet" pathLength="100" strokeDasharray="15 85" strokeWidth="3" stroke="#ff762b"
-          d={'M42 87 C130 87 100 '+y+' 180 '+y+' S230 87 318 87'}/>
-        <rect x="166" y={y-14} width="28" height="28" rx="7" fill="#252627"/>
-      </g>)}
-      {[42,318].map(x=><circle key={x} cx={x} cy="87" r="11" fill="#ff762b" stroke="none"/>)}
-    </> : <>
-      {Array.from({length:6},(_,i)=><g key={i} transform={'translate(180 '+(43+18*i)+')'}>
-        <path d="M-96 0L0 -35L96 0L0 35Z" stroke={i===2?'#ff762b':'currentColor'} opacity=".72" fill={i===2?'#ff762b':'#191a1c'}/>
-        <path d="M-64 12L32 -23M-32 23L64 -12M-64 -12L32 23M-32 -23L64 12" opacity=".42"/>
-      </g>)}
-    </>}
-  </svg>;
-}
-
 export function Portfolio({base}:{base:string}) {
   return <section className="frame portfolio" id="projects">
     <h2>Research projects</h2>
-    <div>{projects.map((project,index)=><article key={project.name}>
-      <ProjectDrawing index={index}/>
+    <div>{researchProjects.map(project=><article key={project.id} data-project={project.id}>
+      <a className="project-cover" href={href(base,project.path)} aria-label={'Explore '+project.title}>
+        <ProjectMark base={base} id={project.id}/>
+      </a>
       <p className="eyebrow">{project.domain}</p>
-      <h3>{project.name}</h3>
+      <h3>{project.title}</h3>
       <p>{project.description}</p>
-      <p>{project.evidence}</p>
+      <p>{project.example}</p>
       <div>
-        {index===0 && <a className="text-link" href={href(base,auris.path)}>Explore research <ArrowRight size={15} aria-hidden/></a>}
-        <a className="text-link" href={project.url} aria-label={project.name+' project site'}>Project site <ArrowUpRight size={15} aria-hidden/></a>
-        {index===1 && <a className="text-link" href={projects[1].repository}>View source <ArrowUpRight size={15} aria-hidden/></a>}
+        <a className="text-link" href={href(base,project.path)} aria-label={project.title+' overview'}>Overview <ArrowRight size={15} aria-hidden/></a>
+        <a className="text-link" href={project.url} aria-label={project.title+' project site'}>Project site <ArrowUpRight size={15} aria-hidden/></a>
       </div>
     </article>)}</div>
   </section>;

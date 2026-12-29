@@ -3,7 +3,7 @@ import { Assembly, Opening } from './assembly';
 import { publications } from './content';
 import { MotionMark } from './motion-mark';
 import { href } from './routes';
-import { Showcase, Stack } from './showcase';
+import { Showcase, ProjectDirectory } from './showcase';
 
 export function Home({ base }: { base: string }) {
   return (
@@ -21,8 +21,8 @@ export function Home({ base }: { base: string }) {
         </div>
         <Assembly />
       </section>
+      <ProjectDirectory base={base}/>
       <Showcase base={base}/>
-      <Stack/>
       <section className="home-library frame" aria-labelledby="library-title">
         <div>
           <MotionMark/>

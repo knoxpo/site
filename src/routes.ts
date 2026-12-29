@@ -1,4 +1,5 @@
 import { createRouteMatcher, defineRoutes, RouteError } from '@joinbud/router';
+import { projectPages } from './projects';
 
 export const sections = [
   { id: 'home', path: '/', title: 'Knowledge into power.', label: 'Home', description: 'Knoxpo researches computing systems, builds software for clients and develops products for businesses.' },
@@ -14,8 +15,6 @@ export const sections = [
   { id: 'partnerships', path: '/partnerships/', title: 'Find a shared problem.', label: 'Partnerships', description: 'Collaborate on a research question, connect software across teams or explore a commercial opportunity with Bidancer.' },
 ] as const;
 
-
-
 export const articles = [
   { id: 'embedded-validation', path: '/publications/validating-embedded-systems/', title: 'How we validate embedded systems', label: 'Publications', description: 'What hardware and emulator tests can tell us about an embedded operating system.' },
   { id: 'one-knoxpo', path: '/insights/one-knoxpo/', title: 'One Knoxpo, three ways to build', label: 'Insights', description: 'Introducing the Knoxpo corporate site and the work of Research, Engineering, and Ventures.' },
@@ -26,11 +25,7 @@ const policies = [
   { id: 'terms-and-conditions', path: '/terms-and-conditions/', title: 'Terms & Conditions', label: 'Knoxpo', description: 'Knoxpo’s terms and conditions.' },
 ] as const;
 
-export const auris = {
-  id: 'auris', path: '/research/auris-micro-os/', title: 'Auris Micro OS', label: 'Research',
-  description: 'Explore embedded systems research at Knoxpo and simulate firmware recovery on a small device.',
-} as const;
-export const pages = [...sections, ...articles, auris, ...policies];
+export const pages = [...sections, ...articles, ...projectPages, ...policies];
 export type Page = (typeof pages)[number];
 
 export const legacy = {

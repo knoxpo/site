@@ -1,14 +1,18 @@
 import { useLayoutEffect, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ArrowRight, BookOpen, BriefcaseBusiness, Building2, ChevronDown, CodeXml, Cpu, Database, FileText, GitBranch, Handshake, Layers, Microscope, Package, PanelsTopLeft, ShoppingBag, Users, Workflow, type LucideIcon } from 'lucide-react';
-import { auris, href } from './routes';
-import { projects } from './content';
+import { ArrowRight, BookOpen, BriefcaseBusiness, Building2, ChevronDown, FileText, GitBranch, Handshake, Layers, Microscope, Package, PanelsTopLeft, Users, Workflow, type LucideIcon } from 'lucide-react';
+import { href } from './routes';
+import { auris, bidancer, joinbud, unified, type Project } from './projects';
+import { ProjectMark } from './brand';
 
-type Entry = [LucideIcon,string,string,string];
+type Entry = [LucideIcon | Project,string,string,string];
+function projectLink(project: Project, detail: string): Entry {
+  return [project,project.title,detail,project.path];
+}
 type Group = { label:string; path:string; items:Entry[] };
 const research:Group = {label:'Research',path:'/research/',items:[
-  [Cpu,'Auris Micro OS','Explore embedded systems and firmware recovery.',auris.path],
-  [CodeXml,'JoinBud','Build web and native apps with TypeScript.',projects[1].url],
-  [Database,'Unified DB','Plan schema changes across databases.',projects[2].url],
+  projectLink(auris,'Explore embedded systems and firmware recovery.'),
+  projectLink(joinbud,'Build web and desktop apps with TypeScript.'),
+  projectLink(unified,'Plan changes for PostgreSQL and Redis.'),
 ]};
 const engineering:Group = {label:'Engineering',path:'/engineering/',items:[
   [PanelsTopLeft,'Product development','Design and build web and mobile apps.','/engineering/#product-engineering'],
@@ -16,7 +20,7 @@ const engineering:Group = {label:'Engineering',path:'/engineering/',items:[
   [Workflow,'Integration','Connect enterprise software and data.','/engineering/#enterprise'],
 ]};
 const ventures:Group = {label:'Ventures',path:'/ventures/',items:[
-  [ShoppingBag,'Bidancer','Find verified buyers and suppliers.','https://bidancer.com/'],
+  projectLink(bidancer,'Meet verified buyers and suppliers.'),
   [Handshake,'Partnerships','Discuss a commercial collaboration.','/partnerships/'],
 ]};
 const company:Group = {label:'Company',path:'/about/',items:[
@@ -158,9 +162,9 @@ export function DesktopNav({base,division,local}:{base:string;division?:string;l
         <div className="menu-items" onPointerLeave={e=>{e.currentTarget.dataset.tracking='false'}}>
           {current.items.map(([Icon,name,detail,url])=><a key={name} href={href(base,url)}
             onPointerEnter={e=>highlight(e.currentTarget)} onFocus={e=>highlight(e.currentTarget)}>
-            <Icon size={19} strokeWidth={1.7} aria-hidden/>
+            {'division' in Icon ? <ProjectMark id={Icon.id} base={base}/> : <Icon size={19} strokeWidth={1.7} aria-hidden/>}
             <span>{name}<small>{detail}</small></span>
-            {url.startsWith('https')?<ArrowUpRight size={15}/>:<ArrowRight size={15}/>}
+            <ArrowRight size={15} aria-hidden/>
           </a>)}
         </div>
         <a className="nav-overview" href={href(base,current.path)}>{active==='All Knoxpo'?'Knoxpo home':active==='Company'?'About Knoxpo':active==='Resources'?'Browse publications':'Explore Knoxpo '+active}<ArrowRight size={15}/></a>

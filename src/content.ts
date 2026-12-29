@@ -1,32 +1,6 @@
 import validation from './content/embedded-validation.md?raw';
 import relaunch from './content/one-knoxpo.md?raw';
 
-export const projects = [
-  {
-    name: 'Auris Micro OS',
-    domain: 'Embedded systems',
-    description: 'A small real-time operating system in Rust for resource-constrained embedded systems.',
-    evidence: 'Start with the ESP32 examples to see how the kernel schedules work and how a device can return to a previous firmware image.',
-    url: 'https://auris.knoxpo.com/',
-    repository: 'https://github.com/knoxpo/auris-micro-os',
-  },
-  {
-    name: 'JoinBud',
-    domain: 'Developer infrastructure',
-    description: 'A TypeScript toolchain and React-based framework for building web and native applications.',
-    evidence: 'Follow a route from a URL to a rendered screen, or inspect how Delta tracks the values a component reads.',
-    url: 'https://joinbud.knoxpo.com/',
-    repository: 'https://github.com/knoxpo/joinbud',
-  },
-  {
-    name: 'Unified DB',
-    domain: 'Data interoperability',
-    description: 'Research into planning and managing schemas across database systems.',
-    evidence: 'The project explores how teams can compare a proposed schema with an existing database before applying changes.',
-    url: 'https://unified-orm.knoxpo.com/',
-  },
-] as const;
-
 export const divisions = [
   { name: 'Research', path: '/research/', description: 'We study how embedded devices recover, how software reacts to change and how databases evolve. Our three research projects are Auris Micro OS, JoinBud and Unified DB.', cta: 'Explore research', icon: 'research' },
   { name: 'Engineering', path: '/engineering/', description: 'We build web and mobile applications for clients, connect existing business systems and help teams modernize software they already run.', cta: 'Explore engineering', icon: 'engineering' },

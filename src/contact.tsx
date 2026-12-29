@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Check, Copy, MapPin } from 'lucide-react';
 import { Button } from './components/ui/button';
 import { CityArt } from './city-art';
-import { contacts, projects } from './content';
+import { ProjectMark } from './brand';
+import { projectPages } from './projects';
+import { contacts } from './content';
 import { Brief } from './discovery';
 
 // Use Knoxpo's visitor addresses. Keep each directions link in sync with its text.
@@ -47,7 +49,7 @@ function MailFlight() {
   </svg>;
 }
 
-export function Contact() {
+export function Contact({base}:{base:string}) {
   return <>
     <section className="frame reach-us">
       <div>
@@ -89,8 +91,8 @@ export function Contact() {
         <p>Find documentation, examples and support on the project’s own site.</p>
       </div>
       <div>
-        {[{name:'Bidancer',url:'https://bidancer.com/'},...projects].map(({name,url})=>
-          <a key={name} href={url}>{name} <ArrowUpRight size={17} aria-hidden/></a>)}
+        {projectPages.map(({id,title,url})=>
+          <a key={id} href={url}><ProjectMark id={id} base={base}/>{title} <ArrowUpRight size={17} aria-hidden/></a>)}
       </div>
     </section>
   </>;

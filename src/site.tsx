@@ -11,8 +11,10 @@ import { signal } from '@joinbud/delta';
 import { useDeltaValue } from '@joinbud/delta-react';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { contacts, divisions, launchArticle, projects, publications } from './content';
-import { auris, href, sections } from './routes';
+import { contacts, divisions, launchArticle, publications } from './content';
+import { href, sections } from './routes';
+import { bidancer, projectPages } from './projects';
+import { ProjectMark } from './brand';
 import privacy from './content/privacy-policy.html?raw';
 import terms from './content/terms-and-conditions.html?raw';
 import type { Page } from './routes';
@@ -44,13 +46,14 @@ function Navigation({ base, page }: SiteProps) {
   const header = useRef<HTMLElement>(null);
   const [isOpen] = useState(() => signal(false));
   const open = useDeltaValue(isOpen);
-  const division = divisions.find(d=>page?.id===d.icon || (page?.id==='auris' && d.icon==='research'));
+  const owner = page && 'division' in page ? page.division : page?.id;
+  const division = divisions.find(d=>owner===d.icon);
   const company = sections.filter(item=>['about','insights','careers','partnerships'].includes(item.id));
   const library = sections.filter(item=>['publications','open-source'].includes(item.id));
   const local = {
     research: [['Projects','/research/#projects'],['Publications','/publications/'],['Open source','/open-source/']],
     engineering: [['Services','/engineering/#services'],['Project planner','/engineering/#capabilities'],['How we work','/engineering/#process']],
-    ventures: [['Bidancer','/ventures/#bidancer'],['Marketplace','/ventures/#marketplace'],['Partnerships','/partnerships/']],
+    ventures: [['Bidancer',bidancer.path],['Marketplace','/ventures/#marketplace'],['Partnerships','/partnerships/']],
   };
   const contact = division && division.icon !== 'engineering' ? '/contact/#'+(division.icon==='ventures'?'partnerships':division.icon) : '/contact/';
   useEffect(() => {
@@ -79,7 +82,7 @@ function Navigation({ base, page }: SiteProps) {
 
   function link(item: typeof sections[number]) {
     return <a key={item.id} href={href(base,item.path)}
-      aria-current={page?.path === item.path || (page?.id === 'auris' && item.id === 'research') ? 'page' : undefined}>{item.label}</a>;
+      aria-current={page?.path === item.path ? 'page' : undefined}>{item.label}</a>;
   }
 
   return <header className="header" ref={header}>
@@ -128,9 +131,9 @@ function Footer({ base }: { base: string }) {
           </div>
           <div>
             <h2>Projects</h2>
-            <Link to={auris.path}>Auris Micro OS</Link>
-            {projects.slice(1).map(item=><Link key={item.name} to={item.url}>{item.name}<ArrowUpRight aria-hidden size={14}/></Link>)}
-            <Link to="https://bidancer.com/">Bidancer<ArrowUpRight aria-hidden size={14}/></Link>
+            {projectPages.map(item=><Link key={item.id} to={item.path}>
+              <ProjectMark id={item.id} base={base} small/>{item.title}
+            </Link>)}
           </div>
           {Object.entries({
             Resources: ['publications','open-source','insights'],
@@ -186,7 +189,7 @@ function Intro({ page, base,topic,choose }: { page: Page; base: string; topic:nu
         <Guide id={page.id} base={base}/>}
       {page.id === 'insights' && <InsideMark/>}
       {page.id === 'publications' && <div className="explorer">
-        <Paths kind="publications" active={topic} select={choose} labels={[...topicNames]}/>
+        <Paths base={base} kind="publications" active={topic} select={choose} labels={[...topicNames]}/>
         <div className="picker" role="group" aria-label="Publication topics">
           {topicNames.map((name,i)=><Button key={name} variant="ghost" aria-pressed={i===topic} onClick={()=>choose(i)}>{name}</Button>)}
         </div>
@@ -212,7 +215,7 @@ function SectionContent({ page, base,topic }: { page: Page; base: string; topic:
     case 'publications':
       return <PublicationList base={base} topic={topic} />;
     case 'open-source':
-      return <Repositories/>;
+      return <Repositories base={base}/>;
     case 'insights':
       return <Updates base={base}/>;
     case 'about':
@@ -279,11 +282,14 @@ async function pageContent({ base, page }: SiteProps) {
     }
     case 'contact': {
       const { Contact } = await import('./contact');
-      return <Contact/>;
+      return <Contact base={base}/>;
     }
-    case 'auris': {
-      const { Auris } = await import('./labs');
-      return <Auris base={base}/>;
+    case 'auris':
+    case 'joinbud':
+    case 'unified-db':
+    case 'bidancer': {
+      const { ProjectPage } = await import('./project-pages');
+      return <ProjectPage base={base} project={page}/>;
     }
     case 'engineering':
     case 'research':

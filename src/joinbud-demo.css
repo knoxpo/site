@@ -1,0 +1,78 @@
+.jb-invoice {
+  --jb-ink: #113c32;
+  --jb-accent: #116657;
+  --jb-soft: #e1f5ed;
+  --jb-line: #d3e3dc;
+  --jb-pad: clamp(16px, 5.5cqi, 32px);
+  container-type: inline-size;
+  min-width: 0;
+  border-radius: 16px;
+  background: #fcfcf9;
+  color: var(--jb-ink);
+  font-variant-numeric: tabular-nums;
+}
+.jb-invoice strong {font-weight: 550}
+.jb-invoice-head, .jb-total, .jb-invoice-head span {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.jb-invoice-head {
+  margin-inline: var(--jb-pad);
+  padding-block: 22px 18px;
+  border-bottom: 1px solid var(--jb-line);
+}
+.jb-invoice-head h3 {font-size: 20px; letter-spacing: -.035em; line-height: 1.2}
+.jb-invoice-head span {font-weight: 550; gap: 5px}
+.jb-invoice ul {margin-inline: var(--jb-pad)}
+.jb-line {
+  display: grid;
+  grid-template-columns: 54px 1fr auto 5.5em;
+  align-items: center;
+  gap: 12px;
+  padding-block: 22px;
+}
+.jb-line + .jb-line {border-top: 1px solid var(--jb-line)}
+.jb-stationery {width: 100%; height: auto}
+.jb-item {display: grid; gap: 2px}
+.jb-item strong, .jb-amount, .jb-total strong {font-size: 16px}
+.jb-item span, .jb-total span {color: #45635c}
+.jb-stepper {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #c2d4cc;
+}
+.jb-stepper span {min-width: 24px; text-align: center; font-weight: 550}
+.jb-stepper button {width: 42px; height: 42px; border-radius: 10px}
+.jb-stepper button:enabled:is(:focus-visible,:hover) {background: var(--jb-soft)}
+.jb-stepper button:focus-visible {outline: 2px solid var(--jb-accent); outline-offset: 1px}
+.jb-amount {justify-self: end; color: var(--jb-accent); white-space: nowrap}
+.jb-total {
+  border-radius: 0 0 16px 16px;
+  border-top: 1px dashed #99bfb2;
+  background: var(--jb-soft);
+  padding: 20px var(--jb-pad);
+}
+.jb-total span {display: block; margin-top: 2px}
+.jb-total .jb-amount {font: 600 clamp(22px, 5.5cqi, 30px)/1.2 var(--font-display); letter-spacing: -.03em}
+@container (width < 430px) {
+  .jb-line {grid-template-columns: 46px 1fr auto; gap: 10px 12px; padding-block: 16px}
+  .jb-stationery {grid-row: 1/3; align-self: start}
+  .jb-item {grid-column: 2/4; display: flex; justify-content: space-between; align-items: center}
+  .jb-stepper {justify-self: start}
+  .jb-stepper button {width: 40px}
+  .jb-total {padding-block: 18px}
+}
+@container (width < 340px) {
+  .jb-invoice-head h3 {font-size: 18px}
+  .jb-line {grid-template-columns: 36px 1fr auto; column-gap: 8px}
+  .jb-invoice-head img {width: 26px}
+  .jb-total span {font-size: 13px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .jb-amount[data-edited=true] {animation: jb-recalculate .7s ease-out}
+  @keyframes jb-recalculate {
+    0%, 40% {background: #fce2e6; color: #922442; box-shadow: 0 0 0 5px #fce2e6; border-radius: 4px}
+    16% {translate: 0 -2px}
+  }
+}

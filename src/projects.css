@@ -1,0 +1,153 @@
+/* The project art has its own safe area. Keep a stable slot in each row. */
+.project-mark {display:block;flex:none;width:var(--mark,32px);height:var(--mark,32px);object-fit:contain}
+.project-mark:is([data-brand=joinbud],[data-brand=unified-db]) {scale:1.2}
+.menu-items .project-mark {--mark:29px;margin:4px}
+.search-box nav .project-mark {--mark:24px}
+.search-box nav a:has(.project-mark) svg,.product-support a>svg {margin-left:auto}
+.product-support a {--mark:26px;gap:14px}
+.footer-main .project-mark {--mark:18px;margin-right:3px}
+.footer-main nav a:has(.project-mark) {gap:7px}
+.repositories h3 a,.project-label {display:inline-flex;align-items:center;gap:10px}
+.repositories h3 svg {color:var(--color-link)}
+.paths button.endpoint:has(img) {background:white}
+.paths button.endpoint[aria-pressed=true]:has(img) {outline:2px solid var(--color-signal);outline-offset:3px}
+.paths .project-mark {--mark:clamp(24px,3vw,32px)}
+.bidancer-wordmark {width:min(100%,330px);height:auto}
+.venture-story h2 a {display:inline-block;padding-block:8px;vertical-align:middle}
+.venture-story .bidancer-wordmark {width:204px}
+.project-label {--mark:26px;color:#f5f4ff;font-size:16px;font-weight:550;margin-bottom:18px}
+.project-label svg {color:#b6b5ff}
+.project-label:hover {text-decoration:underline}
+.project-label+h2 {margin-bottom:18px}
+
+.project-directory,.project-others {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+  padding-block:26px;border-top:1px solid var(--line)
+}
+.project-directory a,.project-others a {
+  display:flex;align-items:center;justify-content:center;gap:14px;min-height:54px;
+  font:550 clamp(18px,1.5vw,21px)/1.2 var(--font-display);letter-spacing:-.035em;
+}
+.project-directory a+a {border-left:1px solid var(--line)}
+.project-directory a svg,.project-others a svg {color:var(--color-graphite);flex:none}
+:is(.project-others,.project-directory) a:is(:hover,:focus-visible) {color:var(--color-link)}
+.project-others {margin-bottom:24px}
+.project-others h2 {align-self:center;font-size:22px;line-height:1.2}
+
+/* Project colors are confined to the portfolio and the four project pages. */
+[data-project=auris] {--accent:#5151a8;--tint:#e3e4ff;--bright:#b5b4ff;--glow:#35347950}
+[data-project=joinbud] {--accent:#096355;--tint:#cdeee6;--bright:#69dfbe;--glow:#17675b50}
+[data-project=unified-db] {--accent:#a84020;--tint:#f9dfcb;--bright:#ffaf87;--glow:#9845293a}
+[data-project=bidancer] {--accent:#a03b05;--tint:#ffe2c5;--bright:#ffa768;--glow:#b4491436}
+.project-cover {
+  position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;
+  border-radius:14px;aspect-ratio:2/1;background:linear-gradient(155deg,#ffffff9e,transparent),var(--tint)
+}
+.project-cover::before,.project-hero::before {
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(var(--accent) .7px,transparent 1px) center/14px 14px;
+  mask-image:radial-gradient(ellipse,transparent 10%,#000);opacity:.19
+}
+.project-cover::after {
+  content:'';position:absolute;z-index:-1;height:100%;aspect-ratio:1;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--accent) 12%,transparent);
+  box-shadow:0 0 0 26px #ffffff2b,0 0 0 56px #ffffff24,0 0 0 89px #ffffff1a
+}
+.project-cover .project-mark {width:24%;height:auto;filter:drop-shadow(0 8px 10px var(--glow))}
+.project-cover:focus-visible {outline-color:var(--accent)}
+.portfolio [data-project] .text-link {color:var(--accent)}
+.project-hero {
+  position:relative;isolation:isolate;
+  background:radial-gradient(ellipse 46% 75% at 72% 53%,var(--tint),transparent),#fcfbf9
+}
+.project-hero::before {mask-image:radial-gradient(ellipse 32% 54% at 71% 53%,#000,transparent);opacity:.28}
+.project-hero .frame {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:4%;align-items:center;
+  min-height:480px;padding-block:clamp(38px,4vw,60px)
+}
+.project-back {display:inline-flex;align-items:center;gap:9px;min-height:40px;font-weight:500;color:var(--color-graphite)}
+.project-back:is(:hover,:focus-visible) {color:var(--accent)}
+.project-hero h1 {
+  display:flex;align-items:center;gap:.32em;min-height:70px;margin-block:20px 24px;
+  font-size:clamp(38px,4vw,54px);font-weight:600;--mark:1.16em
+}
+.auris-wordmark {width:min(100%,236px);height:auto}
+.project-statement {
+  max-width:25ch;font:550 clamp(25px,2.35vw,34px)/1.16 var(--font-display);
+  letter-spacing:-.04em;text-wrap:balance
+}
+.project-summary {font-size:16px;line-height:1.7;color:var(--color-graphite);max-width:50ch;margin-top:16px;text-wrap:pretty}
+.project-hero .actions {margin-top:24px;gap:6px 22px}
+.project-hero .actions a {gap:9px}
+.project-hero .button {border-radius:30px;padding:10px 18px;background:var(--accent);color:white}
+[data-project=bidancer] .project-hero .button {background:#ff761c;color:#161513}
+.project-hero .button:hover {background:#1b1c1f;color:white}
+.project-hero .text-link,.project-topics h3 svg,.project-guides .text-link,.project-guides svg {color:var(--accent)}
+.project-artwork {display:block;width:100%;height:auto;max-width:600px;justify-self:center}
+.project-hero .assembly {max-height:408px}
+.project-hero .device-toggle {min-height:40px;height:auto;background:#ffffffc9;color:var(--accent);border:1px solid #c6c6e4}
+.project-hero .device-toggle:hover {background:var(--tint)}
+.project-example {background:radial-gradient(ellipse at 76% 50%,var(--glow),transparent 65%),#141517}
+.project-example .eyebrow>span:first-child:empty {background:var(--bright)}
+.project-example .text-link {color:var(--bright)}
+.project-example .console button:focus-visible {outline:2px solid var(--bright);outline-offset:3px}
+.project-example .console {background:#1d1d2b;border:1px solid #ffffff26}
+.project-example .console .button {background:var(--bright);color:var(--color-ink)}
+.project-example .console .written {background:var(--bright)}
+.project-example .console :is(.slots span,.readout strong) {color:var(--bright)}
+.project-example .console .slots [data-restored=true] {background:var(--glow);border-color:var(--bright)}
+.project-topics>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-top:32px}
+.project-topics article {border-top:1px solid var(--line);padding-top:24px}
+.project-topics h3 a,.project-guides>div+div a {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.project-topics h3 a {font-size:20px;line-height:1.2;min-height:40px;letter-spacing:-.035em}
+.project-topics p {margin-top:6px;line-height:1.75;color:var(--color-graphite)}
+.project-guides .text-link {margin-top:0}
+.project-guides>div+div a {border-top:1px solid var(--line);padding-block:14px;font-weight:500}
+.project-guides>div+div a:last-child {border-bottom:1px solid var(--line)}
+:is(.project-topics,.project-guides) a:is(:hover,:focus-visible) {color:var(--accent)}
+:is(.project-topics,.project-guides) svg {flex:none}
+@media(prefers-reduced-motion:no-preference) {
+  .project-cover .project-mark,:is(.project-directory,.project-others) a svg {transition:transform .3s ease-out}
+  .project-cover:is(:hover,:focus-visible) .project-mark {transform:translateY(-4px) scale(1.07)}
+  :is(.project-directory,.project-others) a:is(:hover,:focus-visible) svg {transform:translateX(4px)}
+  .project-hero .frame>div:first-child {animation:home-enter .46s ease-out both}
+  .bd-stamp {animation:bd-pop .7s cubic-bezier(.2,.9,.32,1.3) both}
+  .bd-tick {stroke-dasharray:1;animation:bd-check .42s .36s ease both}
+  @keyframes bd-pop {from {transform:translateY(16px);opacity:0}}
+  @keyframes bd-check {from{stroke-dashoffset:1}}
+}
+@media(max-width:970px) {
+  .project-directory a,.project-others a {gap:9px;--mark:26px;font-size:17px}
+  .project-hero .frame {grid-template-columns:1.07fr 1fr;gap:1%}
+  .project-directory a svg {display:none}
+}
+@media(max-width:760px) {
+  .project-directory {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding-block:16px}
+  .project-directory a {justify-content:start}
+  .project-directory a+a {border:none}
+  .project-hero .frame {grid-template-columns:minmax(0,1fr);padding-block:24px;gap:18px}
+  .project-hero {background:radial-gradient(ellipse 75% 32% at 65% 81%,var(--tint),transparent),#fcfbf9}
+  .project-hero::before {mask-image:radial-gradient(ellipse 55% 34% at 55% 78%,#000,transparent)}
+  .project-hero h1 {min-height:44px;font-size:38px;margin-block:14px 20px}
+  .project-summary {font-size:15px}
+  .auris-wordmark {width:182px}
+  .project-hero .bidancer-wordmark {width:236px}
+  .project-hero .actions {margin-top:18px;gap:4px 16px}
+  .project-hero .button {padding-inline:14px}
+  .project-artwork {max-width:456px}
+  .project-hero .assembly {max-height:310px}
+  .project-topics>div {grid-template-columns:1fr;gap:20px;margin-top:20px}
+  .project-topics article {padding-top:14px}
+  .project-topics p {margin-top:2px}
+  .project-others {grid-template-columns:1fr;gap:6px;padding-block:32px}
+  .project-others h2 {margin-bottom:12px}
+  .project-others a {justify-content:start;gap:14px}
+  .project-others svg {margin-left:auto}
+  .project-guides {gap:16px}
+}
+@media(max-width:410px) {
+  .project-directory a {font-size:15px;--mark:24px}
+  .project-hero .actions {align-items:flex-start;flex-direction:column}
+  .project-hero .actions a {min-height:44px}
+  .footer-main nav a:has(.project-mark) {gap:4px}
+}

@@ -24,8 +24,8 @@ function Materials() {
       <stop stopColor="#585b65"/><stop offset=".52" stopColor="#22242a"/><stop offset="1" stopColor="#101114"/>
     </linearGradient>
     <radialGradient id="light">
-      <stop stopColor="#fffad4"/><stop offset=".34" stopColor="#ffbd53"/>
-      <stop offset=".74" stopColor="#ff6b1e"/><stop offset="1" stopColor="#e54909"/>
+      <stop stopColor="#ffffff"/><stop offset=".34" stopColor="#9b9afc"/>
+      <stop offset=".74" stopColor="#7373e5"/><stop offset="1" stopColor="#48419c"/>
     </radialGradient>
     <radialGradient id="shade">
       <stop stopColor="#332f32" stopOpacity=".45"/><stop offset="1" stopColor="#524a46" stopOpacity="0"/>
@@ -82,7 +82,7 @@ function Foundation() {
         <rect x="-126" y="-126" width="252" height="252" rx="9" fill="url(#carbon)"/>
         <rect x="-124" y="-124" width="248" height="248" rx="8" fill="url(#mesh)"/>
         <circle r="93" fill="#25262a" stroke="#929399" strokeWidth="2"/>
-        <circle r="83" fill="none" stroke="#ff8a40" strokeWidth="3"/>
+        <circle r="83" fill="none" stroke="#8684ec" strokeWidth="3"/>
       </g>
     </g>
   </g>;
@@ -91,7 +91,7 @@ function Foundation() {
 function Engine() {
   return <g className="engine">
     {sequence(5).map(i => <g className="rim" key={i} transform={`translate(0 ${32-i*7}) ${face}`}>
-      <rect x="-132" y="-132" width="264" height="264" rx="10" fill="url(#carbon)" stroke={i === 2 ? '#ff7527' : '#878995'} strokeWidth={i === 2 ? 3 : 1}/>
+      <rect x="-132" y="-132" width="264" height="264" rx="10" fill="url(#carbon)" stroke={i === 2 ? '#7475d6' : '#878995'} strokeWidth={i === 2 ? 3 : 1}/>
     </g>)}
     <g className="surface" transform={face}>
       <rect x="-131" y="-131" width="262" height="262" rx="10" fill="url(#carbon)" stroke="#91949b"/>
@@ -104,10 +104,10 @@ function Engine() {
         <circle cx="-104" cy="-95" r="2.3" fill="#ff8037"/>
       </g>)}
       <circle r="86" fill="url(#alloy)"/><circle r="80" fill="#17191d"/>
-      <circle r="69" fill="#ff6517" filter="url(#bloom)"/>
-      <circle r="63" fill="url(#light)" stroke="#ffdfa6" strokeWidth="2"/>
-      <circle r="51" fill="none" stroke="#ffead2" strokeDasharray="1 3" strokeWidth="9"/>
-      <circle r="33" fill="none" stroke="#fff4c1" strokeWidth="2"/>
+      <circle r="69" fill="#6965e6" filter="url(#bloom)"/>
+      <circle r="63" fill="url(#light)" stroke="#ececff" strokeWidth="2"/>
+      <circle r="51" fill="none" stroke="#e5e6ff" strokeDasharray="1 3" strokeWidth="9"/>
+      <circle r="33" fill="none" stroke="#f2f2ff" strokeWidth="2"/>
     </g>
   </g>;
 }
@@ -126,7 +126,7 @@ function Lens() {
         <use href="#dial" color="#969aa2"/>
         {sides.map(angle => <g key={angle} transform={`rotate(${angle})`}>
           <use href="#socket" x="-125" y="-125"/>
-          <path d="M0 -134v51" stroke="#ff6b1e" strokeWidth="2"/>
+          <path d="M0 -134v51" stroke="#7373e5" strokeWidth="2"/>
         </g>)}
         <circle r="72" fill="url(#glass)" stroke="#fff" strokeWidth="3"/>
         <circle r="68" fill="none" stroke="#9a9ea4"/>
@@ -148,9 +148,9 @@ export function Processor() {
       <Foundation/>
       <Engine/>
       <g className="beam">
-        <path d="M-42 0L-13 -102H13L42 0Z" fill="#ff9b45" opacity=".65" filter="url(#bloom)"/>
-        <path d="M0 -102V0" stroke="#ff7828" strokeWidth="6"/>
-        <path d="M0 -102V0" stroke="#fff7ce" strokeWidth="2"/>
+        <path d="M-42 0L-13 -102H13L42 0Z" fill="#8173ff" opacity=".65" filter="url(#bloom)"/>
+        <path d="M0 -102V0" stroke="#8978ff" strokeWidth="6"/>
+        <path d="M0 -102V0" stroke="#f5f4ff" strokeWidth="2"/>
       </g>
       <Lens/>
     </g>

@@ -167,8 +167,8 @@ dialog::backdrop { background:#19181766; backdrop-filter:blur(7px); }
 .reading nav { position:sticky; top:106px; display:grid; font-size:14px; }
 .reading nav a { padding:11px 0; border-bottom:1px solid var(--line); }
 .prose h2:target { color:var(--color-link); }
-.intro:has(.sculpture),.auris,.lab { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:7%; padding-block:clamp(42px,6vw,90px); }
-.intro:has(.sculpture) h1,.lab h2,.auris h1 { font-size:var(--page-size); margin:20px 0; }
+.intro:has(.sculpture) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:7%; padding-block:clamp(42px,6vw,90px); }
+.intro:has(.sculpture) h1 { font-size:var(--page-size); margin:20px 0; }
 .intro>.sculpture,.intro>.study { max-width:460px; justify-self:center; }
 .brief { background:white; padding:clamp(18px,3vw,38px); border:1px solid var(--line); border-radius:10px; font-size:14px; }
 .brief label { display:block; font-weight:500; }
@@ -177,7 +177,6 @@ dialog::backdrop { background:#19181766; backdrop-filter:blur(7px); }
 .brief textarea::placeholder { color:#646668; }
 
 /* Working models */
-.lab { border-top:1px solid var(--line); }
 .console { background:linear-gradient(130deg,#28292e,#141517); color:#eee; border-radius:12px; padding:clamp(18px,2.5vw,36px); font-size:14px; box-shadow:0 14px 32px #201a1117; }
 .console :focus-visible { outline-color:#ff9853; }
 .readout { font:14px var(--font-mono); }
@@ -200,17 +199,12 @@ dialog::backdrop { background:#19181766; backdrop-filter:blur(7px); }
 .device[data-expanded=false] .lens { transform:translateY(88px); }
 .device[data-expanded=false] .foundation { transform:translateY(-62px); }
 .device[data-expanded=false] .beam { transform:scaleY(.14); }
-.auris .actions { margin-top:26px; }
-.resources { padding:40px 0 90px; display:grid; }
-.resources h2 { font-size:var(--section-size); margin-bottom:24px; }
-.resources a { border-top:1px solid var(--line); padding:20px 0; font-weight:550; }
-.resources a:hover { color:var(--color-link); }
 @media(max-width:1000px){
   .find { margin-left:auto; }
   .header-contact { margin:0; }
 }
 @media(max-width:760px){
-  .intro:has(.sculpture),.lab,.auris,.reading { grid-template-columns:minmax(0,1fr); gap:30px; }
+  .intro:has(.sculpture),.reading { grid-template-columns:minmax(0,1fr); gap:30px; }
   .reading nav { position:static; }
   .header-inner { gap:3px; }
   .device { overflow:clip; }
@@ -220,7 +214,7 @@ dialog::backdrop { background:#19181766; backdrop-filter:blur(7px); }
   .header-contact svg { display:none; }
 }
 @media(scripting:none){
-  .find,.lab,.device-toggle,.brief { display:none; }
+  .find,.device-toggle,.brief { display:none; }
 }
 
 /* The orange seam travels between chapters as they enter the viewport. */
@@ -244,7 +238,7 @@ dialog::backdrop { background:#19181766; backdrop-filter:blur(7px); }
   .assembly .lens { animation:glass-in 1.5s ease; }
   .assembly .traces { animation:wire-in 2s ease; stroke-dasharray:500; }
   .assembly .engine { animation:appear .9s ease; }
-  .intro>div:first-child,.auris>div:first-child,dialog[open] {animation:reveal-menu .22s ease-out both}
+  .intro>div:first-child,dialog[open] {animation:reveal-menu .22s ease-out both}
   @keyframes orbit { from { transform:rotate(-115deg); } }
 
   @keyframes lift { 50% { transform:translateY(-10px); } }
@@ -281,14 +275,11 @@ dialog::backdrop { background:#19181766; backdrop-filter:blur(7px); }
   --color-border: var(--line);
   --color-ring: var(--color-signal);
 }
-.divisions,.toolstrip,.contact-band {
+.divisions,.contact-band {
   --surface:#111213; --type:#fcfcfa; --soft:#242425; --subtle:#bbb9b6; --line:#ffffff26;
   background:var(--surface); color:var(--type);
 }
 .divisions :focus-visible {outline:2px solid #ff924f;outline-offset:3px}
-.toolstrip {border-bottom:1px solid var(--line)}
-.toolstrip .frame {display:flex;align-items:center;gap:24px;padding-block:22px}
-.toolstrip .eyebrow {flex:none}
 .contact-band h2 {font-size:var(--section-size);margin:18px 0 28px;text-wrap:balance}
 .contact-band .button {padding-inline:20px;background:var(--surface);color:white;border-radius:40px}
 .contact-band .button+.button {background:transparent;border:1px solid #11121399;color:var(--surface)}
@@ -330,7 +321,6 @@ dialog::backdrop { background:#19181766; backdrop-filter:blur(7px); }
   .footer-brand p {max-width:52ch;margin:10px 0 6px}
 }
 @media(max-width:760px){
-  .toolstrip .frame {gap:10px}
   .directory>.frame {border-inline:none;padding-inline:0}
   .footer-main nav {grid-template-columns:1.2fr 1fr;gap:24px 12px}
   .footer-main {padding-block:32px}
@@ -343,24 +333,24 @@ dialog::backdrop { background:#19181766; backdrop-filter:blur(7px); }
   .footer-bottom a[href="#main"] {grid-column:2;grid-row:1/3}
 }
 /* Section mastheads and interactive diagrams */
-.intro,.auris {
+.intro {
   position:relative;isolation:isolate;
   background:radial-gradient(ellipse 55% 95% at 80% 55%,#ff782420,transparent);
   color:var(--color-paper);
 }
-.intro::before,.auris::before {
+.intro::before {
   content:'';position:absolute;inset:0;z-index:-2;background:#131415;
   box-shadow:0 0 0 100vmax #131415;clip-path:inset(0 -100vmax);
 }
-.intro::after,.auris::after {
+.intro::after {
   content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(#ffffff24 .8px,transparent 1px) center/14px 14px;
   mask-image:linear-gradient(100deg,transparent 18%,black);
 }
-.intro>div:first-child .eyebrow,.intro .lede,.auris .lede,.intro .article-meta,.intro .explanation {color:#c6c6c5}
+.intro>div:first-child .eyebrow,.intro .lede,.intro .article-meta,.intro .explanation {color:#c6c6c5}
 .intro .guide h2 {color:#fff}
-.intro .eyebrow a,.intro .text-link,.auris .text-link {color:#ff995c}
-.intro :focus-visible,.auris :focus-visible {outline-color:#ff9853}
+.intro .eyebrow a,.intro .text-link {color:#ff995c}
+.intro :focus-visible {outline-color:#ff9853}
 .intro .study {background:transparent;color:#eee}
 .intro .sculpture {filter:drop-shadow(0 16px 32px #ff782428)}
 .counter {float:right;font:12px var(--font-mono);color:var(--color-graphite)}
@@ -384,10 +374,9 @@ dialog::backdrop { background:#19181766; backdrop-filter:blur(7px); }
 .intro .picker button[aria-pressed=false] {color:#d5d5d5;background:transparent}
 .intro .picker button[aria-pressed=false]:hover {background:#38393a}
 .explanation {text-wrap:pretty}
-.auris .device-toggle,.console .switch button {height:auto;min-height:44px;cursor:pointer}
-.auris .device-toggle {color:#171717}
+.console .switch button {height:auto;min-height:44px;cursor:pointer}
 .console .switch button {color:white;background:transparent;border-radius:24px}
-.console .switch button:is(:hover,[aria-pressed=true]) {background:#ff8642;border-color:#ff8642;color:#191919}
+.console .switch button:is(:hover,[aria-pressed=true]) {background:var(--bright);border-color:var(--bright);color:#191919}
 .console .button {height:auto;color:#111;background:#ff8642}
 .console .button:hover {background:white}
 .console .switch {gap:6px}
@@ -403,8 +392,7 @@ button[data-slot=button]:enabled {cursor:pointer}
 @media(prefers-reduced-motion:no-preference) {
   .paths .packet {animation:send-packet 2.3s infinite ease-in-out}
   .explanation>div,.slots .written {animation:appear .38s both}
-  .resources a,.reading nav a {transition:color .22s,padding .22s}
-  .resources a:hover {padding-left:16px}
+  .reading nav a {transition:color .22s,padding .22s}
   .paths button.endpoint:hover {scale:1.06;transform-origin:top left}
 }
 @media(max-width:760px) {
@@ -458,8 +446,6 @@ button[data-slot=button]:enabled {cursor:pointer}
 .divisions .actions a {display:flex;align-items:center;min-height:44px}
 .divisions .actions a:hover {color:#ff995c}
 .divisions .button,.intro .button,.home-hero .button {border-radius:30px}
-.toolstrip {border-top:1px solid var(--line)}
-.toolstrip .eyebrow {color:var(--subtle)}
 @media(prefers-reduced-motion:no-preference){
 }
 @media(max-width:1000px) {
@@ -489,19 +475,10 @@ button[data-slot=button]:enabled {cursor:pointer}
 .portfolio h2 {font-size:var(--section-size);margin-bottom:32px}
 .portfolio>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,46px)}
 .portfolio article {display:flex;flex-direction:column}
-.project-art {width:100%;color:#ccc7bf;background:radial-gradient(#ffffff21 .7px,transparent 1px) center/12px 12px,#191a1c;border-radius:12px}
 .portfolio .eyebrow {margin:24px 0 10px}
 .portfolio h3 {font-size:var(--item-size);margin-bottom:12px}
 .portfolio p:not(.eyebrow) {color:var(--color-graphite);margin-bottom:12px}
 .portfolio article>div {margin-top:auto;display:flex;flex-wrap:wrap;gap:0 18px}
-@media(prefers-reduced-motion:no-preference){
-  .project-art .packet {animation:send-packet 3s linear infinite}
-  .project-art .scan {animation:scan 4s ease-in-out infinite alternate}
-  @keyframes scan {to {translate:360px}}
-  .project-art g {transition:translate .5s}
-  .portfolio article:last-child:hover g:nth-child(-n+3) {translate:0 -8px}
-  .portfolio article:last-child:hover g:nth-child(n+4) {translate:0 8px}
-}
 @media(max-width:760px){
   .portfolio>div {grid-template-columns:minmax(0,1fr);gap:32px}
   .footer-main nav a {line-height:1.3}
@@ -527,19 +504,18 @@ html {scroll-padding-top:70px}
 .header .find {width:40px;min-height:40px}
 .home-hero {padding-block:24px}
 .home-hero .sculpture {max-width:520px;justify-self:center}
-.home-hero h1,.intro h1,.intro:has(h1 em) h1,.divisions h2,.auris h1 {
+.home-hero h1,.intro h1,.intro:has(h1 em) h1,.divisions h2 {
   line-height:1.06;letter-spacing:-.047em;font-weight:550;
 }
 .hero-copy .lede {max-width:52ch}
 .hero-copy .actions {margin-top:24px}
 .home-hero .button,.intro .button,.divisions .button,.contact-band .button {padding:10px 18px;min-height:44px}
-.intro,.intro:has(.explorer),.intro:has(.sculpture),.intro:has(h1 em),.auris,.lab {padding-block:clamp(36px,4vw,58px)}
+.intro,.intro:has(.explorer),.intro:has(.sculpture),.intro:has(h1 em) {padding-block:clamp(36px,4vw,58px)}
 .intro h1 {max-width:24ch}
 .intro .study,.divisions .study {max-height:300px}
 .explanation,.portfolio p:not(.eyebrow) {font-size:14px}
 .divisions [data-slot=tabs-trigger] {min-height:60px;font-size:17px}
 .divisions .actions {margin-top:10px}
-.lab h2,.resources h2 {font-size:var(--section-size);line-height:1.13}
 .reading .prose h2 {font-size:1.45em}
 html {scroll-padding-top:64px}
 .desktop-nav {margin:0 auto 0 12px;gap:2px}

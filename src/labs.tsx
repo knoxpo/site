@@ -1,17 +1,11 @@
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, FileText, GitBranch, Layers, Package, PanelsTopLeft, Power, RotateCcw, Workflow } from 'lucide-react';
+import { ArrowRight, Check, Layers, Package, PanelsTopLeft, Power, RotateCcw, Workflow } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
 import { Button } from './components/ui/button';
 import { services } from './content';
 import { useEffect, useState } from 'react';
-import { Processor } from './processor';
+import { BidancerWordmark } from './brand';
+import { bidancer } from './projects';
 import { href } from './routes';
-
-function Lab({title, description, children}: {title:string; description:string; children:React.ReactNode}) {
-  return <section className="frame lab">
-    <div><p className="eyebrow"><span/>Interactive example</p><h2>{title}</h2><p className="lede">{description}</p></div>
-    <div className="console">{children}</div>
-  </section>;
-}
 
 const serviceIcons = { 'product-engineering': PanelsTopLeft, architecture: Layers, enterprise: Workflow };
 
@@ -78,14 +72,14 @@ const enquiry = [
   },
 ] as const;
 
-export function VentureStory() {
+export function VentureStory({base}:{base:string}) {
   return <section className="frame venture-story" id="bidancer">
     <div>
       <p className="eyebrow"><span/>A Knoxpo venture</p>
-      <h2>Bidancer</h2>
-      <p className="lede">Who can make the right packaging, in the right quantity, before launch day? Bidancer lets a buyer put those questions to verified suppliers in a single enquiry.</p>
+      <h2><a href={href(base,bidancer.path)}><BidancerWordmark base={base} inverse/></a></h2>
+      <p className="lede">Who can make the right packaging, in the right quantity, before launch day? Bidancer lets a buyer put those questions to a verified supplier in one enquiry.</p>
       <p className="lede">Follow a sample conversation between a tea retailer and a packaging supplier.</p>
-      <a className="text-link" href="https://bidancer.com/">Explore Bidancer <ArrowUpRight size={16} aria-hidden/></a>
+      <a className="text-link" href={href(base,bidancer.path)}>Explore Bidancer <ArrowRight size={16} aria-hidden/></a>
     </div>
     <Tabs className="enquiry stacked-tabs" defaultValue="Enquiry">
       <TabsList aria-label="Sample conversation">
@@ -101,16 +95,7 @@ export function VentureStory() {
   </section>;
 }
 
-const resources = [
-  [Layers, 'Kernel and thread scheduling', 'https://auris.knoxpo.com/micro-os/kernel/'],
-  [Workflow, 'Firmware updates and the bootloader', 'https://auris.knoxpo.com/micro-os/ota/'],
-  [PanelsTopLeft, 'First ESP32 example', 'https://auris.knoxpo.com/docs/quick-start/'],
-  [FileText, 'How we validate embedded systems', '/publications/validating-embedded-systems/'],
-  [GitBranch, 'Source code and test records', 'https://github.com/knoxpo/auris-micro-os'],
-] as const;
-
-export function Auris({base}:{base:string}) {
-  const [expanded, expand] = useState(true);
+export function AurisDemo() {
   const [phase, select] = useState(1);
   const [restarted, restart] = useState(false);
   const stages = ['Transfer','Verify','Trial boot','Confirmed'];
@@ -127,40 +112,17 @@ export function Auris({base}:{base:string}) {
   ];
   const selectedImage = confirmed ? 1 : 0;
   const running = restarted ? selectedImage : -1;
-  return <>
-    <section className="frame auris">
-      <div>
-        <a className="text-link" href={href(base,'/research/')}><ArrowLeft size={16} aria-hidden/> Knoxpo Research</a>
-        <h1>Auris Micro OS</h1>
-        <p className="lede">An operating system in Rust for small devices. Our work starts with the ESP32 and a question about reliability. Can a device recover from a failed update on its own?</p>
-        <div className="actions"><a className="button" href="#recovery">Try the recovery demo <ArrowDown size={16} aria-hidden/></a><a className="text-link" href="https://auris.knoxpo.com/">Project site <ArrowUpRight size={16} aria-hidden/></a></div>
-      </div>
-      <div className="device" data-expanded={expanded}>
-        <Processor/>
-        <Button variant="ghost" className="device-toggle" onClick={()=>expand(!expanded)}><Layers aria-hidden/>{expanded?'Assemble layers':'Separate layers'}</Button>
-      </div>
-    </section>
-    <div id="recovery">
-      <Lab title="What survives a power cut?" description="Select a point in the update and interrupt power. This simplified model shows why a device keeps its previous firmware until a new version proves it can start.">
-        <div className="readout">Firmware update <strong>{restarted?'Restarted':stages[phase]}</strong></div>
-        <div className="switch" role="group" aria-label="Update stage">{stages.map((stage,i)=><Button variant="ghost" key={stage} aria-pressed={phase===i} onClick={()=>{select(i);restart(false)}}>{stage}</Button>)}</div>
-        <div className="slots">{['Previous image','New image'].map((label,i)=><div key={label} data-restored={running===i}>
-          <b>{label}</b>
-          <div className="blocks" aria-hidden="true">{Array.from({length:32},(_,n)=><i key={n} className={i===0 || phase>0 || n<15?'written':''}/>)}</div>
-          <span>{running===i ? 'Running' : imageStatus[i]}</span>
-        </div>)}</div>
-        <Button className="button" onClick={()=>restart(!restarted)}>
-          {restarted?<><RotateCcw aria-hidden/>Reset example</>:<><Power aria-hidden/>Interrupt power</>}
-        </Button>
-        <p aria-live="polite">{restarted ? outcomes[phase] : 'Choose a stage to explore the restart behavior.'}</p>
-      </Lab>
-    </div>
-    <section className="frame resources auris-resources">
-      <h2>Inside Auris</h2>
-      <div>{resources.map(([Icon,label,url])=>{
-        const Arrow = url.startsWith('/') ? ArrowRight : ArrowUpRight;
-        return <a key={url} href={href(base,url)}><Icon aria-hidden size={18}/>{label}<Arrow aria-hidden size={16}/></a>;
-      })}</div>
-    </section>
-  </>;
+  return <div className="console">
+    <div className="readout">Firmware update <strong>{restarted?'Restarted':stages[phase]}</strong></div>
+    <div className="switch" role="group" aria-label="Update stage">{stages.map((stage,i)=><Button variant="ghost" key={stage} aria-pressed={phase===i} onClick={()=>{select(i);restart(false)}}>{stage}</Button>)}</div>
+    <div className="slots">{['Previous image','New image'].map((label,i)=><div key={label} data-restored={running===i}>
+      <b>{label}</b>
+      <div className="blocks" aria-hidden="true">{Array.from({length:32},(_,n)=><i key={n} className={i===0 || phase>0 || n<15?'written':''}/>)}</div>
+      <span>{running===i ? 'Running' : imageStatus[i]}</span>
+    </div>)}</div>
+    <Button className="button" onClick={()=>restart(!restarted)}>
+      {restarted?<><RotateCcw aria-hidden/>Reset example</>:<><Power aria-hidden/>Interrupt power</>}
+    </Button>
+    <p aria-live="polite">{restarted ? outcomes[phase] : 'Choose a stage to explore the restart behavior.'}</p>
+  </div>;
 }

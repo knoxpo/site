@@ -1,6 +1,7 @@
 import { beforeAll, expect, test } from 'bun:test';
 import { createServer } from 'vite';
 import { pages } from '../src/routes';
+import { projectPages } from '../src/projects';
 
 const base = '/site/';
 const origin = 'https://knoxpo.github.io';
@@ -23,6 +24,32 @@ function html(path: string) {
   if (!file) throw new Error('Missing static page ' + path);
   return file;
 }
+
+test('project summaries have crawlable links, local artwork and metadata for the correct division', async () => {
+  const root = origin + base;
+  const main = (path: string) => html(path).match(/<main\b.*?<\/main>/s)?.[0];
+  for (const project of projectPages) {
+    const { id, path, title, division, label, url } = project;
+    const local = base + path.slice(1);
+    const link = 'href="' + local + '"';
+    expect(main('/')).toContain(link);
+    expect(main('/' + division + '/')).toContain(link);
+    expect(main(path)).toContain('href="' + url + '"');
+    if ('repository' in project) expect(main(path)).toContain('href="' + project.repository + '"');
+    const source = html(path);
+    expect(source).toContain('<title>' + title + ' | Knoxpo ' + label + '</title>');
+    expect(source.match(/<h1\b.*?<\/h1>/s)?.[0]).toContain(title);
+    expect(source).toContain('<link rel="canonical" href="' + origin + local + '">');
+    expect(files.get('sitemap.xml')).toContain('<loc>' + origin + local + '</loc>');
+    const data = JSON.parse(source.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
+    expect(data.mainEntity.url).toBe(url);
+    expect(data.breadcrumb.itemListElement.map((item: { item: string }) => item.item))
+      .toEqual([root, root + division + '/', origin + local]);
+    expect(data.image).toBe(root + 'art/share-' + id + '.jpg');
+    expect(await Bun.file('public/art/share-' + id + '.jpg').exists()).toBe(true);
+    expect(await Bun.file('public/brands/' + id + '.svg').exists()).toBe(true);
+  }
+});
 
 test('each static page includes a heading, the company CIN and a single Contact link in the header', () => {
   for (const { path } of pages) {

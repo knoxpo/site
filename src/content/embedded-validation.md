@@ -1,4 +1,4 @@
-Auris Micro OS is Knoxpo’s research project in embedded computing. Its public project records show how we separate the behavior we set out to test, the setup that ran, and the conclusions the results can support.
+[Auris Micro OS](/research/auris-micro-os/) is Knoxpo’s research project in embedded computing. Its public project records show how we separate the behavior we set out to test, the setup that ran, and the conclusions the results can support.
 
 ## Start with the behavior
 

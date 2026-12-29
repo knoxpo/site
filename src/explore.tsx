@@ -4,7 +4,7 @@ import { Paths } from './paths';
 import { Button } from './components/ui/button';
 import { useState } from 'react';
 import { href } from './routes';
-import { projects } from './content';
+import { auris, joinbud, unified } from './projects';
 
 const guides = {
   about: [
@@ -18,9 +18,9 @@ const guides = {
     ['Business network', 'Explore a commercial pilot.', 'Describe the buyers or suppliers you work with and how they currently find trading partners.', '/contact/#partnerships'],
   ],
   'open-source': [
-    ['Auris', 'Run a board example.', 'Check the target chip and board requirements before choosing a test. The project guide distinguishes emulator checks from experiments on physical devices.', 'https://github.com/knoxpo/auris-micro-os#readme'],
-    ['JoinBud', 'Follow a working example.', 'Open the example applications to see routing, rendering and state in context. Check the development instructions before submitting a change.', 'https://github.com/knoxpo/joinbud/tree/main/apps'],
-    ['Unified DB', 'Explore schema planning.', 'Start with the project website for the current approach to representing database structures and planning changes.', projects[2].url],
+    ['Auris', 'Run a board example.', 'Check the target chip and board requirements before choosing a test. The project guide distinguishes emulator checks from experiments on physical devices.', auris.repository+'#readme'],
+    ['JoinBud', 'Follow a working example.', 'Open the example applications to see routing, rendering and state in context. Check the development instructions before submitting a change.', joinbud.repository+'/tree/main/apps'],
+    ['Unified DB', 'Preview a schema change.', 'Walk through the store example to see how orders and customer records relate in PostgreSQL.', unified.url+'docs/postgresql/store-example/'],
   ],
 } as const;
 
@@ -29,7 +29,7 @@ export function Guide({ id, base }: { id: keyof typeof guides; base: string }) {
   const symbols = ['research','engineering','ventures'] as const;
   const diagram = id==='about' || id==='open-source';
   return <div className={'explorer guide'+(diagram?'':' prompt-guide')}>
-    {diagram ? <Paths kind={id} active={index} select={select} labels={guides[id].map(([label])=>label)}/> :
+    {diagram ? <Paths base={base} kind={id} active={index} select={select} labels={guides[id].map(([label])=>label)}/> :
       <p className="eyebrow">Choose your team</p>}
     <div className="picker" role="group" aria-label="Explore topics">
       {guides[id].map(([label],i)=><Button variant="ghost" key={label} type="button" aria-pressed={i===index}

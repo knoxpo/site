@@ -2,6 +2,7 @@ import { renderToString } from 'react-dom/server';
 import { renderSite } from './site';
 import { findPage, href, legacy, pages } from './routes';
 import type { Page } from './routes';
+import type { Project } from './projects';
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (char) => ({
@@ -9,13 +10,40 @@ function escapeHtml(value: string) {
   }[char] ?? char));
 }
 
+function projectMetadata(project: Project, root: string, image: string) {
+  const url = href(root, project.path);
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    url, name: project.title, description: project.description, image,
+    mainEntity: {
+      ...('repository' in project
+        ? { '@type': 'SoftwareSourceCode', codeRepository: project.repository }
+        : { '@type': 'WebSite' }),
+      name: project.title, url: project.url,
+    },
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        ['Knoxpo', root],
+        ['Knoxpo ' + project.label, href(root, '/' + project.division + '/')],
+        [project.title, url],
+      ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+    },
+  };
+  return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
+}
+
 function metadata(page: Page | undefined, base: string, origin: string) {
   const icon = '<link rel="icon" href="' + escapeHtml(href(base, '/favicon.ico')) + '">';
   if (!page) return '<title>Page unavailable | Knoxpo</title><meta name="robots" content="noindex">' + icon;
-  const title = escapeHtml(page.title.startsWith('Knoxpo ') ? page.title : page.title + ' | Knoxpo');
+  const project = 'division' in page ? page : undefined;
+  const brand = project ? 'Knoxpo ' + project.label : 'Knoxpo';
+  const title = escapeHtml(page.title.startsWith('Knoxpo ') ? page.title : page.title + ' | ' + brand);
   const description = escapeHtml(page.description);
   const canonical = escapeHtml(href(origin + base, page.path));
-  const image = escapeHtml(href(origin + base, '/art/planes-1440.webp'));
+  const image = href(origin + base, project ? '/art/share-' + project.id + '.jpg' : '/art/planes-1440.webp');
+  const alt = project ? project.title + ' from ' + brand : 'Intersecting graphite planes with an orange seam';
   return [
     '<title>' + title + '</title>',
     icon,
@@ -26,9 +54,10 @@ function metadata(page: Page | undefined, base: string, origin: string) {
     '<meta property="og:title" content="' + title + '">',
     '<meta property="og:description" content="' + description + '">',
     '<meta property="og:url" content="' + canonical + '">',
-    '<meta property="og:image" content="' + image + '">',
-    '<meta property="og:image:alt" content="Intersecting graphite planes with an orange seam">',
+    '<meta property="og:image" content="' + escapeHtml(image) + '">',
+    '<meta property="og:image:alt" content="' + escapeHtml(alt) + '">',
     '<meta name="twitter:card" content="summary_large_image">',
+    ...(project ? [projectMetadata(project, origin + base, image)] : []),
   ].join('\n  ');
 }
 

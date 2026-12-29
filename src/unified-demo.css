@@ -1,0 +1,86 @@
+.udb-demo {
+  --udb-clay: #ae4a29;
+  --udb-line: #e7cdbc;
+  --udb-muted: #6c564b;
+  container-type: inline-size;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fcf7f3;
+  color: #321e15;
+  font-size: 14px;
+}
+.udb-demo figcaption, .udb-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px clamp(14px, 5cqi, 30px);
+}
+.udb-demo figcaption {border-bottom: 1px solid var(--udb-line)}
+.udb-demo figcaption span, .udb-result p {color: var(--udb-muted)}
+.udb-demo code, .udb-node dl {font: 14px/1.5 var(--font-mono)}
+.udb-map {
+  --row-height: 39px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15% minmax(0, 1fr);
+  padding: clamp(20px, 7cqi, 38px) clamp(14px, 5cqi, 30px);
+  background: linear-gradient(#ae4a2911 1px, transparent 1px) center/24px 24px,
+              linear-gradient(90deg, #ae4a2911 1px, transparent 1px) center/24px 24px,
+              radial-gradient(ellipse at top, #f4dfd0, transparent);
+}
+.udb-node {
+  background: #fffdfb;
+  border: 1px solid var(--udb-line);
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: 0 6px 14px #6632180d;
+}
+.udb-node strong, .udb-node dl>div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-inline: clamp(10px, 3cqi, 18px);
+}
+.udb-node strong {background: #f7e7d9; font-weight: 550; min-height: 44px}
+.udb-node strong svg {color: var(--udb-clay); flex: none}
+.udb-node dl>div {justify-content: space-between; border-top: 1px solid #f1dfd3; min-height: var(--row-height)}
+.udb-node dd {color: var(--udb-muted)}
+.udb-node .udb-empty {justify-content: center; background: #fcf7f3; border-top-style: dashed}
+.udb-empty dd {font: 14px/1.5 var(--font-sans)}
+.udb-node .udb-change {background: #ffe1c5}
+.udb-change dd {color: #903719}
+.udb-lines {align-self: end; margin-bottom: 1px; color: #b8876c}
+.udb-lines svg {width: 100%; height: var(--row-height); padding-block: calc(var(--row-height) / 2 - 9px)}
+.udb-lines svg:last-child {color: var(--udb-clay)}
+.udb-demo[data-preview=false] .udb-lines svg:last-child path:first-child {stroke-dasharray: 5 4}
+.udb-result {border-top: 1px solid var(--udb-line)}
+.udb-result [role=status] {display: grid; align-items: center}
+.udb-result [role=status]>div {grid-area: 1 / 1}
+.udb-result [inert] {visibility: hidden}
+.udb-result code {color: #903719}
+.udb-result code+p {margin-top: 6px}
+.udb-result button {min-width: 138px; min-height: 44px; border-radius: 24px; background: #321e15; color: white}
+.udb-result button:hover {background: #58341f}
+.udb-result button:focus-visible {outline: 2px solid var(--udb-clay); outline-offset: 3px}
+@container (width < 440px) {
+  .udb-result {align-items: flex-start; flex-direction: column}
+  .udb-node dl {font-size: 13px}
+}
+@container (width < 370px) {
+  .udb-map {grid-template-columns: minmax(0, 1fr) 11% minmax(0, 1fr); --row-height: 52px}
+  .udb-node strong {font-size: 13px; padding-inline: 8px}
+  .udb-node strong svg {display: none}
+  .udb-node dl>div {flex-direction: column; align-items: flex-start; gap: 0; justify-content: center}
+  .udb-empty dd {font-size: 13px}
+  .udb-demo figcaption {flex-wrap: wrap; gap: 4px 12px}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .udb-demo[data-preview=true] .udb-lines svg:last-child path:first-child {animation: udb-connect .24s ease-out}
+  .udb-node:last-child .udb-change {animation: udb-reveal .26s .14s ease-out both}
+  @keyframes udb-connect {from {stroke-dasharray: 0 80} to {stroke-dasharray: 80 80}}
+  @keyframes udb-reveal {from {opacity: .25; translate: -9px 0}}
+}
+@media (scripting: none) {
+  .udb-result button {display: none}
+}

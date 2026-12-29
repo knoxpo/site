@@ -4,7 +4,9 @@ import { Button } from './components/ui/button';
 import { DivisionArt } from './division-art';
 import { ProjectPlanner, VentureStory } from './labs';
 import { Portfolio } from './showcase';
-import { auris, href } from './routes';
+import { auris, bidancer } from './projects';
+import { ProjectMark } from './brand';
+import { href } from './routes';
 import { publications } from './content';
 
 const heroes = {
@@ -25,8 +27,8 @@ const heroes = {
   ventures: {
     name: 'Knoxpo Ventures',
     heading: 'Building better ways to trade',
-    lead: 'We build and run products that help businesses work together. Our first venture, Bidancer, connects buyers and suppliers through verified business profiles, enquiries and tenders.',
-    primary: ['Meet Bidancer','#bidancer'],
+    lead: 'We build and run products that help businesses work together. Our first venture, Bidancer, connects buyers and suppliers through verified business profiles and purchase enquiries.',
+    primary: ['Meet Bidancer',bidancer.path],
     secondary: ['Partner with us','/partnerships/'],
   },
 } as const;
@@ -143,9 +145,9 @@ export function Research({base}:Props) {
     <section className="feature-ink">
       <div className="frame division-section division-split">
         <div>
-          <p className="eyebrow"><span/>Auris Micro OS</p>
+          <a className="project-label" href={href(base,auris.path)}><ProjectMark id="auris" base={base}/>Auris Micro OS <ArrowRight aria-hidden size={16}/></a>
           <h2>What if a device loses power mid-update?</h2>
-          <p>A partially written update can leave a device unable to start. Try cutting power during the transfer to see why Auris keeps the last confirmed version available.</p>
+          <p>A partially written update can leave a device unable to start. Cut power during the transfer to see how the Lite and Micro profiles keep the last confirmed version available.</p>
           <a className="text-link" href={href(base,auris.path+'#recovery')}>Test all four stages <ArrowRight aria-hidden size={16}/></a>
         </div>
         <RecoveryPreview/>
@@ -176,14 +178,14 @@ export function Research({base}:Props) {
 
 const tradeTools = [
   [ShoppingBag,'Describe a purchase', 'A buyer needs a carton that fits a particular product. An enquiry puts the dimensions, quantity and delivery window in one place.', 'Explore enquiries','enquiries'],
-  [PackageOpen,'Show what you supply', 'A packaging manufacturer can list materials, sizes and finishes so a buyer can check the fit before asking for a quote.', 'Explore product listings','product-signals'],
-  [ClipboardList,'Compare offers', 'For a larger order, a buyer can publish the same specification to eligible suppliers and review their bids side by side.', 'Explore tenders','tenders'],
+  [PackageOpen,'Product listings', 'Bidancer’s planned product listings describe materials, sizes and finishes so buyers can check the fit before asking for a quote.', 'Preview product listings','product-signals'],
+  [ClipboardList,'Compare offers', 'The planned tender tool lets a buyer share the same specification with eligible suppliers and compare their bids.', 'Preview tenders','tenders'],
 ] as const;
 
 export function Ventures({base}:Props) {
   return <>
     <Hero base={base} kind="ventures"/>
-    <div className="feature-ink"><VentureStory/></div>
+    <div className="feature-ink"><VentureStory base={base}/></div>
     <section className="frame division-section market-tools" id="marketplace">
       <p className="eyebrow"><span/>Inside the marketplace</p>
       <h2>From a specification to a short list</h2>
@@ -191,7 +193,7 @@ export function Ventures({base}:Props) {
         {tradeTools.map(([Icon,title,text,action,slug])=><article key={slug}>
           <Icon aria-hidden size={28} strokeWidth={1.5}/>
           <h3>{title}</h3><p>{text}</p>
-          <a className="text-link" href={'https://bidancer.com/tools/'+slug}>{action}<ArrowUpRight size={15} aria-hidden/></a>
+          <a className="text-link" href={bidancer.url+'tools/'+slug}>{action}<ArrowUpRight size={15} aria-hidden/></a>
         </article>)}
       </div>
     </section>
