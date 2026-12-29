@@ -1,3 +1,4 @@
+import { DesktopNav } from './navigation';
 import { Button } from './components/ui/button';
 import { Paths } from './paths';
 import { Portfolio, Showcase, Stack } from './showcase';
@@ -86,22 +87,7 @@ function Navigation({ base, page }: SiteProps) {
         <Wordmark base={base}/>
         {division && <a href={href(base,division.path)}>{division.name}</a>}
       </div>
-      <nav aria-label="Main" className="desktop-nav">
-        {division ? local[division.icon].map(([name,url])=><a key={name} href={href(base,url)}>{name}</a>) :
-          divisions.map(item=><a key={item.icon} href={href(base,item.path)}>{item.name}</a>)}
-        <details className="company">
-          <summary>{division?'All Knoxpo':'Company'}</summary>
-          <div className="site-menu">
-            <section><strong>Divisions</strong>
-              {divisions.map(item=><a key={item.icon} href={href(base,item.path)}>Knoxpo {item.name}<small>{item.label}</small></a>)}
-            </section>
-            <section><strong>Company</strong>{company.map(link)}</section>
-            <section><strong>Resources</strong>{library.map(link)}
-              <a href={href(base,auris.path)}>Auris Micro OS</a>
-            </section>
-          </div>
-        </details>
-      </nav>
+      <DesktopNav base={base} division={division?.icon} local={division?local[division.icon]:[]}/>
       <Search base={base}/>
       <a className="header-contact" href={href(base,contact)}>Contact <Arrow /></a>
       <details className="mobile-nav" onToggle={event => isOpen.set(event.currentTarget.open)}>
