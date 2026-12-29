@@ -1,0 +1,40 @@
+import { expect, test } from 'bun:test';
+import { searchSite } from '../src/search-index';
+
+function results(query: string) {
+  return [...searchSite(query).groups.values()].flat();
+}
+
+test('search keeps division and project suggestions concise before typing', () => {
+  expect([...searchSite('  ').groups.keys()]).toEqual(['Divisions', 'Projects']);
+});
+
+test('product searches return the branded preview and a matching excerpt', () => {
+  for (const [term, id] of [['GST', 'finopser'], ['Kanban', 'planner'], ['e-sign', 'esign'], ['e contract', 'econtract']] as const) {
+    const [hit] = results(term);
+    expect(hit.brand).toBe(id);
+    expect(hit.path).toBe('/ventures/' + id + '/');
+    if (term === 'GST' || term === 'Kanban') expect(hit.context).toContain(term);
+  }
+  expect(results('Auris Micro OS')[0].brand).toBe('auris');
+  expect(results('Knoxpo Join Bud')[0].brand).toBe('joinbud');
+  expect(results('UnifiedDB')[0].brand).toBe('unified-db');
+  expect(results('B2B marketplace')[0].brand).toBe('bidancer');
+});
+
+test('rank named destinations before mentions and return relevant engineering sections', () => {
+  expect(results('engineering')[0].path).toBe('/engineering/');
+  expect(results('Engineering services')[0].path).toBe('/engineering/#services');
+  expect(results('mobile apps')[0].path).toBe('/engineering/#solutions');
+  expect(results('project planner')[0].path).toBe('/engineering/#capabilities');
+  expect(results('Docker')[0].path).toBe('/engineering/#technologies');
+  expect(results('Fintech')[0].path).toBe('/engineering/#industries');
+  expect(results('Auris measurement records')[0].path).toStartWith('https://github.com/');
+});
+
+test('search handles punctuation and literal special characters in partial queries', () => {
+  expect(results('.NET')[0].context).toContain('.NET');
+  expect(results(' node JS ')[0].path).toBe('/engineering/#technologies');
+  expect(results('[.*(')).toEqual([]);
+  expect(results('z'.repeat(10000))).toEqual([]);
+});

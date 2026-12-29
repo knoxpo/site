@@ -2,7 +2,6 @@ import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react';
 import { bidancer, upcoming, type Upcoming } from './projects';
 import { href } from './routes';
 import { ProjectMark } from './brand';
-import { DeskObject } from './upcoming';
 import { EContractPreview, ESignPreview } from './document-previews';
 import { FinopserPreview } from './finopser-preview';
 import { PlanPreview } from './planner-preview';
@@ -37,7 +36,7 @@ export function ProductPreview({product,base}:{product:Upcoming; base:string}) {
       <div className="frame">
         <div className="preview-copy">
           <a className="project-back" href={href(base,'/ventures/')}><ArrowLeft size={16} aria-hidden/>Knoxpo Ventures</a>
-          <h1>{product.title}</h1>
+          <h1><ProjectMark id={product.id} base={base}/>{product.title}</h1>
           <p className="preview-status"><Clock3 size={15} aria-hidden/>Early beta starting soon</p>
           <p className="preview-heading">{heading}</p>
           <p className="preview-intro">{copy}</p>
@@ -57,10 +56,7 @@ export function ProductPreview({product,base}:{product:Upcoming; base:string}) {
       <h2>More from Knoxpo Ventures</h2>
       <div>{[bidancer,...upcoming].filter(item=>item.id!==product.id).map(item=>
         <a key={item.id} href={href(base,item.path)} data-product={item.id}>
-          <span className="product-tile">{item.id==='bidancer'
-            ? <ProjectMark id={item.id} base={base}/>
-            : <DeskObject product={item.id}/>}
-          </span>
+          <span className="product-tile"><ProjectMark id={item.id} base={base}/></span>
           {item.title}<ArrowRight aria-hidden size={16}/>
         </a>
       )}</div>

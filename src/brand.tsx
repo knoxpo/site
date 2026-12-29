@@ -1,8 +1,8 @@
 import { href } from './routes';
-import type { ProjectId } from './projects';
+import type { ProjectId, Upcoming } from './projects';
 
 // Decorative alongside the project name. Use a real alt when the wordmark stands alone.
-export function ProjectMark({ base, id }: { base: string; id: ProjectId }) {
+export function ProjectMark({ base, id }: { base: string; id: ProjectId | Upcoming['id'] }) {
   return <img className="project-mark" data-brand={id} alt="" width="36" height="36"
     src={href(base, '/brands/' + id + '.svg')}/>;
 }

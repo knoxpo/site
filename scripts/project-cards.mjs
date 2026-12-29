@@ -97,7 +97,7 @@ try {
       const heading = document.createElement('h1');
       const category = document.createElement('p');
       const status = document.createElement('strong');
-      heading.textContent = title;
+      heading.append(tile.parentElement.querySelector('.project-mark').cloneNode(), title);
       category.textContent = domain;
       status.textContent = 'Early beta starting soon';
       copy.append(category, heading, status);
@@ -107,11 +107,11 @@ try {
     await page.addStyleTag({content:cardCSS+`
       .preview-hero {height:100%}
       .preview-hero>svg {width:540px;position:absolute;top:134px;right:0}
-      .preview-hero h1 {font-size:64px;margin:14px 0 28px}
+      .preview-hero h1 {display:flex;align-items:center;gap:14px;--mark:72px;font-size:64px;margin:14px 0 28px}
       .preview-hero p {font:22px var(--font-mono);text-transform:uppercase;color:var(--color-graphite)}
       .preview-hero strong {font:500 31px var(--font-sans);color:var(--shade)}
     `});
-    await page.evaluate(async()=>{await document.fonts.ready;await document.querySelector('img').decode()});
+    await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode()))});
     const filename = join(output,'share-'+id+'.jpg');
     const img = await page.screenshot({path:filename,type:'jpeg',quality:93});
     console.log(filename, img.length + ' bytes');

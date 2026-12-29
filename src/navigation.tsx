@@ -1,11 +1,12 @@
 import { useLayoutEffect, useEffect, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, ChartColumn, CalendarDays, Files, PenLine, Building2, ChevronDown, FileText, GitBranch, Handshake, Layers, PanelsTopLeft, Users, Workflow, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BookOpen, Building2, ChevronDown, FileText, GitBranch, Handshake, Layers, PanelsTopLeft, Users, Workflow, type LucideIcon } from 'lucide-react';
 import { href } from './routes';
-import { auris, bidancer, joinbud, unified, upcoming, type Project } from './projects';
+import { auris, bidancer, joinbud, unified, upcoming, type Project, type Upcoming } from './projects';
 import { ProjectMark } from './brand';
+import type { CurrentLink } from './active-nav';
 
-type Entry = [LucideIcon | Project,string,string,string];
-function projectLink(project: Project, detail: string): Entry {
+type Entry = [LucideIcon | Project | Upcoming,string,string,string];
+function projectLink(project: Project | Upcoming, detail: string): Entry {
   return [project,project.title,detail,project.path];
 }
 type Group = { label:string; path:string; items:Entry[] };
@@ -20,12 +21,9 @@ const engineering:Group = {label:'Engineering',path:'/engineering/',items:[
   [Layers,'Technologies','Browse our tools, frameworks and platforms.','/engineering/#technologies'],
   [Building2,'Industries','See the sectors we work in.','/engineering/#industries'],
 ]};
-const previewIcons = {finopser:ChartColumn,planner:CalendarDays,econtract:Files,esign:PenLine};
 const ventures:Group = {label:'Ventures',path:'/ventures/',items:[
   projectLink(bidancer,'Meet verified buyers and suppliers.'),
-  ...upcoming.map(({id,title,domain,path}):Entry => [
-    previewIcons[id], title, domain+' · Early beta soon', path,
-  ]),
+  ...upcoming.map(product=>projectLink(product,product.domain+' · Early beta soon')),
 ]};
 const company:Group = {label:'Company',path:'/about/',items:[
   [FileText,'Insights','Company news and updates.','/insights/'],
@@ -45,7 +43,13 @@ function highlight(tile:HTMLElement) {
   menu.dataset.tracking='true';
 }
 
-export function DesktopNav({base,local}:{base:string;local:string[][]}) {
+type DesktopNavProps = {
+  base:string;
+  local:readonly (readonly [string,string])[];
+  currentLink:CurrentLink;
+};
+
+export function DesktopNav({base,local,currentLink}:DesktopNavProps) {
   const [active,setActive]=useState('');
   const nav=useRef<HTMLElement>(null);
   const hoverOnly=useRef(false);
@@ -103,6 +107,9 @@ export function DesktopNav({base,local}:{base:string;local:string[][]}) {
   return <nav className="desktop-nav" ref={nav} aria-label="Main"
     onPointerEnter={()=>clearTimeout(timer.current)}
     onFocusCapture={()=>clearTimeout(timer.current)}
+    onBlur={event=>{
+      if (local.length && !event.currentTarget.contains(event.relatedTarget)) show('');
+    }}
     onPointerLeave={e=>{
       if(e.pointerType==='mouse' && !e.currentTarget.querySelector(':focus-visible')){
         clearTimeout(timer.current);
@@ -134,9 +141,13 @@ export function DesktopNav({base,local}:{base:string;local:string[][]}) {
         }
       }
     }}>
-    {local.map(([name,url])=><a className="local-link" key={name} href={href(base,url)} onPointerEnter={e=>{show('');track(e.currentTarget)}} onFocus={e=>{show('');track(e.currentTarget)}}>{name}</a>)}
-    {groups.map(({label,path})=>{
+    {local.map(([name,url])=><a className="local-link" key={name} href={href(base,url)}
+      aria-current={currentLink(url)}
+      onPointerEnter={e=>{if(e.pointerType==='mouse')track(e.currentTarget)}}
+      onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))track(e.currentTarget)}}>{name}</a>)}
+    {groups.map(({label,path,items})=>{
       const open=active===label;
+      const selected=currentLink(path) ?? (items.some(([, , , url])=>currentLink(url)) ? 'location' : undefined);
       return <div className="nav-group" key={label} data-open={open}
         onPointerEnter={e=>{if(e.pointerType==='mouse'){track(e.currentTarget);if(!open)show(label,true)}}}
         onFocus={e=>{if(active && !open)show('');track(e.currentTarget)}}
@@ -149,7 +160,7 @@ export function DesktopNav({base,local}:{base:string;local:string[][]}) {
           }
         }}>
         <div className="nav-label">
-          <a href={href(base,path)}>{label}</a>
+          <a href={href(base,path)} aria-current={selected}>{label}</a>
           <button aria-label={label+' menu'} aria-expanded={open} aria-controls="nav-panel"
             onClick={()=>show(open && !hoverOnly.current?'':label)}><ChevronDown size={14}/></button>
         </div>
@@ -157,16 +168,21 @@ export function DesktopNav({base,local}:{base:string;local:string[][]}) {
     })}
     {!local.length && <div ref={panel} className="flyout" id="nav-panel" hidden={!current}
       onClick={e=>{if((e.target as Element).closest('a'))show('')}}>
-      {current && <div key={active} className="panel-body">
+      {current && <div key={active} className="panel-body" role="group" aria-label={active}>
         <div className="menu-items" onPointerLeave={e=>{e.currentTarget.dataset.tracking='false'}}>
           {current.items.map(([Icon,name,detail,url])=><a key={name} href={href(base,url)}
+            aria-current={currentLink(url)}
             onPointerEnter={e=>highlight(e.currentTarget)} onFocus={e=>highlight(e.currentTarget)}>
             {'division' in Icon ? <ProjectMark id={Icon.id} base={base}/> : <Icon size={19} strokeWidth={1.7} aria-hidden/>}
             <span>{name}<small>{detail}</small></span>
             <ArrowRight size={15} aria-hidden/>
           </a>)}
         </div>
-        <a className="nav-overview" href={href(base,current.path)}>{active==='Company'?'About Knoxpo':active==='Resources'?'Browse publications':'Explore Knoxpo '+active}<ArrowRight size={15}/></a>
+        <a className="nav-overview" href={href(base,current.path)}
+          aria-current={current.items.some(([, , , url])=>url===current.path) ? undefined : currentLink(current.path)}>
+          {active==='Company'?'About Knoxpo':active==='Resources'?'Browse publications':'Explore Knoxpo '+active}
+          <ArrowRight size={15} aria-hidden/>
+        </a>
       </div>}
     </div>}
   </nav>;

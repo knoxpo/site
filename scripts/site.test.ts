@@ -76,6 +76,17 @@ test('the site icon uses the opening X and resolves from nested pages', async ()
   }
 });
 
+test('all pages and redirects request a fixed 1× mobile viewport', () => {
+  for (const [name, source] of files) {
+    if (!name.endsWith('.html')) continue;
+    const tags = source.match(/<meta name="viewport"[^>]*>/g) ?? [];
+    expect(tags, name).toHaveLength(1);
+    for (const value of ['width=device-width','initial-scale=1','minimum-scale=1','maximum-scale=1','user-scalable=no']) {
+      expect(tags[0], name).toContain(value);
+    }
+  }
+});
+
 test('each static page includes a heading, the company CIN and a single Contact link in the header', () => {
   for (const { path } of pages) {
     const source = html(path);
@@ -147,7 +158,17 @@ test('upcoming products link directly to their own Ventures previews', async () 
     expect(listing).toContain(title);
     expect(listing).toContain(summary);
     const preview = html(path);
-    expect(preview).toContain('<h1>'+title+'</h1>');
+    const logo = 'src="'+base+'brands/'+id+'.svg"';
+    expect(await Bun.file('public/brands/'+id+'.svg').exists()).toBe(true);
+    expect(listing).toContain(logo);
+    const heading = preview.match(/<h1\b.*?<\/h1>/s)?.[0];
+    expect(heading).toContain(logo);
+    expect(heading).toContain(title);
+    const related = preview.split('class="frame division-section preview-links"')[1];
+    for (const other of [...upcoming,...projectPages.filter(item=>item.division==='ventures')]) {
+      if (other.id===id) continue;
+      expect(related).toContain('src="'+base+'brands/'+other.id+'.svg"');
+    }
     expect(preview).toContain('Early beta starting soon');
     expect(preview).toContain('Illustrative preview');
     expect(preview).toContain('href="'+base+'ventures/"');

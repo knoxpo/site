@@ -1,12 +1,13 @@
 import { useId } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { ProjectMark } from './brand';
 import { href } from './routes';
 import { upcoming, type Upcoming } from './projects';
 
 type Product = Upcoming['id'];
 
 // A set of desk objects, with shared paper, graphite and enamel finishes.
-export function DeskObject({ product }: { product: Product }) {
+function DeskObject({ product }: { product: Product }) {
   const prefix = useId();
   const paint = (key: string) => 'url(#'+prefix+key+')';
   return <svg viewBox="0 0 220 144" fill="none" aria-hidden>
@@ -94,7 +95,7 @@ export function UpcomingProducts({base}:{base:string}) {
       {upcoming.map(product=><li id={product.id} key={product.id} data-product={product.id}>
         <a id={previousAnchors[product.id]} href={href(base,product.path)}>
           <div className="product-tile"><DeskObject product={product.id}/></div>
-          <h3>{product.title}<ArrowRight size={17} aria-hidden/></h3>
+          <h3><ProjectMark base={base} id={product.id}/>{product.title}<ArrowRight size={17} aria-hidden/></h3>
           <p>{product.summary}</p>
           <span className="upcoming-status">Early beta starting soon</span>
         </a>

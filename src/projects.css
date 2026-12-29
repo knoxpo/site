@@ -2,8 +2,7 @@
 .project-mark {display:block;flex:none;width:var(--mark,32px);height:var(--mark,32px);object-fit:contain}
 .project-mark:is([data-brand=joinbud],[data-brand=unified-db]) {scale:1.2}
 .menu-items .project-mark {--mark:29px;margin:4px}
-.search-box nav .project-mark {--mark:24px}
-.search-box nav a:has(.project-mark) svg,.product-support a>svg {margin-left:auto}
+.product-support a>svg {margin-left:auto}
 .product-support a {--mark:26px;gap:14px}
 .repositories h3 a {display:inline-flex;align-items:center;gap:10px}
 .repositories h3 svg {color:var(--color-link)}

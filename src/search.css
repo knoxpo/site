@@ -1,0 +1,95 @@
+html:has(.search-dialog[open]) {overflow: hidden}
+.search-dialog {
+  --room: min(100dvh, var(--visual-height, 100dvh));
+  --top: clamp(16px, var(--room) * .5 - 261px, 18dvh);
+  --field: 60px;
+  margin: var(--top) auto auto;
+  width: min(640px, 100vw - 28px);
+  max-width: none;
+  max-height: calc(var(--room) - var(--top) - 16px);
+  border-radius: 17px;
+  background: white;
+  box-shadow: 0 28px 88px #17120e2b, 0 4px 20px #17120e10;
+  color: var(--color-ink);
+  overflow: hidden;
+}
+.search-dialog::backdrop {background: #19181763; backdrop-filter: blur(6px)}
+.search-bar {
+  height: var(--field); padding-inline: 20px 12px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid #e5e4df;
+}
+.search-bar>svg {flex: none; color: var(--color-graphite)}
+.search-bar input {outline: none; width: 100%; min-width: 0; font-size: 16px; font-weight: 400; height: 100%}
+.search-bar input::placeholder {color: #6b6a66}
+.search-bar:focus-within>svg {color: var(--color-link)}
+.search-bar button {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  flex: none; color: var(--color-graphite); cursor: pointer; border-radius: 9px;
+}
+.search-bar kbd {
+  padding: 2px 6px; border: 1px solid #d9d8d4; border-radius: 6px;
+  background: #fbfbfa; font: 400 12px/1.5 var(--font-mono);
+}
+.search-bar button:hover kbd {color: var(--color-ink); background: #f0efed}
+.search-bar button span {display: none}
+.search-results {
+  max-height: min(460px, var(--room) - var(--top) - var(--field) - 16px);
+  overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 8px;
+  scrollbar-width: thin; scrollbar-color: #d5d5d2 transparent;
+  padding: 6px 8px 8px;
+}
+.search-group {padding: 10px 13px 5px; font: 500 12px/1.4 var(--font-sans); color: #676761}
+.search-results a {
+  display: flex; gap: 12px; padding: 7px 13px; border-radius: 9px;
+  align-items: center; min-height: 46px; font: 520 14px/1.45 var(--font-sans);
+}
+.search-results a[aria-selected=true] {background: #f6f3ef}
+.search-symbol {
+  --mark: 24px; display: grid; place-items: center;
+  width: 28px; height: 28px; color: var(--color-graphite); flex: none;
+}
+.search-label {min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere}
+.search-context {
+  color: #626360; font-size: 13px; font-weight: 400;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.search-results mark {
+  color: var(--color-link); background: transparent;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #ef8857;
+}
+.search-results a>svg {color: #75736e; margin-left: auto; flex: none}
+.search-results a[aria-selected=true] :is(.search-symbol, svg) {color: var(--color-link)}
+.search-empty {padding: 34px 14px; text-align: center; color: var(--color-graphite)}
+.search-empty strong {display: block; font-weight: 550; color: var(--color-ink); margin-bottom: 3px}
+@media (max-width: 640px), (max-height: 560px) {
+  .search-dialog {--top: 12px; --field: 54px; border-radius: 14px; width: min(600px,100vw - 24px)}
+  .search-bar {padding-inline: 15px 5px; gap: 9px}
+  .search-bar kbd {display: none}
+  .search-bar button {width: 52px}
+  .search-bar button span {display: block; font-size: 14px; font-weight: 500}
+  .search-results {padding-inline: 6px}
+  .search-group {padding-left: 10px}
+  .search-results a {gap: 8px; padding: 8px}
+  .search-context {white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .search-dialog[open] {animation: search-in .16s ease-out}
+  @keyframes search-in {from {opacity: 0; transform: translateY(-5px)}}
+}
+
+.find :is(span, kbd) {display: none}
+@media (min-width: 1240px) {
+  .header .header-inner .find {
+    display: flex; gap: 9px; width: 154px; justify-content: flex-start;
+    padding-inline: 13px 8px; border-radius: 11px; background: white;
+    color: #5f615f; font: 450 14px/1.4 var(--font-sans);
+  }
+  .header .header-inner .find:hover {border-color: #b3b2ac; color: var(--color-ink)}
+  .find :is(span, kbd) {display: block}
+  .find svg {width: 16px}
+  .find kbd {
+    margin-left: auto; padding: 2px 6px; border-radius: 5px;
+    background: #f6f6f4; border: 1px solid #e6e5e2; font: 400 12px/1.5 var(--font-sans);
+  }
+}

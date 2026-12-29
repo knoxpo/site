@@ -2,6 +2,8 @@ import { MotionMark } from './motion-mark';
 import { Home } from './home';
 import { ArrowRight, ArrowDown, ArrowUp, ArrowUpRight, Mail } from 'lucide-react';
 import { DesktopNav } from './navigation';
+import { localMenus, useCurrentLink } from './active-nav';
+import './active-nav.css';
 import { Button } from './components/ui/button';
 import { Paths } from './paths';
 import { Search, Reading, PublicationList, Repositories, Updates, topicNames } from './discovery';
@@ -13,7 +15,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { contacts, divisions, launchArticle, publications } from './content';
 import { href, linkProps, sections } from './routes';
-import { bidancer, projectPages } from './projects';
+import { projectPages } from './projects';
 import privacy from './content/privacy-policy.html?raw';
 import terms from './content/terms-and-conditions.html?raw';
 import type { Page } from './routes';
@@ -23,9 +25,10 @@ type SiteProps = { base: string; page?: Page };
 
 const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
 
-function createLinks(base: string) {
+function createLinks(base: string, currentPage?: string) {
   return function Link({ to, children, className }: LinkProps) {
-    return <a {...linkProps(base, to)} className={className}>{children}</a>;
+    return <a {...linkProps(base, to)} className={className}
+      aria-current={to === currentPage ? 'page' : undefined}>{children}</a>;
   };
 }
 
@@ -33,9 +36,9 @@ function Arrow() {
   return <ArrowRight size={16} aria-hidden/>;
 }
 
-function Wordmark({ base }: { base: string }) {
+function Wordmark({ base, home }: { base: string; home?: boolean }) {
   return (
-    <a className="wordmark" href={base} aria-label="Knoxpo home">
+    <a className="wordmark" href={base} aria-label="Knoxpo home" aria-current={home ? 'page' : undefined}>
       <img src={href(base, '/knoxpo.png')} width="764" height="190" alt="" />
     </a>
   );
@@ -49,11 +52,8 @@ function Navigation({ base, page }: SiteProps) {
   const division = divisions.find(d=>owner===d.icon);
   const company = sections.filter(item=>['about','insights','careers','partnerships'].includes(item.id));
   const library = sections.filter(item=>['publications','open-source'].includes(item.id));
-  const local = {
-    research: [['Projects','/research/#projects'],['Publications','/publications/'],['Open source','/open-source/']],
-    engineering: [['Solutions','/engineering/#solutions'],['Services','/engineering/#services'],['Technologies','/engineering/#technologies'],['Industries','/engineering/#industries'],['Project planner','/engineering/#capabilities']],
-    ventures: [['Bidancer',bidancer.path],['Upcoming products','/ventures/#upcoming'],['Partnerships','/partnerships/']],
-  };
+  const local = division ? localMenus[division.icon] : [];
+  const currentLink = useCurrentLink(page);
   const contact = division && division.icon !== 'engineering' ? '/contact/#'+(division.icon==='ventures'?'partnerships':division.icon) : '/contact/';
   useEffect(() => {
     const close = (event: Event) => {
@@ -81,23 +81,23 @@ function Navigation({ base, page }: SiteProps) {
 
   function link(item: typeof sections[number]) {
     return <a key={item.id} href={href(base,item.path)}
-      aria-current={page?.path === item.path ? 'page' : undefined}>{item.label}</a>;
+      aria-current={currentLink(item.path)}>{item.label}</a>;
   }
 
   return <header className="header" ref={header}>
     <div className="frame header-inner">
       <div className="brand-lockup">
-        <Wordmark base={base}/>
-        {division && <a href={href(base,division.path)}>{division.name}</a>}
+        <Wordmark base={base} home={page?.id==='home'}/>
+        {division && <a href={href(base,division.path)} aria-current={currentLink(division.path)}>{division.name}</a>}
       </div>
-      <DesktopNav base={base} local={division?local[division.icon]:[]}/>
+      <DesktopNav base={base} local={local} currentLink={currentLink}/>
       <Search base={base}/>
-      <a className="header-contact" href={href(base,contact)}>Contact <Arrow /></a>
+      <a className="header-contact" href={href(base,contact)} aria-current={currentLink('/contact/')}>Contact <Arrow /></a>
       <details className="mobile-nav" onToggle={event => isOpen.set(event.currentTarget.open)}>
         <summary aria-label={open?'Close menu':'Open menu'}><span /></summary>
         <nav aria-label="Mobile main" onClick={e=>{if ((e.target as Element).closest("a")) e.currentTarget.closest("details")!.open=false;}}>
           {division ? <div className="local-menu">
-            {local[division.icon].map(([name,url])=><a key={name} href={href(base,url)}>{name}<Arrow/></a>)}
+            {local.map(([name,url])=><a key={name} href={href(base,url)} aria-current={currentLink(url)}>{name}<Arrow/></a>)}
           </div> : <>
             <div className="menu-divisions">
               {divisions.map(item=><a key={item.icon} href={href(base,item.path)}>
@@ -111,8 +111,8 @@ function Navigation({ base, page }: SiteProps) {
     </div>
   </header>;
 }
-function Footer({ base }: { base: string }) {
-  const Link = createLinks(base);
+function Footer({ base, page }: SiteProps) {
+  const Link = createLinks(base, page?.path);
   return (
     <footer className="directory" id="footer">
       <div className="frame footer-main">
@@ -321,7 +321,7 @@ export async function renderSite({ base, page }: SiteProps) {
       <main id="main" data-page={page?.id}>
         {content}
       </main>
-      <Footer base={base} />
+      <Footer base={base} page={page} />
     </>
   );
 }

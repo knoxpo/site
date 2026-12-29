@@ -2,6 +2,17 @@
 
 The research marks in `public/brands/` are copies of the SVGs at the linked Git revisions. JoinBud and Unified DB pair their icons with live text.
 
+The four upcoming Ventures products use original SVG lettering made for this site. Each mark is paired with the product’s live name on the Ventures listing and its preview page. The marks also appear in the navigation, search, related products and social cards. The Knoxpo X remains the site favicon.
+
+| Product | Source | Design |
+| --- | --- | --- |
+| Knoxpo Finopser | [finopser.svg](../public/brands/finopser.svg) | Green F with a folded ledger line |
+| Knoxpo Planner | [planner.svg](../public/brands/planner.svg) | Orange P with a check mark cut into the counter |
+| Knoxpo eContract | [econtract.svg](../public/brands/econtract.svg) | Violet C with a folded page corner |
+| Knoxpo eSign | [esign.svg](../public/brands/esign.svg) | Blue S with a pen nib at the tip |
+
+## Existing project artwork
+
 | Files | Source |
 | --- | --- |
 | `auris.svg`, `auris-wordmark.svg` | [Auris Micro OS icon](https://github.com/knoxpo/auris-micro-os/blob/f69454dd7afaba0cf51353e3f46b1a508d6f19d6/brand/icons/auris-micro-os-color.svg) and [full logo for light backgrounds](https://github.com/knoxpo/auris-micro-os/blob/f69454dd7afaba0cf51353e3f46b1a508d6f19d6/brand/logos/auris-micro-os-light.svg). The [brand kit](https://github.com/knoxpo/auris-micro-os/tree/f69454dd7afaba0cf51353e3f46b1a508d6f19d6/brand) recommends a minimum width of 24px for the icon and 160px for the full logo. |

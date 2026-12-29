@@ -12,7 +12,12 @@
   gap:6%;padding-block:clamp(50px,6vw,94px);
 }
 .preview-copy .project-back:is(:hover,:focus-visible) {color:var(--shade)}
-.preview-copy h1 {font-size:clamp(38px,3.6vw,50px);line-height:1.12;margin:22px 0 16px;text-wrap:balance}
+.preview-copy {container-type:inline-size}
+.preview-copy h1 {
+  display:flex;align-items:center;gap:.24em;--mark:1.16em;
+  font-size:clamp(27px,10.35cqi,50px);font-weight:600;line-height:1.12;
+  margin:22px 0 16px;text-wrap:balance;
+}
 .preview-status {display:flex;gap:8px;align-items:center;font-size:14px;color:var(--shade);font-weight:550}
 .preview-heading {
   margin:38px 0 14px;
@@ -43,9 +48,7 @@
 .preview-links a:is(:hover,:focus-visible) {color:var(--color-link)}
 .preview-links [data-product=bidancer] {--light:#ffb280}
 .preview-links .product-tile {display:flex;align-items:center;justify-content:center;width:56px;height:48px;flex:none;border-radius:10px;overflow:hidden}
-.preview-links .project-mark {--mark:28px}
-.preview-links .product-tile svg {width:66px;flex:none}
-.preview-links a:hover .upcoming-object {translate:0 -3px}
+.preview-links .project-mark {--mark:30px}
 .preview-hint {border-left:2px solid var(--accent);padding-left:12px;margin-top:22px;font-size:14px;line-height:1.55;color:var(--shade);max-width:42ch}
 @container (width < 440px) {
   .preview-bar>span:nth-child(2) {display:none}
@@ -57,7 +60,7 @@
   .preview-hero .frame {grid-template-columns:minmax(0,1fr);gap:32px;padding-block:24px 44px}
   .preview-hero {background:linear-gradient(transparent 32%,color-mix(in srgb,var(--light) 25%,transparent)),#fcfbf9}
   .preview-hero::before {mask-image:linear-gradient(transparent 33%,black 60%)}
-  .preview-copy h1 {margin:18px 0 12px;font-size:clamp(32px,8.5vw,44px)}
+  .preview-copy h1 {margin:18px 0 12px;font-size:clamp(26px,10.35cqi,44px)}
   .preview-heading {margin-top:26px}
   .preview-intro {font-size:15px}
   .preview-links>div {gap:16px 24px}
@@ -67,6 +70,8 @@
   .preview-links a {padding-block:12px}
 }
 @media (prefers-reduced-motion:no-preference) {
+  .preview-links .project-mark {transition:transform .24s ease-out}
+  .preview-links a:is(:hover,:focus-visible) .project-mark {transform:translateY(-2px) scale(1.06)}
   .preview-copy {animation:home-enter .4s both}
   .preview-window {animation:preview-in .55s .08s cubic-bezier(.2,.7,.2,1) both}
   @keyframes preview-in {from {opacity:0;transform:translateY(12px)}}

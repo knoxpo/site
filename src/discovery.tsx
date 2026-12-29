@@ -3,95 +3,14 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { Button } from './components/ui/button';
 import {
   ArrowRight, ArrowUpRight, BookOpen, ChevronDown, FileText,
-  List, Minus, Plus, Search as SearchIcon, X,
+  List, Minus, Plus,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { externalLink, href, linkProps, pages } from './routes';
+import { externalLink, href, linkProps } from './routes';
 import { contacts, launchArticle, publications, services } from './content';
-import { projectPages, researchProjects } from './projects';
-import { services as engineeringServices, solutions, technologies, industries } from './engineering-catalog';
+import { researchProjects } from './projects';
 import { ProjectMark } from './brand';
-
-const suggested = new Set(['/research/', '/engineering/', '/ventures/', ...projectPages.map(p => p.path)]);
-const destinations = [
-  ...pages.map(page => ({
-    title: 'division' in page || page.label === 'Knoxpo' || page.path.split('/').length > 3 ? page.title : page.label,
-    text: [page.title, page.description, 'domain' in page && page.domain, 'example' in page && page.example].filter(Boolean).join(' '),
-    path: page.path,
-  })),
-  ...publications.slice(1).map(p=>({title:p.title,text:p.description,path:p.path})),
-  { title: 'Solutions', text: solutions.map(s=>s.title).join(' '), path: '/engineering/#solutions' },
-  { title: 'Services', text: engineeringServices.map(s=>s.title).join(' '), path: '/engineering/#services' },
-  { title: 'Technologies', text: technologies.flatMap(t=>[t.title,...t.items]).join(' '), path: '/engineering/#technologies' },
-  { title: 'Industries', text: industries.join(' '), path: '/engineering/#industries' },
-  { title: 'Upcoming products', text: 'Knoxpo Ventures early beta', path: '/ventures/#upcoming' },
-];
-
-export function Search({base}:{base:string}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [query, setQuery] = useState('');
-  const term = query.trim().toLowerCase();
-  function titleRank(item: typeof destinations[number]) {
-    const title = item.title.toLowerCase();
-    if (title === term) return 3;
-    if (title.startsWith(term)) return 2;
-    return title.includes(term) ? 1 : 0;
-  }
-  const hits = term ? destinations.filter(d=>(d.title+' '+d.text).toLowerCase().includes(term))
-    .sort((a,b)=>titleRank(b)-titleRank(a)) :
-    destinations.filter(item=>suggested.has(item.path));
-  useEffect(()=>{
-    function shortcut(event:KeyboardEvent) {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase()==='k') {
-        event.preventDefault();
-        dialog.current?.showModal();
-      }
-    }
-    document.addEventListener('keydown',shortcut);
-    return ()=>document.removeEventListener('keydown',shortcut);
-  },[]);
-  function navigate(event:React.KeyboardEvent<HTMLDivElement>) {
-    if (event.altKey || event.metaKey || event.ctrlKey || !['ArrowDown','ArrowUp'].includes(event.key)) return;
-    const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('input, nav a'));
-    const index = items.indexOf(event.target as HTMLElement);
-    if(index < 0 || items.length < 2) return;
-    event.preventDefault();
-    const step = event.key==='ArrowDown' ? 1 : -1;
-    items[(index + step + items.length) % items.length].focus();
-  }
-
-  return <>
-    <button className="find" aria-label="Search Knoxpo" title="Search Knoxpo (Ctrl or Command + K)" onClick={()=>dialog.current?.showModal()}>
-      <SearchIcon size={19} strokeWidth={1.8} aria-hidden/>
-    </button>
-    <dialog ref={dialog} aria-label="Search Knoxpo" onClose={()=>setQuery('')} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
-      <div className="search-box" onKeyDown={navigate}>
-        <div>
-          <SearchIcon size={18} aria-hidden/>
-          <input type="search" aria-label="Search pages and projects" placeholder="Search Knoxpo" value={query} onChange={e=>setQuery(e.target.value)}
-            onKeyDown={e=>{
-              if(e.key==='Enter' && !e.nativeEvent.isComposing && !e.repeat) {
-                e.preventDefault();
-                dialog.current?.querySelector<HTMLAnchorElement>('nav a')?.click();
-              }
-            }}/>
-          <button onClick={()=>dialog.current?.close()} aria-label="Close search"><X size={18} aria-hidden/></button>
-        </div>
-        <p className="eyebrow" role="status">{term ? hits.length+' '+(hits.length===1?'result':'results') : 'Suggested'}</p>
-        <nav aria-label="Search results">
-          {hits.map(d=>{
-            const project = projectPages.find(p=>p.path===d.path);
-            return <a key={d.path} {...linkProps(base,d.path)} onClick={()=>dialog.current?.close()}>
-              {project && <ProjectMark id={project.id} base={base}/>}
-              {['Research','Engineering','Ventures'].includes(d.title)?'Knoxpo ':''}{d.title}
-              {d.path.startsWith('/')?<ArrowRight size={16} aria-hidden/>:<ArrowUpRight size={16} aria-hidden/>}
-          </a>})}
-          {!hits.length && <p>No matches. Try a project or team name.</p>}
-        </nav>
-      </div>
-    </dialog>
-  </>;
-}
+export { Search } from './search';
 
 export function Brief() {
   const [contact, select] = useState<(typeof contacts)[number]>(contacts[0]);

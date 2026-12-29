@@ -76,7 +76,7 @@ export async function documents(template: string, base: string, origin: string) 
     const target = escapeHtml(href(base, to));
     const canonical = escapeHtml(href(origin + base, to.split('#')[0]));
     files.set(from.slice(1) + 'index.html', `<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
 <title>Page moved | Knoxpo</title><link rel="canonical" href="${canonical}">
 <meta http-equiv="refresh" content="0; url=${target}"></head>
 <body><main><h1>This page has moved.</h1><p><a href="${target}">Continue to the new page</a></p></main></body></html>`);

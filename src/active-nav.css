@@ -1,0 +1,33 @@
+/* The sliding hover tile sits behind the current-page treatment. */
+.header .desktop-nav a[aria-current] {box-shadow:none}
+.header .desktop-nav :is(.local-link[aria-current],.nav-label:has(a[aria-current])) {
+  position:relative;
+  background:#ffede1;
+  color:var(--color-link);
+}
+.header .desktop-nav :is(.local-link[aria-current],.nav-label:has(a[aria-current]))::after {
+  content:'';
+  position:absolute;bottom:0;left:calc(50% - 10px);
+  width:20px;height:2px;border-radius:2px;
+  background:currentColor;pointer-events:none;
+}
+.header .nav-label:has(a[aria-current]) svg {color:currentColor}
+.header .flyout a[aria-current] {
+  color:var(--color-link);background:#fff3eb;
+  box-shadow:inset 3px 0 var(--color-signal);
+}
+.header .brand-lockup>a+a[aria-current] {color:var(--color-link)}
+.header .header-contact[aria-current] {background:var(--color-link)}
+.header .header-contact[aria-current] svg {color:white}
+.header .mobile-nav nav a[aria-current] {
+  position:relative;color:var(--color-link);font-weight:600;
+}
+.header .mobile-nav nav a[aria-current]::before {
+  content:'';
+  position:absolute;left:-9px;top:calc(50% - 9px);
+  width:3px;height:18px;border-radius:3px;
+  background:currentColor;
+}
+.directory nav a[aria-current] {
+  color:var(--color-link);text-decoration:underline;text-underline-offset:.25em;
+}
