@@ -26,12 +26,12 @@ const ventures:Group = {label:'Ventures',path:'/ventures/',items:[
   ...upcoming.map(product=>projectLink(product,product.domain+' · Early beta soon')),
 ]};
 const company:Group = {label:'Company',path:'/about/',items:[
-  [FileText,'Insights','Company news and updates.','/insights/'],
+  [FileText,'Insights','Company news and product announcements.','/insights/'],
   [Users,'Careers','See how to work with us.','/careers/'],
   [Handshake,'Partnerships','Explore ways to collaborate.','/partnerships/'],
 ]};
 const resources:Group = {label:'Resources',path:'/publications/',items:[
-  [BookOpen,'Publications','Research notes, tests and design decisions.','/publications/'],
+  [BookOpen,'Publications','Research notes, benchmarks and technical decisions.','/publications/'],
   [GitBranch,'Open source','Browse projects and contribution guides.','/open-source/'],
 ]};
 const corporateGroups = [research,engineering,ventures,resources,company];
@@ -75,6 +75,11 @@ export function DesktopNav({base,local,currentLink}:DesktopNavProps) {
   },[current]);
   function track(item:HTMLElement) {
     const bar=nav.current!;
+    // Current links already have an underline. Keep the hover fill off them.
+    if (item.hasAttribute('aria-current') || item.querySelector('[aria-current]')) {
+      bar.dataset.tracking='false';
+      return;
+    }
     bar.style.setProperty('--nav-x',item.offsetLeft+'px');
     bar.style.setProperty('--nav-w',item.offsetWidth+'px');
     bar.dataset.tracking='true';

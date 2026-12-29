@@ -32,6 +32,13 @@ test('rank named destinations before mentions and return relevant engineering se
   expect(results('Auris measurement records')[0].path).toStartWith('https://github.com/');
 });
 
+test('company announcements and technical publications stay in their own search groups', () => {
+  expect(results('company news')[0]).toMatchObject({ group: 'Company', path: '/insights/' });
+  expect(results('one knoxpo')[0]).toMatchObject({ group: 'Company', path: '/insights/one-knoxpo/' });
+  expect(results('publications')[0]).toMatchObject({ group: 'Resources', path: '/publications/' });
+  expect(results('validate embedded')[0].group).toBe('Resources');
+});
+
 test('search handles punctuation and literal special characters in partial queries', () => {
   expect(results('.NET')[0].context).toContain('.NET');
   expect(results(' node JS ')[0].path).toBe('/engineering/#technologies');

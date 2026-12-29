@@ -8,7 +8,7 @@ import { Button } from './components/ui/button';
 import { Paths } from './paths';
 import { Search, Reading, PublicationList, Repositories, Updates, topicNames } from './discovery';
 import { Guide } from './explore';
-import { InsideMark, Opening } from './assembly';
+import { Opening } from './assembly';
 import { signal } from '@joinbud/delta';
 import { useDeltaValue } from '@joinbud/delta-react';
 import { useEffect, useRef, useState } from 'react';
@@ -142,8 +142,8 @@ function Footer({ base }: SiteProps) {
             {projectPages.map(item=><Link key={item.id} to={item.path}>{item.title}</Link>)}
           </div>
           {Object.entries({
-            Resources: ['publications','open-source','insights'],
-            Company: ['about','careers','partnerships','contact'],
+            Resources: ['publications','open-source'],
+            Company: ['about','insights','careers','partnerships','contact'],
           }).map(([title,ids])=><div key={title}>
             <h2>{title}</h2>
             {ids.map(id=>sections.find(item=>item.id===id)!).map(item=>
@@ -193,7 +193,6 @@ function Intro({ page, base,topic,choose }: { page: Page; base: string; topic:nu
       </div>
       {(page.id === 'about' || page.id === 'partnerships' || page.id === 'open-source') &&
         <Guide id={page.id} base={base}/>}
-      {page.id === 'insights' && <InsideMark/>}
       {page.id === 'publications' && <div className="explorer">
         <Paths base={base} kind="publications" active={topic} select={choose} labels={[...topicNames]}/>
         <div className="picker" role="group" aria-label="Publication topics">

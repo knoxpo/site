@@ -68,8 +68,7 @@ body { background: #faf9f6; }
 .header-inner, .desktop-nav, .desktop-nav a, .header-contact, summary { display:flex; align-items:center; }
 .header-inner { justify-content:space-between; min-height:calc(var(--header-height) - 1px); font-size:14px; font-weight:550; gap:18px; }
 .desktop-nav a, summary { min-height:44px; }
-.desktop-nav a:hover, .header nav [aria-current], summary:hover { color:var(--color-link); }
-.desktop-nav a[aria-current] { box-shadow:inset 0 -2px var(--color-signal); }
+.desktop-nav a:not([aria-current]):hover, summary:hover { color:var(--color-link); }
 summary { cursor:pointer; list-style:none; gap:10px; }
 summary::-webkit-details-marker { display:none; }
 .header-contact { min-height:44px; padding:0 19px; background:var(--color-ink); color:white; gap:20px; border-radius:4px; }
@@ -158,9 +157,7 @@ summary::-webkit-details-marker { display:none; }
 .reading nav { position:sticky; top:106px; display:grid; font-size:14px; }
 .reading nav a { padding:11px 0; border-bottom:1px solid var(--line); }
 .prose h2:target { color:var(--color-link); }
-.intro:has(.sculpture) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:7%; padding-block:clamp(42px,6vw,90px); }
-.intro:has(.sculpture) h1 { font-size:var(--page-size); margin:20px 0; }
-.intro>.sculpture,.intro>.study { max-width:460px; justify-self:center; }
+.intro>.study { max-width:460px; justify-self:center; }
 .brief { background:white; padding:clamp(18px,3vw,38px); border:1px solid var(--line); border-radius:10px; font-size:14px; }
 .brief label { display:block; font-weight:500; }
 .brief textarea,.brief [data-slot=select-trigger] { width:100%; border:1px solid #bdbbb6; border-radius:5px; font-size:16px; font-weight:400; padding:12px; margin:8px 0 20px; }
@@ -173,7 +170,7 @@ summary::-webkit-details-marker { display:none; }
   .header-contact { margin:0; }
 }
 @media(max-width:760px){
-  .intro:has(.sculpture),.reading { grid-template-columns:minmax(0,1fr); gap:30px; }
+  .reading { grid-template-columns:minmax(0,1fr); gap:30px; }
   .reading nav { position:static; }
   .header-inner { gap:3px; }
 }
@@ -311,7 +308,6 @@ summary::-webkit-details-marker { display:none; }
 .intro .eyebrow a,.intro .text-link {color:#ff995c}
 .intro :focus-visible {outline-color:#ff9853}
 .intro .study {background:transparent;color:#eee}
-.intro .sculpture {filter:drop-shadow(0 16px 32px #ff782428)}
 .counter {float:right;font:12px var(--font-mono);color:var(--color-graphite)}
 .brief textarea {field-sizing:fixed}
 .brief textarea:focus,.brief [data-slot=select-trigger]:focus-visible {outline:2px solid var(--color-link);outline-offset:2px}
@@ -357,13 +353,6 @@ button[data-slot=button]:enabled {cursor:pointer}
   .paths {margin-top:12px}
 }
 @media(scripting:none){.type-tools,.paths {display:none}}
-.inside-mark {max-width:480px;width:100%;justify-self:center;--soft:#59585a}
-.inside-mark .scale {display:flex;justify-content:space-between;color:#ddd;font:13px var(--font-mono)}
-.inside-mark [data-slot=slider] {padding-block:18px;cursor:ew-resize}
-.inside-mark [data-slot=slider-track] {height:5px}
-.inside-mark [data-slot=slider-thumb] {width:20px;height:20px}
-.inside-mark .sculpture .slice-depth {translate:calc(var(--spread)*var(--depth)*-3.6px) calc(var(--spread)*var(--depth)*2.2px);transition:none}
-@media(scripting:none){.inside-mark .scale,.inside-mark [data-slot=slider] {display:none}}
 
 /* Parent identity and division navigation */
 :root {--header-height:65px}
@@ -387,7 +376,7 @@ main:has(> .project-page, > .preview-hero, > .intro) {margin-top:calc(-1 * var(-
 .header:not([data-scrolled]):has(+ main > .intro):not(:has(.mobile-nav[open])) {
   background-color:rgb(19 20 21 / 70%);
   .wordmark img {filter:invert(1) hue-rotate(180deg)}
-  .mobile-nav summary,.nav-label:not(:has(a[aria-current])) {color:var(--color-paper)}
+  .mobile-nav summary,.nav-label {color:var(--color-paper)}
   .nav-label button svg {color:currentColor}
   .desktop-nav::before {background:#ffffff1c}
   .nav-label a:not([aria-current]):hover {color:#ffad7e}
@@ -477,7 +466,7 @@ html {scroll-padding-top:70px}
 .hero-copy .lede {max-width:52ch}
 .hero-copy .actions {margin-top:24px}
 .home-hero .button,.intro .button,.divisions .button,.contact-band .button {padding:10px 18px;min-height:44px}
-.intro,.intro:has(.explorer),.intro:has(.sculpture),.intro:has(h1 em) {padding-block:clamp(36px,4vw,58px)}
+.intro,.intro:has(.explorer),.intro:has(h1 em) {padding-block:clamp(36px,4vw,58px)}
 .intro h1 {max-width:24ch}
 .intro .study,.divisions .study {max-height:300px}
 .explanation,.portfolio p:not(.eyebrow) {font-size:14px}

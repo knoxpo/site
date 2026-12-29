@@ -80,6 +80,9 @@ export function PublicationList({base, topic}:{base:string; topic:number}) {
         </a>;
       })}
     </div>
+    <a className="library-more" href={href(base,'/insights/')}>
+      <FileText aria-hidden size={18}/> Read company news in Insights <ArrowRight size={16} aria-hidden/>
+    </a>
   </section>;
 }
 
@@ -105,18 +108,18 @@ export function Repositories({base}:{base:string}) {
 
 export function Updates({base}:{base:string}) {
   const date = new Intl.DateTimeFormat('en', {dateStyle:'long',timeZone:'UTC'}).format(new Date(launchArticle.date));
-  return <section className="frame library">
-    <h2>Latest updates</h2>
-    <a className="library-entry" href={href(base,launchArticle.path)}>
+  return <section className="frame library" aria-label="Latest updates">
+    <a className="latest-story" href={href(base,launchArticle.path)}>
       <div>
         <p className="eyebrow">{launchArticle.type} <time dateTime={launchArticle.date}>{date}</time></p>
-        <h3>{launchArticle.title}</h3>
+        <h2>{launchArticle.title}</h2>
+        <p>{launchArticle.description}</p>
+        <span className="library-action">Read the announcement<ArrowRight size={16} aria-hidden/></span>
       </div>
-      <p>{launchArticle.description}</p>
-      <span className="library-action">Read the announcement<ArrowRight size={16} aria-hidden/></span>
+      <img src={href(base,'/art/planes-768.webp')} alt="" width="768" height="512"/>
     </a>
     <a className="library-more" href={href(base,'/publications/')}>
-      <BookOpen aria-hidden size={18}/> Browse research publications <ArrowRight size={16} aria-hidden/>
+      <BookOpen aria-hidden size={18}/> Explore technical reports in Publications <ArrowRight size={16} aria-hidden/>
     </a>
   </section>;
 }

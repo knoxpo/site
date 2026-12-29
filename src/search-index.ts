@@ -26,7 +26,7 @@ const destinations: Destination[] = [
     if (['research', 'engineering', 'ventures'].includes(id)) {
       return { title, path, group: 'Divisions', details: [description] };
     }
-    const resource = ['Publications', 'Open Source', 'Insights'].includes(label);
+    const resource = ['Publications', 'Open Source'].includes(label);
     return {
       path, group: resource ? 'Resources' : 'Company',
       title: label === 'Knoxpo' || path.split('/').length > 3 ? title : label,

@@ -5,13 +5,22 @@
 .library :is(p,.repository-label) {color:var(--color-graphite)}
 .library-entry {display:grid;align-items:center;grid-template-columns:1fr 1.12fr auto;gap:5%;border-bottom:1px solid var(--line);padding:26px 8px}
 .library-entry:first-of-type {border-top:1px solid var(--line)}
-.library-entry .eyebrow {flex-wrap:wrap;gap:4px 12px}
-.library-entry .eyebrow time {text-transform:none;letter-spacing:0}
+.latest-story {
+  display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:8%;
+  padding-bottom:clamp(30px,4vw,56px);border-bottom:1px solid var(--line);
+}
+.latest-story img {width:100%;aspect-ratio:2;object-fit:cover;border-radius:14px}
+.latest-story .eyebrow {flex-wrap:wrap;gap:4px 14px}
+.latest-story time {text-transform:none;letter-spacing:0}
+.latest-story h2 {margin:16px 0 12px;text-wrap:balance}
+.latest-story h2+p {max-width:52ch;font-size:16px;line-height:1.65}
+.latest-story .library-action {margin-top:18px;min-width:0;justify-content:start}
 .library-action,.repository-links a,.library-more {display:inline-flex;align-items:center;gap:8px;color:var(--color-link);font-weight:500}
 .library-action {min-width:225px;justify-content:flex-end}
 .library-more {margin-top:24px;min-height:44px}
+.library-more svg {flex:none}
 .library-entry:hover {background:var(--color-chalk)}
-.library-entry:hover h3,.repository-links a:hover,.library-more:hover {text-decoration:underline;text-underline-offset:4px}
+.latest-story:hover h2,.library-entry:hover h3,.repository-links a:hover,.library-more:hover {text-decoration:underline;text-underline-offset:4px}
 .repositories {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .repositories article {display:flex;flex-direction:column;padding:clamp(20px,2vw,30px);background:#fff;border:1px solid var(--line);border-radius:14px}
 .repository-label {display:flex;align-items:center;gap:10px}
@@ -29,6 +38,9 @@
   .library-action {justify-content:flex-start;grid-column:2;min-width:0}
 }
 @media(max-width:760px){
+  .latest-story {grid-template-columns:1fr;gap:24px}
+  .latest-story img {order:-1;aspect-ratio:2.4}
+  .latest-story h2+p {font-size:15px}
   .repositories,.library-entry {grid-template-columns:1fr}
   .library-entry {padding:22px 0;gap:10px}
   .library-action {grid-column:1}

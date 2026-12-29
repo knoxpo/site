@@ -135,6 +135,18 @@ test('all pages share the opening and text-only footer while division menus stay
   }
 });
 
+test('Insights leads to company news and Publications leads to technical records', () => {
+  const main = (path: string) => html(path).split('<main')[1].split('</main>')[0];
+  const insights = main('/insights/');
+  const publications = main('/publications/');
+  expect(insights).not.toContain('slider');
+  expect(insights).not.toContain('Exploded view');
+  expect(insights).toContain('href="'+base+'insights/one-knoxpo/"');
+  expect(insights).toContain('href="'+base+'publications/"');
+  expect(publications).toContain('href="'+base+'publications/validating-embedded-systems/"');
+  expect(publications).toContain('href="'+base+'insights/"');
+});
+
 test('external sites open separately and internal links keep the current tab', () => {
   for (const { path } of pages) {
     for (const [tag, link] of html(path).matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)) {
