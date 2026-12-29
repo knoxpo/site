@@ -1,3 +1,4 @@
+import { Showcase } from './showcase';
 import { Auris, RequestLab, TradeLab } from './labs';
 import { Search, Brief, Reading } from './discovery';
 import { Explorer, Guide } from './explore';
@@ -110,14 +111,28 @@ function Navigation({ base, page }: SiteProps) {
 function Footer({ base }: { base: string }) {
   const Link = createLinks(base);
   return (
-    <footer className="footer">
+    <footer className="directory">
       <div className="frame footer-main">
         <div>
-          <Wordmark base={base} />
-          <p>A research-driven technology company.</p>
+          <Wordmark base={base}/>
+          <p>Knowledge into power.</p>
+          <a href="#main">Back to top ↑</a>
         </div>
         <nav aria-label="Footer">
-          {sections.slice(1).map((section) => <Link key={section.id} to={section.path}>{section.label}</Link>)}
+          {Object.entries({
+            Work: ['research','engineering','ventures'],
+            Resources: ['open-source','publications','insights'],
+            Company: ['about','careers','partnerships','contact'],
+          }).map(([title,ids])=><div key={title}>
+            <h2>{title}</h2>
+            {ids.map(id=>sections.find(item=>item.id===id)!).map(item=>
+              <Link key={item.id} to={item.path}>{item.label}</Link>)}
+          </div>)}
+          <div><h2>Projects</h2>
+            <Link to={auris.path}>Auris Micro OS</Link>
+            {projects.slice(1).map(item=><Link key={item.name} to={item.url}>{item.name} <Arrow external/></Link>)}
+            <Link to="https://github.com/knoxpo">GitHub <Arrow external/></Link>
+          </div>
         </nav>
       </div>
       <div className="frame footer-bottom">
@@ -125,7 +140,6 @@ function Footer({ base }: { base: string }) {
         <nav aria-label="Company policies" className="actions">
           <Link to="/privacy-policy/">Privacy</Link>
           <Link to="/terms-and-conditions/">Terms</Link>
-          <Link to="https://github.com/knoxpo">GitHub <Arrow external /></Link>
         </nav>
       </div>
     </footer>
@@ -165,6 +179,7 @@ function Home({ base }: { base: string }) {
           <Explorer base={base} kind={item.icon} />
         </section>)}
       </div>
+      <Showcase base={base}/>
       <section className="feature">
         <div className="frame feature-inner">
           <div>
@@ -180,7 +195,16 @@ function Home({ base }: { base: string }) {
           </Link>
         </div>
       </section>
-      <Callout base={base} title="What would you like to build?" to="/contact/#engineering" label="Discuss a project" />
+      <section className="contact-band">
+        <div className="frame">
+          <h2>What would you like to build?</h2>
+          <p>Tell us what’s getting in the way, who it affects and what you’ve tried.</p>
+          <div className="actions">
+            <Link className="button" to="/contact/#engineering">Discuss a project <Arrow/></Link>
+            <Link className="button" to="/partnerships/">Partner with us <Arrow/></Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -10,15 +10,20 @@
     "preview": "bun --bun vite preview"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@fontsource-variable/inter": "5.3.2",
     "@fontsource-variable/space-grotesk": "5.3.1",
     "@fontsource/dm-mono": "5.2.7",
     "@joinbud/delta": "file:vendor/joinbud-delta-0.4.0.tgz",
     "@joinbud/delta-react": "file:vendor/joinbud-delta-react-0.4.0.tgz",
     "@joinbud/router": "0.4.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
     "marked": "17.0.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@joinbud/vite": "0.4.0",

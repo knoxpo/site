@@ -3,22 +3,6 @@ import { Site } from './site';
 import { findPage, href, legacy, pages } from './routes';
 import type { Page } from './routes';
 
-const opening = `try {
-  if (!location.hash && localStorage.getItem('knoxpo-motion') !== 'paused' && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
-      !sessionStorage.getItem('knoxpo-x')) {
-    sessionStorage.setItem('knoxpo-x', 'seen');
-    const root = document.documentElement;
-    root.classList.add('opening-active');
-    const finish = () => {
-      root.classList.remove('opening-active');
-      for (const event of events) window.removeEventListener(event, finish);
-    };
-    const events = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
-    for (const event of events) window.addEventListener(event, finish, { passive: true });
-    setTimeout(finish, 3700);
-  }
-} catch {}`;
-
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -45,7 +29,6 @@ function metadata(page: Page | undefined, base: string, origin: string) {
     '<meta property="og:image" content="' + image + '">',
     '<meta property="og:image:alt" content="Intersecting graphite planes with an orange seam">',
     '<meta name="twitter:card" content="summary_large_image">',
-    page.id === 'home' ? '<script>' + opening + '</script>' : '',
   ].join('\n  ');
 }
 

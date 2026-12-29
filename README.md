@@ -27,3 +27,11 @@ The Website workflow validates and builds pull requests. It deploys pushes to `m
 ### Hero artwork prompt
 
 > Use case: stylized-concept. Asset type: finished corporate website hero artwork, landscape 3:2. Create a high-end macro architectural study of two intersecting arrays of thin precision-machined carbon and graphite planes, overlapping across the image and converging into a single strong diagonal from lower left to upper right. Along the intersection a single sharp luminous signal-orange (#FF6B1E) seam, no other colored light. A deep near-black background. Fine parallel linework, tactile satin black metal, restrained edge lighting, quiet shadows, very slight warm ambient reflection, exceptional geometric clarity. Strong legibility at thumbnail scale with full-bleed cropping, no text, typography, branding, logos, product, circuit board, landscape, frames, or UI. Sophisticated black architectural photography meets a precision industrial design rendering.
+
+## Interactive homepage
+
+The project uses shadcn/ui Base Nova components in `src/components/ui` with Base UI, Tailwind CSS and the aliases in `components.json`. Run `bunx shadcn@latest add <component>` to add a building block. Preserve the existing theme and local component changes on upgrades.
+
+The globe shows an illustrative quote workflow. Its land intervals in `src/land.json` were sampled at integer latitudes from Natural Earth 1:110m land via world-atlas 2.0.2 (public domain). The release simulator runs in the browser and has no access to GitHub Actions.
+
+To check the entrance, open the homepage with motion enabled and refresh twice in the same tab. The X and “Knowledge into power.” should appear each time. A direct link to `#work`, Pause motion or a system preference for reduced motion should skip it.

@@ -4,6 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Knoxpo</title>
+  <script>
+    if (location.pathname.replace(/index\.html$/, '') === '%BASE_URL%' && !location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      let enabled = true;
+      try { enabled = localStorage.getItem('knoxpo-motion') !== 'paused'; } catch {}
+      if (enabled) {
+        const events = new AbortController();
+        const finish = () => {
+          document.documentElement.classList.remove('opening-active');
+          events.abort();
+        };
+        document.documentElement.classList.add('opening-active');
+        for (const event of ['keydown', 'pointerdown', 'wheel', 'touchstart', 'pagehide']) {
+          window.addEventListener(event, finish, { passive: true, signal: events.signal });
+        }
+        window.addEventListener('DOMContentLoaded', () => setTimeout(finish, 3700), { once: true, signal: events.signal });
+      }
+    }
+  </script>
 </head>
 <body>
   <div id="root"></div>
