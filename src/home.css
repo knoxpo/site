@@ -70,7 +70,6 @@
   .divisions [data-slot=tabs-content] h2 {font-size:clamp(23px,6.5vw,28px)}
   .divisions .actions {gap:0 14px}
   .divisions .actions a {font-size:13px}
-  .divisions .study {max-height:228px}
   .home-library {grid-template-columns:1fr;gap:22px}
   .home-library li a {padding:16px 0}
   .contact-band .frame {padding:32px 18px}
@@ -109,3 +108,16 @@
   .home-hero .sculpture {animation:home-enter .55s both}
   .home-hero .sculpture:is(:hover,:active) .slice-depth {translate:none}
 }
+
+.home-built>div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);margin-top:32px}
+.home-built a {display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:22px}
+.home-built .project-mark {--mark:36px;margin-bottom:6px}
+.home-built h3 {font-size:var(--item-size);letter-spacing:-.035em;line-height:1.25}
+.home-built p:not(.eyebrow) {color:var(--color-graphite);font-size:15px;line-height:1.65}
+.home-built a:is(:hover,:focus-visible) h3 {color:var(--color-link)}
+.record-list a>div {flex:1}
+@media (max-width:1000px) {.home-built>div {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px) {.home-built>div {grid-template-columns:minmax(0,1fr)}}
+.record-list .titled span {margin:4px 0 0}
+.divisions .division-art {max-height:320px}
+@media (max-width:760px) {.divisions .division-art {max-height:228px}}

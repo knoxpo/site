@@ -1,6 +1,6 @@
 import { MotionMark } from './motion-mark';
 import { Home } from './home';
-import { ArrowRight, ArrowDown, ArrowUp, ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowRight, ArrowDown, ArrowUp, ArrowUpRight, Mail, Monitor, Moon, Sun } from 'lucide-react';
 import { DesktopNav } from './navigation';
 import { localMenus, useCurrentLink } from './active-nav';
 import './active-nav.css';
@@ -13,9 +13,9 @@ import { signal } from '@joinbud/delta';
 import { useDeltaValue } from '@joinbud/delta-react';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { contacts, divisions, launchArticle, publications } from './content';
+import { askAi, contacts, divisions, launchArticle, publications, socials } from './content';
 import { href, linkProps, sections } from './routes';
-import { projectPages } from './projects';
+import { projectPages, suite } from './projects';
 import privacy from './content/privacy-policy.html?raw';
 import terms from './content/terms-and-conditions.html?raw';
 import type { Page } from './routes';
@@ -122,6 +122,21 @@ function Navigation({ base, page }: SiteProps) {
     </div>
   </header>;
 }
+declare function setTheme(choice: string): void;
+declare function storedTheme(): string;
+
+function ThemeSwitch() {
+  const [choice, choose] = useState('system');
+  useEffect(() => choose(storedTheme()), []);
+  return <div className="theme-switch" role="group" aria-label="Colour theme">
+    {([['light',Sun],['dark',Moon],['system',Monitor]] as const).map(([name,Icon])=>
+      <button key={name} type="button" aria-pressed={choice===name} title={name[0].toUpperCase()+name.slice(1)+' theme'}
+        onClick={()=>{ setTheme(name); choose(name); }}>
+        <Icon size={16} aria-hidden/><span>{name}</span>
+      </button>)}
+  </div>;
+}
+
 function Footer({ base }: SiteProps) {
   const Link = createLinks(base);
   return (
@@ -131,6 +146,15 @@ function Footer({ base }: SiteProps) {
           <Wordmark base={base}/>
           <p>We research computing systems, develop software for clients and build our own products.</p>
           <a href={'mailto:'+contacts[0].email}><Mail size={16} aria-hidden/>{contacts[0].email}</a>
+          <div className="footer-tools">
+            <p>Ask AI about Knoxpo</p>
+            <div className="ask-ai">{askAi(base).map(([name,url,logo])=>
+              <a key={name} {...linkProps(base,url)} aria-label={'Ask '+name+' about Knoxpo'} title={'Ask '+name}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden><path d={logo}/></svg>
+              </a>)}</div>
+            <p>Appearance</p>
+            <ThemeSwitch/>
+          </div>
         </div>
         <nav aria-label="Footer">
           <div>
@@ -140,6 +164,7 @@ function Footer({ base }: SiteProps) {
           <div>
             <h2>Projects</h2>
             {projectPages.map(item=><Link key={item.id} to={item.path}>{item.title}</Link>)}
+            <Link to={suite.path}>{suite.title}</Link>
           </div>
           {Object.entries({
             Resources: ['publications','open-source'],
@@ -148,8 +173,11 @@ function Footer({ base }: SiteProps) {
             <h2>{title}</h2>
             {ids.map(id=>sections.find(item=>item.id===id)!).map(item=>
               <Link key={item.id} to={item.path}>{item.label}</Link>)}
-            {title==='Resources' && <Link to="https://github.com/knoxpo">GitHub<ArrowUpRight aria-hidden size={14}/></Link>}
           </div>)}
+          <div>
+            <h2>Follow</h2>
+            {socials.map(([name,url])=><Link key={name} to={url}>{name}<ArrowUpRight aria-hidden size={14}/></Link>)}
+          </div>
         </nav>
       </div>
       <div className="frame footer-bottom">
@@ -232,6 +260,7 @@ function SectionContent({ page, base,topic }: { page: Page; base: string; topic:
       return <section className="frame company">
         <h2>How Knoxpo works</h2>
         <p>Building applications for clients led us to questions that cut across projects. What happens when a device fails? How should an application react when its data changes? We now explore these questions in our own research and build products for problems shared by many businesses.</p>
+        <p>Knoxpo Solutions Pvt. Ltd. was incorporated in 2019 and works from offices in Surat and Mumbai. The three divisions feed each other. Client projects show us which problems keep coming back, research turns the hardest of them into tools, and ventures turn the most common into products. This site is one example: it is built with JoinBud, our own framework.</p>
         <div className="division-links">
           {divisions.map(item=><Link to={item.path} key={item.name}>
             <MotionMark name={item.icon}/>

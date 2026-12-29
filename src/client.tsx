@@ -24,6 +24,7 @@ import './unified-demo.css';
 import './bidancer-demo.css';
 import './joinbud-art.css';
 import './unified-art.css';
+import './dark.css';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing root element');

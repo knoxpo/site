@@ -4,7 +4,8 @@ import { UpcomingProducts } from './upcoming';
 import { DivisionArt } from './division-art';
 import { ProjectPlanner, VentureStory } from './labs';
 import { Portfolio } from './showcase';
-import { bidancer } from './projects';
+import { auris, bidancer, joinbud, unified } from './projects';
+import { ProjectMark } from './brand';
 import { externalLink, href, linkProps } from './routes';
 import { publications } from './content';
 
@@ -26,9 +27,9 @@ const heroes = {
   ventures: {
     name: 'Knoxpo Ventures',
     heading: 'Products for the way businesses work',
-    lead: 'Find suppliers and compare offers with Bidancer. Preview Finopser for bookkeeping, Planner for team projects, eContract for drafting agreements and eSign for collecting signatures.',
+    lead: 'Knoxpo Ventures builds two things. Bidancer is a marketplace where verified buyers and suppliers find each other. The Knoxpo Business Suite is four tools that take a job from contract to signature, delivery and the books.',
     primary: ['Meet Bidancer',bidancer.path],
-    secondary: ['Explore product previews','#finopser'],
+    secondary: ['Explore the Business Suite','#business-suite'],
   },
 } as const;
 
@@ -91,10 +92,32 @@ export function Engineering({base}:Props) {
   </>;
 }
 
+const questions = [
+  [auris,'How does a small device decide what runs next?','A pump that must start now cannot wait behind a sensor reading. Auris Micro OS explores scheduling on devices with very little memory, and tests each claim on real boards as well as in emulators.'],
+  [joinbud,'What should change when one value changes?','Edit one line of an invoice and only the total needs to update. JoinBud’s Delta tracks which parts of an app depend on a value, so the rest stays untouched.'],
+  [unified,'How do you change a database without fear?','Adding a field to live data is easy to get wrong. Unified DB describes PostgreSQL and Redis in one schema and shows the exact change before it is applied.'],
+] as const;
+
+const practice = [
+  ['Say what was tested', 'A kernel test answers a narrower question than a hardware compatibility claim. We record checks for the kernel, chip, board and drivers separately, so each result supports only what it measured.'],
+  ['Record the setup', 'Every measurement names its target, hardware revision, build and test conditions. An emulator run is marked as an emulator run. It does not stand in for a physical board.'],
+  ['Publish the reasoning', 'Design decisions are written down next to the code, with the options we rejected. Anyone can read why JoinBud’s compiler, router and state work the way they do.'],
+  ['Keep the source open', 'All three projects are public repositories. You can run the examples, repeat a test and open an issue when your result differs from ours.'],
+] as const;
+
 export function Research({base}:Props) {
   return <>
     <Hero base={base} kind="research"/>
     <Portfolio base={base}/>
+    <section className="frame division-section market-tools" id="questions">
+      <p className="eyebrow"><span/>Research areas</p>
+      <h2>Three questions we keep coming back to</h2>
+      <div>{questions.map(([project,title,text])=><article key={project.id}>
+        <ProjectMark base={base} id={project.id}/>
+        <h3>{title}</h3><p>{text}</p>
+        <a className="text-link" href={href(base,project.path)}>{project.title}<ArrowRight size={15} aria-hidden/></a>
+      </article>)}</div>
+    </section>
     <section className="feature-ink research-notes">
       <div className="frame division-section division-split">
         <div>
@@ -115,14 +138,28 @@ export function Research({base}:Props) {
         </div>
       </div>
     </section>
+    <section className="frame division-section division-split" id="method">
+      <div>
+        <p className="eyebrow"><span/>How we work</p>
+        <h2>Results you can check</h2>
+        <p>A research result is only useful if someone else can repeat it. These four habits shape everything we publish.</p>
+        <a className="text-link" href={href(base,'/publications/validating-embedded-systems/')}>Read how we validate embedded systems <ArrowRight size={16} aria-hidden/></a>
+      </div>
+      <div className="engagements">
+        {practice.map(([title,description],i)=><details key={title} open={i===0}>
+          <summary>{title}<ChevronDown aria-hidden size={18}/></summary>
+          <p>{description}</p>
+        </details>)}
+      </div>
+    </section>
     <Invitation base={base} heading="Can you reproduce a result?" detail="Share the board, build or dataset you tested and what you observed." label="Contact research" path="/contact/#research"/>
   </>;
 }
 
 const tradeTools = [
   [ShoppingBag,'Describe a purchase', 'A buyer needs a carton that fits a particular product. An enquiry puts the dimensions, quantity and delivery window in one place.', 'Explore enquiries','enquiries'],
-  [PackageOpen,'Product listings', 'Bidancer’s planned product listings describe materials, sizes and finishes so buyers can check the fit before asking for a quote.', 'Preview product listings','product-signals'],
-  [ClipboardList,'Compare offers', 'The planned tender tool lets a buyer share the same specification with eligible suppliers and compare their bids.', 'Preview tenders','tenders'],
+  [PackageOpen,'Product listings', 'Product listings describe materials, sizes and finishes so buyers can check the fit before asking for a quote.', 'Explore product listings','product-signals'],
+  [ClipboardList,'Compare offers', 'Tenders let a buyer share the same specification with eligible suppliers and compare their bids.', 'Explore tenders','tenders'],
 ] as const;
 
 export function Ventures({base}:Props) {

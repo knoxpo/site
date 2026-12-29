@@ -182,3 +182,23 @@
   .project-hero .actions {align-items:flex-start;flex-direction:column}
   .project-hero .actions a {min-height:44px}
 }
+
+.bidancer-why dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bidancer-why dl div {padding:clamp(18px,2.4vw,28px);border-radius:16px;border:1px solid var(--line)}
+.bidancer-why dl div:last-child {border-color:#ff761c;background:color-mix(in srgb,#ff761c 9%,transparent)}
+.bidancer-why dt {font:12px var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--color-graphite);margin-bottom:14px}
+.bidancer-why dd {font:550 var(--item-size)/1.3 var(--font-display);letter-spacing:-.03em;padding-block:9px;border-top:1px solid var(--line)}
+.bidancer-why dl div:first-child dd {color:var(--color-graphite);text-decoration:line-through;text-decoration-thickness:1px}
+.bidancer-sides>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;margin-top:32px}
+.bidancer-sides h3 {font-size:var(--item-size);letter-spacing:-.035em;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.bidancer-sides ul {display:grid;gap:22px;margin-top:22px}
+.bidancer-sides li {display:flex;gap:12px}
+.bidancer-sides li>svg {flex:none;margin-top:3px;color:#ff761c}
+.bidancer-sides h4 {font:550 17px/1.3 var(--font-display);letter-spacing:-.03em;margin-bottom:4px}
+.bidancer-sides li p {color:var(--color-graphite);line-height:1.7;font-size:15px}
+.bidancer-platform ul {grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 6%;margin-top:32px}
+@media (max-width:760px) {.bidancer-platform ul {grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px) {
+  .bidancer-sides>div,.bidancer-why dl {grid-template-columns:minmax(0,1fr);gap:28px}
+  .bidancer-why dl {gap:14px}
+}

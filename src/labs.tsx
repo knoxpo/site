@@ -75,7 +75,7 @@ const enquiry = [
 export function VentureStory({base}:{base:string}) {
   return <section className="frame venture-story" id="bidancer">
     <div>
-      <p className="eyebrow"><span/>A Knoxpo venture</p>
+      <p className="eyebrow"><span/>Marketplace</p>
       <h2><a href={href(base,bidancer.path)}><BidancerWordmark base={base} inverse/></a></h2>
       <p className="lede">Who can make the right packaging, in the right quantity, before launch day? Bidancer lets a buyer put those questions to a verified supplier in one enquiry.</p>
       <p className="lede">Follow a sample conversation between a tea retailer and a packaging supplier.</p>

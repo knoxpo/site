@@ -37,20 +37,26 @@ export const researchProjects = [auris, joinbud, unified] as const;
 // These are Knoxpo preview pages. The products have no public app URLs yet.
 const preview = { label:'Ventures', division:'ventures', preview:true } as const;
 export const upcoming = [
-  { ...preview, id:'finopser', title:'Knoxpo Finopser', path:'/ventures/finopser/', domain:'Bookkeeping and tax',
-    summary:'Keep your books, manage payroll and check GST payments.',
-    description:'Knoxpo Finopser brings bookkeeping, payroll, GST and tax payment checks together for compliance reviews. Early beta starting soon.' },
+  { ...preview, id:'finopser', title:'Knoxpo Finopser', path:'/ventures/finopser/', domain:'Accounting',
+    summary:'India-first accounting: invoices, bills, banking, GST and reports on one ledger.',
+    description:'Knoxpo Finopser is India-first accounting software. Issue invoices, record bills and expenses, match bank statements, track GST and TDS, and read your reports from one double-entry ledger. Early beta starting soon.' },
   { ...preview, id:'planner', title:'Knoxpo Planner', path:'/ventures/planner/', domain:'Project management',
-    summary:'Plan sprints, assign tasks and track work on a Kanban board.',
-    description:'Manage projects and teams with Knoxpo Planner. Organize sprints, assign tasks and track progress on a Kanban board. Early beta starting soon.' },
+    summary:'Triage work, plan sprints and follow tasks across a Kanban board.',
+    description:'Knoxpo Planner is project management for product teams. Triage incoming work, plan sprints against team capacity, follow tasks on a Kanban board and keep GitHub issues in sync. Early beta starting soon.' },
   { ...preview, id:'econtract', title:'Knoxpo eContract', path:'/ventures/econtract/', domain:'Contract creation',
-    summary:'Create a contract with your own scope, terms and deadlines.',
-    description:'Create a contract in Knoxpo eContract. Define the scope, add terms and review the draft before sharing it. Early beta starting soon.' },
+    summary:'Write contracts from templates, review changes and finalise a fixed PDF version.',
+    description:'Knoxpo eContract turns your agreements into templates. Fill in parties and terms, review with comments and tracked changes, then finalise a PDF version that cannot change. Early beta starting soon.' },
   { ...preview, id:'esign', title:'Knoxpo eSign', path:'/ventures/esign/', domain:'Electronic signatures',
-    summary:'Request electronic signatures and sign documents online.',
-    description:'Request and collect electronic signatures with Knoxpo eSign. Preview how a signer reviews and signs a document online. Early beta starting soon.' },
+    summary:'Send any PDF for signature. Signers verify by email code, no account needed.',
+    description:'Knoxpo eSign collects electronic signatures on any PDF. Place the fields, send the request, and each signer verifies with a code sent by email. Every signed document keeps its evidence record. Early beta starting soon.' },
 ] as const;
 export type Upcoming = typeof upcoming[number];
+// The four previews are one suite. The flow is the order a client job moves through them.
+export const suite = {
+  title: 'Knoxpo Business Suite', path: '/ventures/#business-suite',
+  description: 'Four connected tools for a service business: agree the work, sign it, deliver it and keep the books. One Knoxpo account signs you in to all of them.',
+  flow: [['econtract','Agree the scope'],['esign','Sign the agreement'],['planner','Deliver the work'],['finopser','Bill it and keep the books']],
+} as const;
 export const projectPages = [...researchProjects, bidancer] as const;
 export type Project = typeof projectPages[number];
 export type ProjectId = Project['id'];

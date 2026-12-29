@@ -1,7 +1,7 @@
 import { beforeAll, expect, test } from 'bun:test';
 import { createServer } from 'vite';
 import { pages } from '../src/routes';
-import { upcoming, projectPages } from '../src/projects';
+import { suite, upcoming, projectPages } from '../src/projects';
 import { industries, industryExamples, services, solutions, technologies } from '../src/engineering-catalog';
 import { catalogAnimation } from '../src/catalog-animation';
 import { industryArt } from '../src/industry-art';
@@ -124,8 +124,9 @@ test('all pages share the opening and text-only footer while division menus stay
       const menus = header.match(/<nav (?:class="desktop-nav"|aria-label="Mobile main").*?<\/nav>/gs) ?? [];
       expect(menus).toHaveLength(2);
       for (const menu of menus) {
+        const [marketplace,...previews] = [...projectPages,...upcoming].filter(item=>item.division==='ventures');
         expect([...menu.matchAll(/href="([^"]+)"/g)].map(match=>match[1])).toEqual(
-          [...projectPages,...upcoming].filter(item=>item.division==='ventures').map(product=>base+product.path.slice(1))
+          [marketplace,suite,...previews].map(product=>base+product.path.slice(1))
         );
       }
       expect(header).not.toContain('Upcoming products');
@@ -212,7 +213,8 @@ test('the technology marquee uses local logos for every category', async () => {
 test('upcoming products link directly to their own Ventures previews', async () => {
   const ventures = html('/ventures/');
   const listings = ventures.split('id="upcoming"')[1].split('</section>')[0];
-  expect(ventures).not.toContain('Knoxpo Business Suite');
+  expect(listings).toContain(suite.title);
+  expect(suite.flow.map(([id])=>id).sort()).toEqual(upcoming.map(p=>p.id).sort());
   for (const anchor of ['business-suite','finopsal','planner','e-contract','e-sign']) {
     expect(listings).toContain('id="'+anchor+'"');
   }
@@ -238,6 +240,8 @@ test('upcoming products link directly to their own Ventures previews', async () 
     }
     expect(preview).toContain('Early beta starting soon');
     expect(preview).toContain('Illustrative preview');
+    expect(preview).toContain('href="'+base+'contact/?product='+id+'#partnerships"');
+    expect(preview).toContain('href="'+base+'ventures/#business-suite"');
     expect(preview).toContain('href="'+base+'ventures/"');
     expect(preview).toContain('<link rel="canonical" href="'+origin+url+'">');
     const data = JSON.parse(preview.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
@@ -305,4 +309,18 @@ test('links between static pages point to existing pages and sections', () => {
     }
   }
   expect(missing).toEqual([]);
+});
+
+test('llms.txt lists every page once and the footer links to each social profile', async () => {
+  const { socials } = await import('../src/content');
+  const llms = files.get('llms.txt')!;
+  for (const { path } of pages) {
+    expect(llms.split('(' + origin + base + path.slice(1) + ')'), path).toHaveLength(2);
+  }
+  const home = html('/');
+  const footer = home.match(/<footer\b.*?<\/footer>/s)![0];
+  for (const [, url] of socials) expect(footer).toContain('href="' + url + '"');
+  expect(footer).toContain(encodeURIComponent(origin + base + 'llms.txt'));
+  const data = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
+  expect(data.sameAs).toEqual(socials.map(([, url]) => url));
 });

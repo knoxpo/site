@@ -8,7 +8,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { externalLink, href, linkProps } from './routes';
 import { contacts, launchArticle, publications, services } from './content';
-import { researchProjects } from './projects';
+import { researchProjects, upcoming } from './projects';
 import { ProjectMark } from './brand';
 export { Search } from './search';
 
@@ -19,6 +19,8 @@ export function Brief() {
     const id = new URLSearchParams(location.search).get('service');
     const service = services.find(item => item.id === id);
     if (service) setDrafts({engineering:service.brief});
+    const product = upcoming.find(item => item.id === new URLSearchParams(location.search).get('product'));
+    if (product) setDrafts({partnerships:'I’d like to join the early beta for '+product.title+'.\nWhat does our business do?\nHow do we handle this today?'});
   },[]);
   useEffect(()=>{
     const sync = () => {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
-import { Study } from './assembly';
+import { DivisionArt } from './division-art';
 import { divisions } from './content';
 import { externalLink, href, linkProps } from './routes';
 import { projectPages, researchProjects, upcoming } from './projects';
@@ -36,7 +36,7 @@ export function ProjectDirectory({base}:{base:string}) {
 const highlights = [
   [['All projects','/research/#projects'],['Publications','/publications/']],
   [['Services','/engineering/#services'],['How we work','/engineering/#process']],
-  [['Meet Bidancer','/ventures/bidancer/'],['Product previews','/ventures/#finopser']],
+  [['Meet Bidancer','/ventures/bidancer/'],['Business Suite','/ventures/#business-suite']],
 ];
 
 export function Showcase({base}:{base:string}) {
@@ -57,7 +57,7 @@ export function Showcase({base}:{base:string}) {
             return <a key={label} {...linkProps(base,url)}>{label}<Icon size={14} aria-hidden/></a>;
           })}</div>
         </div>
-        <Study kind={item.icon} step={i}/>
+        <DivisionArt kind={item.icon}/>
       </TabsContent>)}
     </Tabs>
   </section>;

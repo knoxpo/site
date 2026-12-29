@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { ProjectMark } from './brand';
 import { linkProps } from './routes';
+import { askAi } from './content';
 import { searchSite } from './search-index';
 import './search.css';
 
@@ -143,7 +144,9 @@ export function Search({ base }: { base: string }) {
           </div>
           {!count && <div className="search-empty">
             <strong>No matching results</strong>
-            <span>Try a project, service or technology.</span>
+            <span>Try a project, service or technology, or ask an assistant:</span>
+            <span className="search-ask">{askAi(base).map(([name,url])=>
+              <a key={name} {...linkProps(base,url)}>{name}<ArrowUpRight size={14} aria-hidden/></a>)}</span>
           </div>}
         </nav>
       </div>

@@ -1,0 +1,88 @@
+/* Dark theme. index.html sets data-theme before first paint. */
+.theme-switch {display:flex;gap:2px;padding:3px;border-radius:24px;border:1px solid var(--edge,var(--line));width:fit-content}
+.theme-switch button {display:flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border-radius:20px;cursor:pointer;text-transform:capitalize;font-size:13px}
+.theme-switch button[aria-pressed=true] {background:var(--color-ink);color:var(--color-paper)}
+
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --color-ink:#f1f0ec;--color-paper:#131416;--color-chalk:#1b1c1f;
+  --color-graphite:#b5b6b3;--color-link:#ff9d65;--line:#34363b;--edge:#ffffff1f;
+}
+/* ponytail: black artwork is inverted rather than shipped twice. hue-rotate puts the orange back. Swap in the dark assets from the suite repo if the colour drifts. */
+[data-theme=dark] :is(.wordmark img,.footer-art img,.project-mark:is([data-brand=finopser],[data-brand=planner],[data-brand=econtract],[data-brand=esign])) {filter:invert(1) hue-rotate(180deg)}
+
+/* Sections that are dark in both themes read their text colour from --color-paper. */
+[data-theme=dark] :is(.feature-ink,.divisions,.intro,.careers-work,.project-example,.prompt-guide) {--color-paper:#fcfcfa}
+
+/* Page chrome goes dark. */
+[data-theme=dark] body {background:#131416}
+[data-theme=dark] .header[data-scrolled] {background-color:#131416e6}
+[data-theme=dark] .directory {background:radial-gradient(ellipse at 54% 115%,#3a2214,transparent 66%),#17181b}
+[data-theme=dark] :is(.preview-hero,.project-hero) {background:radial-gradient(ellipse 48% 80% at 75% 55%,color-mix(in srgb,var(--light,var(--tint,#ff6b1e)) 22%,transparent),transparent),#131416}
+[data-theme=dark] .opening-active .opening {background:#131416}
+[data-theme=dark] :is(.button,.header-contact,.contact-band) {color:#111213}
+[data-theme=dark] .theme-switch button[aria-pressed=true] {color:#111213}
+[data-theme=dark] .header-contact:hover {background:white}
+[data-theme=dark] .footer-art img {opacity:.07;mix-blend-mode:normal}
+[data-theme=dark] .footer-bottom a[href="#main"] {background:transparent}
+[data-theme=dark] .header .find {border-color:var(--line)}
+
+/* ponytail: cards and product mockups stay light, as paper on a dark page, instead of a second palette for every widget.
+   Give a widget its own dark palette here when one of them looks out of place. */
+[data-theme=dark] :is(
+  .preview-window,.inquiry-topics,
+  .brief,.enquiry,.scope,.solution-focus,.technology-controls button,.picker,.partner-example,.engineering-industries,.solution-drawing,.inline-scene,
+  .product-tile,.suite-flow a,.repositories article,.reading .type-tools,.reading nav a[aria-current],
+  .auris-scheduler,.auris-result,.bd-enquiry,.jb-invoice,.jb-stepper,.udb-demo,.menu-divisions .motion-mark
+) {
+  color-scheme:light;
+  --color-ink:#111213;--color-paper:#fcfcfa;--color-chalk:#f6f4ef;
+  --color-graphite:#565a59;--color-link:#a83d00;--line:#dbd9d2;
+  color:var(--color-ink);
+}
+[data-theme=dark] :is(.preview-window,.product-tile,.suite-flow a,.brief) .project-mark {filter:none}
+[data-theme=dark] .intro .picker {color:inherit;--color-ink:#f1f0ec}
+[data-theme=dark] .header:not([data-scrolled]):has(+ main > .intro) {--color-paper:#fcfcfa}
+[data-theme=dark] .header:not([data-scrolled]):has(+ main > .intro) :is(.find,.header-contact) {--color-ink:#111213}
+[data-theme=dark] .header .header-inner .find {background:transparent;color:var(--color-ink)}
+[data-theme=dark] .contact-band .button:first-child {color:white}
+[data-theme=dark] .contact-band .button:hover {color:#111213}
+/* Product accents are picked for light paper. On the dark page, text takes the light tint. */
+[data-theme=dark] :is(.venture-copy,.preview-copy,.product-details,.product-steps) {--shade:var(--light)}
+[data-theme=dark] .directory .ask-ai a {background:transparent}
+
+/* From the dark-mode contrast audit of every page. */
+[data-theme=dark] .directory {color:#a9aaad}
+[data-theme=dark] .find kbd {color:#111213}
+[data-theme=dark] .reading .prose {color:var(--color-graphite)}
+[data-theme=dark] .contact-band .button {color:white}
+[data-theme=dark] .contact-band .button+.button,[data-theme=dark] .contact-band .button:hover {color:#111213}
+[data-theme=dark] .planner button[aria-pressed=true] {color:var(--color-paper)}
+/* Project accents are chosen for light paper. On the dark page, links take each project's bright tint. */
+[data-theme=dark] .project-page>:not(.project-example),[data-theme=dark] .portfolio [data-project] {--accent:var(--bright)}
+[data-theme=dark] .project-hero .button {color:#111213}
+/* Several technology logos are black. A light chip keeps every one visible without recolouring third-party marks. */
+[data-theme=dark] .technology-category img {background:#f4f3ef;border-radius:7px;padding:3px}
+
+/* Header menus and search get real dark surfaces. */
+[data-theme=dark] .desktop-nav::before {background:#26282c}
+[data-theme=dark] .nav-label button svg {color:#a9aaad}
+[data-theme=dark] .nav-group[data-open=true] .nav-label button svg {color:#ff9d65}
+[data-theme=dark] .flyout {background:#1b1c1f;border-color:#34363b;box-shadow:0 14px 40px #000a}
+[data-theme=dark] .menu-items a>svg:first-child {background:#3a2416;color:#ff9d65}
+[data-theme=dark] .menu-items a:is(:hover,:focus-visible)>svg:first-child {background:#ff7228;color:#191919}
+[data-theme=dark] .menu-items small {color:#a9aaad}
+[data-theme=dark] .menu-items::before {background:#26282c}
+[data-theme=dark] .desktop-nav .nav-overview {background:#17181b;border-top-color:#34363b}
+[data-theme=dark] .desktop-nav .nav-overview:hover,[data-theme=dark] .header .flyout a[aria-current] {background:#3a2416}
+[data-theme=dark] .search-dialog {background:#1b1c1f;color:var(--color-ink);box-shadow:0 28px 88px #000c}
+[data-theme=dark] .search-bar {border-bottom-color:#34363b}
+[data-theme=dark] .search-bar input::placeholder,[data-theme=dark] :is(.search-group,.search-context,.search-empty) {color:#a9aaad}
+[data-theme=dark] .search-bar kbd,[data-theme=dark] .search-bar button:hover kbd {background:#26282c;border-color:#44464b;color:var(--color-ink)}
+[data-theme=dark] .search-results a[aria-selected=true] {background:#26282c}
+[data-theme=dark] .search-results a>svg {color:#a9aaad}
+[data-theme=dark] .project-hero .bidancer-wordmark {filter:invert(1) hue-rotate(180deg)}
+[data-theme=dark] .planner button:not([aria-pressed=true]):hover,[data-theme=dark] .email-address .copy:hover {background:#26282c}
+/* Auris ships its own logo for dark backgrounds. */
+.auris-wordmark.on-dark,[data-theme=dark] .auris-wordmark:not(.on-dark) {display:none}
+[data-theme=dark] .auris-wordmark.on-dark {display:block}
