@@ -12,7 +12,7 @@ function escapeHtml(value: string) {
 function metadata(page: Page | undefined, base: string, origin: string) {
   const icon = '<link rel="icon" href="' + escapeHtml(href(base, '/favicon.ico')) + '">';
   if (!page) return '<title>Page unavailable | Knoxpo</title><meta name="robots" content="noindex">' + icon;
-  const title = escapeHtml(page.title + ' | Knoxpo');
+  const title = escapeHtml(page.title.startsWith('Knoxpo ') ? page.title : page.title + ' | Knoxpo');
   const description = escapeHtml(page.description);
   const canonical = escapeHtml(href(origin + base, page.path));
   const image = escapeHtml(href(origin + base, '/art/planes-1440.webp'));

@@ -28,9 +28,9 @@ export const projects = [
 ] as const;
 
 export const divisions = [
-  { name: 'Research', path: '/research/', label: 'Start with a question.', description: 'What makes a system dependable? We investigate that question at three scales, from a single board to an application runtime to a database.', cta: 'Explore research', icon: 'research' },
-  { name: 'Engineering', path: '/engineering/', label: 'Build the software.', description: 'Your team may need a first release, a clearer architecture or a way to connect tools that grew apart. We work with you from the first design decision through delivery.', cta: 'Explore capabilities', icon: 'engineering' },
-  { name: 'Ventures', path: '/ventures/', label: 'Bring a product to market.', description: 'How does a buyer find a supplier they can trust? That question led us to Bidancer, a platform where verified businesses can find each other and discuss a specific need.', cta: 'Explore ventures', icon: 'ventures' },
+  { name: 'Research', path: '/research/', label: 'Computing systems', description: 'We study how embedded devices recover, how software reacts to change and how databases evolve. Our three research projects are Auris Micro OS, JoinBud and Unified DB.', cta: 'Explore research', icon: 'research' },
+  { name: 'Engineering', path: '/engineering/', label: 'Client services', description: 'We build web and mobile applications for clients, connect existing business systems and help teams modernize software they already run.', cta: 'Explore engineering', icon: 'engineering' },
+  { name: 'Ventures', path: '/ventures/', label: 'Our products', description: 'We build and operate our own products. Our first venture, Bidancer, helps verified businesses find trading partners, publish enquiries and respond to tenders.', cta: 'Explore ventures', icon: 'ventures' },
 ] as const;
 
 export const publications = [

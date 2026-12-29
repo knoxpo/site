@@ -1,109 +1,92 @@
-import { useEffect, useRef, useState } from 'react';
-import { Atom, Boxes, Braces, Check, Circle, Cpu, Database, Globe2, GitBranch, Layers, Loader, Pause, Play, Route, Server, Wind, X, Zap } from 'lucide-react';
-import { Button } from './components/ui/button';
+import { Atom, Boxes, Braces, Cpu, Database, GitBranch, Layers, Route, Server, Wind, Zap } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
-import { Globe } from './globe';
-import { href } from './routes';
+import { Study } from './assembly';
+import { divisions, projects } from './content';
+import { auris, href } from './routes';
 
 const stack = [
-  [Boxes,'JoinBud'],[Route,'Router'],[Zap,'Delta'],[Atom,'React'],[Braces,'TypeScript'],
+  [Boxes,'JoinBud'],[Route,'JoinBud Router'],[Zap,'Delta'],[Atom,'React'],[Braces,'TypeScript'],
   [Wind,'Tailwind CSS'],[Layers,'Vite'],[Server,'Bun'],[GitBranch,'GitHub Actions'],[Cpu,'Rust'],[Database,'Unified DB'],
 ] as const;
 
-function Stack() {
-  const [paused, setPaused] = useState(false);
+export function Stack() {
   return <div className="toolstrip">
     <div className="frame">
-      <span className="eyebrow">Our stack</span>
-      <div className="window" role="region" aria-label="Technology stack" tabIndex={0}><div className="belt" style={{animationPlayState:paused?'paused':'running'}}>
+      <span className="eyebrow">Technology</span>
+      <div className="window" role="region" aria-label="Technology stack" tabIndex={0}><div className="belt">
         {[0,1].map(copy=><div key={copy} aria-hidden={!!copy}>{stack.map(([Icon,name])=>
           <span key={name}><Icon aria-hidden size={23}/>{name}</span>)}</div>)}
       </div></div>
-      <Button variant="ghost" size="icon" aria-label={paused?'Play technology strip':'Pause technology strip'} onClick={()=>setPaused(!paused)}>
-        {paused?<Play/>:<Pause/>}
-      </Button>
     </div>
   </div>;
 }
 
-const stages = [
-  { name:'Network', icon:Globe2, title:'A supplier sends a quote.', path:'London → Dubai',
-    copy:'A supplier enters a price and taps Send. The browser opens an encrypted connection to a gateway, which passes the quote to the application.' },
-  { name:'Compute', icon:Server, title:'The application checks the offer.', path:'Dubai → Mumbai',
-    copy:'Is the supplier invited to bid? Is the request still open? The application checks both before it accepts the price.' },
-  { name:'Storage', icon:Database, title:'The buyer gets one offer.', path:'Mumbai → Singapore',
-    copy:'The database saves the quote with a unique request ID. If the supplier loses the connection and retries, the same ID prevents a duplicate offer.' },
+const highlights = [
+  [['Auris Micro OS',auris.path],['JoinBud',projects[1].url],['Unified DB',projects[2].url]],
+  [['Client services','/engineering/#capabilities'],['Discuss a project','/contact/#engineering']],
+  [['Visit Bidancer','https://bidancer.com/'],['Partnerships','/partnerships/']],
 ];
 
 export function Showcase({base}:{base:string}) {
-  const [stage,setStage] = useState(0);
-  return <div className="showcase">
-    <Stack/>
-    <section className="frame journey">
-      <div>
-        <p className="eyebrow"><span/>Interactive example</p>
-        <h2>Where does a quote go?</h2>
-        <Tabs value={stage} onValueChange={value=>setStage(Number(value))}>
-          <TabsList aria-label="Follow a quote">
-            {stages.map(({name,icon:Icon},i)=><TabsTrigger key={name} value={i}><Icon/>{name}</TabsTrigger>)}
-          </TabsList>
-          {stages.map(({name,title,copy,path},i)=><TabsContent key={name} value={i}>
-            <p className="eyebrow">0{i+1} / 03 · {path}</p>
-            <h3>{title}</h3><p>{copy}</p>
-          </TabsContent>)}
-        </Tabs>
-        <a className="text-link" href={href(base,'/engineering/#architecture')}>Explore engineering <span>→</span></a>
-      </div>
-      <figure>
-        <Globe stage={stage}/>
-        <figcaption>Drag to rotate · Illustrative route</figcaption>
-      </figure>
-    </section>
-    <Release/>
-  </div>;
+  return <section id="work" className="divisions">
+    <Tabs defaultValue="research" className="frame">
+      <TabsList aria-label="Knoxpo divisions">
+        {divisions.map(item=><TabsTrigger value={item.icon} key={item.icon}>
+          <span>Knoxpo </span>{item.name}
+        </TabsTrigger>)}
+      </TabsList>
+      {divisions.map((item,i)=><TabsContent value={item.icon} key={item.icon}>
+        <div>
+          <h2>Knoxpo <em>{item.name}</em></h2>
+          <p>{item.description}</p>
+          <a className="button" href={href(base,item.path)}>Explore Knoxpo {item.name} →</a>
+          <div className="actions">{highlights[i].map(([label,url])=>
+            <a key={label} href={href(base,url)}>{label} {url.startsWith('/')?'→':'↗'}</a>)}</div>
+        </div>
+        <Study kind={item.icon} step={i}/>
+      </TabsContent>)}
+    </Tabs>
+  </section>;
 }
 
-const steps=['Push to main','Run checks','Build pages','Publish site'];
-function Release() {
-  const [run,setRun] = useState<{fail:boolean,step:number}|null>(null);
-  const log = useRef<HTMLDivElement>(null);
-  useEffect(()=>{
-    const observer = new IntersectionObserver(([entry])=>{
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches &&
-          !document.documentElement.classList.contains('paused')) {
-        setRun(current=>current ?? {fail:false,step:0});
-      }
-    },{threshold:.5});
-    observer.observe(log.current!);
-    return ()=>observer.disconnect();
-  },[]);
-  const end = run?.fail ? 1 : steps.length;
-  const busy = !!run && run.step<end;
-  useEffect(()=>{
-    if (!run || !busy) return;
-    const timer = setTimeout(()=>setRun({...run,step:run.step+1}),650);
-    return ()=>clearTimeout(timer);
-  },[run,busy]);
-  return <section className="frame pipeline">
-    <div>
-      <p className="eyebrow"><span/>Release simulator</p>
-      <h2>What ships to this site?</h2>
-      <p>Every change to main starts a GitHub Actions run. Try a clean release or introduce a broken test to see where it stops.</p>
-      <div className="actions">
-        <Button onClick={()=>setRun({fail:false,step:0})}><Play/>Run release</Button>
-        <Button variant="outline" onClick={()=>setRun({fail:true,step:0})}>Fail a test</Button>
+function ProjectDrawing({index}:{index:number}) {
+  return <svg className="project-art" viewBox="0 0 360 174" fill="none" stroke="currentColor" aria-hidden>
+    {index===0 ? <>
+      {Array.from({length:8},(_,i)=><path key={i} transform={'translate(0 '+(i*7-21)+')'}
+        d="M0 94H54L73 75H112L128 29L152 129L177 60L190 94H253L268 79H360"
+        opacity={i===3?1:.18} stroke={i===3?'#ff762b':'currentColor'} strokeWidth={i===3?3:1}/>)}
+      <circle cx="128" cy="29" r="5" fill="#ff762b" stroke="none"/>
+      <path className="scan" d="M0 0V174" stroke="#ff762b"/>
+    </> : index===1 ? <>
+      {[28,87,146].map(y=><g key={y}>
+        <path d={'M42 87 C130 87 100 '+y+' 180 '+y+' S230 87 318 87'} opacity=".5"/>
+        <path className="packet" pathLength="100" strokeDasharray="15 85" strokeWidth="3" stroke="#ff762b"
+          d={'M42 87 C130 87 100 '+y+' 180 '+y+' S230 87 318 87'}/>
+        <rect x="166" y={y-14} width="28" height="28" rx="7" fill="#252627"/>
+      </g>)}
+      {[42,318].map(x=><circle key={x} cx={x} cy="87" r="11" fill="#ff762b" stroke="none"/>)}
+    </> : <>
+      {Array.from({length:6},(_,i)=><g key={i} transform={'translate(180 '+(43+18*i)+')'}>
+        <path d="M-96 0L0 -35L96 0L0 35Z" stroke={i===2?'#ff762b':'currentColor'} opacity=".72" fill={i===2?'#ff762b':'#191a1c'}/>
+        <path d="M-64 12L32 -23M-32 23L64 -12M-64 -12L32 23M-32 -23L64 12" opacity=".42"/>
+      </g>)}
+    </>}
+  </svg>;
+}
+
+export function Portfolio({base}:{base:string}) {
+  return <section className="frame portfolio" id="projects">
+    <h2>Research projects</h2>
+    <div>{projects.map((project,index)=><article key={project.name}>
+      <ProjectDrawing index={index}/>
+      <p className="eyebrow">{project.domain}</p>
+      <h3>{project.name}</h3>
+      <p>{project.description}</p>
+      <div>
+        {index===0 && <a className="text-link" href={href(base,auris.path)}>Explore Auris research →</a>}
+        <a className="text-link" href={project.url}>Visit {project.name} ↗</a>
+        {index===1 && <a className="text-link" href={projects[1].repository}>View source ↗</a>}
       </div>
-    </div>
-    <div className="release-log" ref={log}>
-      <div><GitBranch size={18}/> knoxpo/site <span>main</span></div>
-      {steps.map((name,i)=>{
-        const [Icon,label] = !run ? [Circle,'Ready'] : i<run.step ? [Check,'Passed'] :
-          i===run.step ? busy ? [Loader,'Running'] : [X,'Failed'] : [Circle,busy?'Waiting':'Skipped'];
-        return <div key={name} data-status={label}><Icon size={18}/>{name}<span>{label}</span></div>;
-      })}
-      <p role="status">{!run?'Simulation ready':busy?steps[run.step]+'…':run.fail?'Release blocked. Previous version stays live.':'Checks passed. New version published in simulation.'}</p>
-    </div>
+    </article>)}</div>
   </section>;
 }

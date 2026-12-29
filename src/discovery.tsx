@@ -7,6 +7,7 @@ import { contacts, projects, publications } from './content';
 
 const destinations = [
   ...pages.map(p=>({title:p.id==='home'?'Home':p.path.split('/').length>3?p.title:p.label==='Knoxpo'?p.title:p.label, text:p.title+' '+p.description,path:p.path})),
+  {title:'Bidancer',text:'Knoxpo Ventures B2B commerce',path:'https://bidancer.com/'},
   ...projects.slice(1).map(p=>({title:p.name,text:p.description,path:p.url})),
   ...publications.slice(1).map(p=>({title:p.title,text:p.description,path:p.path})),
 ];
@@ -14,7 +15,10 @@ const destinations = [
 export function Search({base}:{base:string}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState('');
-  const hits = destinations.filter(d=>(d.title+' '+d.text).toLowerCase().includes(query.trim().toLowerCase()));
+  const term = query.trim().toLowerCase();
+  const hits = term ? destinations.filter(d=>(d.title+' '+d.text).toLowerCase().includes(term))
+    .sort((a,b)=>Number(b.title.toLowerCase().startsWith(term))-Number(a.title.toLowerCase().startsWith(term))) :
+    destinations.filter(item=>['/research/','/engineering/','/ventures/','/research/auris-micro-os/'].includes(item.path));
   useEffect(()=>{
     function shortcut(event:KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase()==='k') {
@@ -31,10 +35,11 @@ export function Search({base}:{base:string}) {
     </button>
     <dialog ref={dialog} aria-label="Search Knoxpo" onClose={()=>setQuery('')} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
       <div className="search-box">
-        <div><input type="search" aria-label="Search pages and projects" placeholder="Search pages and projects" value={query} onChange={e=>setQuery(e.target.value)}
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="Search pages and projects" placeholder="Search pages and projects" value={query} onChange={e=>setQuery(e.target.value)}
           onKeyDown={e=>{if(e.key==='Enter' && hits[0])location.assign(href(base,hits[0].path))}}/>
-          <button onClick={()=>dialog.current?.close()}>Close</button></div>
-        <nav aria-label="Search results">{hits.map(d=><a key={d.path} href={href(base,d.path)}>{d.title}<span aria-hidden="true">{d.path.startsWith('/')?'→':'↗'}</span></a>)}
+          <button onClick={()=>dialog.current?.close()} aria-label="Close search">×</button></div>
+        <p className="eyebrow">{query.trim()?'Results':'Suggested'}</p>
+        <nav aria-label="Search results">{hits.map(d=><a key={d.path} href={href(base,d.path)}>{['Research','Engineering','Ventures'].includes(d.title)?'Knoxpo ':''}{d.title}<span aria-hidden="true">{d.path.startsWith('/')?'→':'↗'}</span></a>)}
         {!hits.length && <p role="status">No matches. Try a project or team name.</p>}</nav>
       </div>
     </dialog>

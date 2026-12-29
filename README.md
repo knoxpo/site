@@ -32,6 +32,4 @@ The Website workflow validates and builds pull requests. It deploys pushes to `m
 
 The project uses shadcn/ui Base Nova components in `src/components/ui` with Base UI, Tailwind CSS and the aliases in `components.json`. Run `bunx shadcn@latest add <component>` to add a building block. Preserve the existing theme and local component changes on upgrades.
 
-The globe shows an illustrative quote workflow. Its land intervals in `src/land.json` were sampled at integer latitudes from Natural Earth 1:110m land via world-atlas 2.0.2 (public domain). The release simulator runs in the browser and has no access to GitHub Actions.
-
-To check the entrance, open the homepage with motion enabled and refresh twice in the same tab. The X and “Knowledge into power.” should appear each time. A direct link to `#work`, Pause motion or a system preference for reduced motion should skip it.
+To check the entrance, open the homepage with motion enabled and refresh twice in the same tab. The X and “Knowledge into power.” should appear each time. A direct link to `#work` or a system preference for reduced motion should skip it.

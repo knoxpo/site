@@ -2,9 +2,9 @@ import { createRouteMatcher, defineRoutes, RouteError } from '@joinbud/router';
 
 export const sections = [
   { id: 'home', path: '/', title: 'Knowledge into power.', label: 'Home', description: 'Knoxpo researches computing systems, builds software for clients and develops products for businesses.' },
-  { id: 'research', path: '/research/', title: 'How do systems behave at their limits?', label: 'Research', description: 'We study how devices recover from a failed update, how applications react to change and how data moves between databases.' },
-  { id: 'engineering', path: '/engineering/', title: 'Software built around your business.', label: 'Engineering', description: 'We work with your team to design software, connect existing systems and bring web and mobile products into production.' },
-  { id: 'ventures', path: '/ventures/', title: 'A better way to find a trading partner.', label: 'Ventures', description: 'Our first venture, Bidancer, connects verified businesses. Buyers can describe what they need and suppliers can respond to a specific opportunity.' },
+  { id: 'research', path: '/research/', title: 'Knoxpo Research', label: 'Research', description: 'We study how devices recover from a failed update, how applications react to change and how data moves between databases.' },
+  { id: 'engineering', path: '/engineering/', title: 'Knoxpo Engineering', label: 'Engineering', description: 'We work with your team to design software, connect existing systems and bring web and mobile products into production.' },
+  { id: 'ventures', path: '/ventures/', title: 'Knoxpo Ventures', label: 'Ventures', description: 'Our first venture, Bidancer, connects verified businesses. Buyers can describe what they need and suppliers can respond to a specific opportunity.' },
   { id: 'publications', path: '/publications/', title: 'Inside the work.', label: 'Publications', description: 'Read the decisions behind JoinBud, inspect measurements from Auris and see how we interpret a test result.' },
   { id: 'about', path: '/about/', title: 'Where Knoxpo began.', label: 'About', description: 'We started by building software for clients. Today we also investigate the systems underneath that software and run a business platform of our own.' },
   { id: 'contact', path: '/contact/', title: 'What are you working on?', label: 'Contact', description: 'Choose a topic to start an email with the right team. A short description of the problem is enough to get started.' },
