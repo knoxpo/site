@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, PointerEvent } from 'react';
 
 const range = (count: number) => Array.from({ length: count }, (_, i) => i);
 // Use the same asymmetric strokes for the opening and every slice of the sculpture.
@@ -11,8 +11,19 @@ export function Opening() {
   </div>;
 }
 
+function tilt(event: PointerEvent<SVGSVGElement>) {
+  if(event.pointerType !== 'mouse') return;
+  const canvas=event.currentTarget;
+  const box=canvas.getBoundingClientRect();
+  canvas.style.setProperty('--turn', ((event.clientX-box.left)/box.width-.5)*22+'deg');
+  canvas.style.setProperty('--tip', (.5-(event.clientY-box.top)/box.height)*16+'deg');
+}
+
 export function Assembly() {
-  return <svg className="sculpture" viewBox="0 0 640 570" aria-hidden="true">
+  return <svg className="sculpture" onPointerMove={tilt} onPointerLeave={e=>{
+    e.currentTarget.style.removeProperty('--turn');
+    e.currentTarget.style.removeProperty('--tip');
+  }} viewBox="0 0 640 570" aria-hidden="true">
     <defs>
       <path id="slice" d={cross}/>
       <linearGradient id="graphite" x2=".72" y2=".88">
@@ -38,26 +49,26 @@ export function Assembly() {
       {[[89,270],[324,35],[559,270],[324,505]].map(([x,y])=><path key={x+'-'+y} d={`M${x-7} ${y}h14m-7 -7v14`} stroke="#777470"/>)}
     </g>
     <ellipse cx="310" cy="509" rx="250" ry="35" fill="url(#shadow)" />
-    <g transform="translate(213 54) skewY(-7) scale(2.02)">
+    <g className="kinetic"><g transform="translate(213 54) skewY(-7) scale(2.02)">
       {range(21).map(i=><g key={i} transform={`translate(${-i*3.6} ${i*2.35})`}>
-        <g className="lamina" style={{'--layer':i} as CSSProperties}>
+        <g className="slice-depth" style={{'--depth':i-10} as CSSProperties}><g className="lamina" style={{'--layer':i} as CSSProperties}>
           <use href="#slice" fill={i>=9 && i<=11 ? 'url(#amber)' : 'url(#graphite)'} stroke={i>=9 && i<=11 ? '#ffb57f':'url(#rim)'} strokeWidth=".48"/>
           {i===20 && <>
             <use href="#slice" fill="url(#grain)"/>
             <use href="#slice" fill="none" stroke="url(#rim)" strokeWidth=".8"/>
           </>}
-        </g>
+        </g></g>
       </g>)}
-    </g>
+    </g></g>
   </svg>;
 }
 
 function Research({ step }: {step:number}) {
   return <g transform="translate(240 158)">
     {range(4).map(i=><circle key={i} r={36+i*31} strokeDasharray="2 6" stroke="#999" fill="none"/>)}
-    {range(31).map(i=><ellipse key={i} rx={150-i*.95} ry={44+i*.7}
+    <g className="orbit">{range(31).map(i=><ellipse key={i} rx={150-i*.95} ry={44+i*.7}
       transform={`rotate(${i*4+step*39})`} stroke={i%10===step ? '#ff6b1e':'currentColor'} strokeOpacity={i%10===step ? 1:.48} fill="none"/>)}
-    <circle r="17" fill="#ff6b1e"/>
+    </g><circle r="17" fill="#ff6b1e"/>
     <g transform={`rotate(${step*55-32})`}><path d="M-188 0H188" stroke="#ff6b1e"/>
       <circle cx="150" r="6" fill="#ff6b1e"/><circle cx="-150" r="5"/></g>
   </g>;
@@ -65,11 +76,11 @@ function Research({ step }: {step:number}) {
 
 function Engineering({ step }: {step:number}) {
   return <g transform="translate(240 163)">
-    {range(3).map(i=><g key={i} transform={`translate(0 ${59-i*59}) matrix(.93 .43 -.93 .43 0 0)`}>
+    {range(3).map(i=><g key={i} className={step===2-i?"lift":""}><g transform={`translate(0 ${59-i*59}) matrix(.93 .43 -.93 .43 0 0)`}>
       {range(5).map(j=><rect key={j} x={-78-j*2} y={-78-j*2} width="156" height="156" rx="7" fill={step===2-i?'#ff7024':'#222429'} stroke="#f9f7f2"/>)}
       {i===2 ? <path d="M-25 -25L-50 0L-25 25M15 -38L-15 38M25 -25L50 0L25 25" fill="none" stroke="white" strokeWidth="5"/> :
         range(7).map(j=><rect key={j} x={j*17-61} y="50" width="10" height="9" fill="#fff"/>)}
-    </g>)}
+    </g></g>)}
   </g>;
 }
 
@@ -84,6 +95,7 @@ function Ventures({ step }: {step:number}) {
         <path d="M-35 33H35M-35 45H9"/>
       </g>
     </g>)}
+    <circle className="parcel" cy="110" r="7" fill="#ff6b1e"/>
     <path d="M-126 110H126" stroke="currentColor"/>
     {range(3).map(i=><circle key={i} cx={(i-1)*126} cy="110" r="5" fill={i===step?'#ff6b1e':'currentColor'}/>)}
   </g>;

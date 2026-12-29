@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Study } from './assembly';
-import { href } from './routes';
+import { auris, href } from './routes';
 import { projects } from './content';
 
 const topics = {
   research: [
-    ['Auris Micro OS', 'What happens when a device loses power mid-update? Auris explores how small devices can check an image, start it safely and recover if it fails.', projects[0].url],
+    ['Auris Micro OS', 'What happens when a device loses power mid-update? Auris explores how small devices can check an image, start it safely and recover if it fails.', auris.path],
     ['JoinBud', 'When a value changes in an application, which parts need to update? JoinBud Delta tracks the dependencies between values so developers can follow that change.', projects[1].url],
     ['Unified DB', 'How do teams keep a schema consistent across database engines? Unified DB explores how to describe the intended structure and plan changes across systems.', projects[2].url],
   ],
@@ -24,7 +24,7 @@ const topics = {
 export function Explorer({ kind, base }: { kind: keyof typeof topics; base: string }) {
   const [index, select] = useState(0);
   const [name, detail, url] = topics[kind][index];
-  const action = kind === 'research' ? 'Visit ' + name : kind === 'ventures' ? 'Explore Bidancer' : 'View capability';
+  const action = url === auris.path ? 'Explore Auris research' : kind === 'research' ? 'Visit ' + name : kind === 'ventures' ? 'Explore Bidancer' : 'View capability';
   return <div className={'explorer ' + kind}>
     <Study kind={kind} step={index}/>
     <div className="picker" role="group" aria-label={'Explore ' + kind}>

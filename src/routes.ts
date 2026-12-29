@@ -26,7 +26,11 @@ const policies = [
   { id: 'terms-and-conditions', path: '/terms-and-conditions/', title: 'Terms & Conditions', label: 'Knoxpo', description: 'Knoxpo’s terms and conditions.' },
 ] as const;
 
-export const pages = [...sections, ...articles, ...policies];
+export const auris = {
+  id: 'auris', path: '/research/auris-micro-os/', title: 'Auris Micro OS', label: 'Research',
+  description: 'Explore embedded systems research at Knoxpo and simulate firmware recovery on a small device.',
+} as const;
+export const pages = [...sections, ...articles, auris, ...policies];
 export type Page = (typeof pages)[number];
 
 export const legacy = {

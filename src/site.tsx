@@ -1,12 +1,14 @@
+import { Auris, RequestLab, TradeLab } from './labs';
+import { Search, Brief, Reading } from './discovery';
 import { Explorer, Guide } from './explore';
-import { Assembly, Opening } from './assembly';
+import { Assembly, Opening, Study } from './assembly';
 import { signal } from '@joinbud/delta';
 import { useDeltaValue } from '@joinbud/delta-react';
 import { marked } from 'marked';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { contacts, divisions, launchArticle, projects, publications, services } from './content';
-import { href, sections } from './routes';
+import { auris, href, sections } from './routes';
 import privacy from './content/privacy-policy.html?raw';
 import terms from './content/terms-and-conditions.html?raw';
 import type { Page } from './routes';
@@ -40,6 +42,19 @@ function Navigation({ base, page }: SiteProps) {
   const header = useRef<HTMLElement>(null);
   const [isOpen] = useState(() => signal(false));
   const open = useDeltaValue(isOpen);
+  const [paused, pause] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('knoxpo-motion') === 'paused';
+      document.documentElement.classList.toggle('paused', saved);
+      pause(saved);
+    } catch { /* Storage may be unavailable. */ }
+  }, []);
+  const motion = <button className="motion-setting" onClick={() => {
+    document.documentElement.classList.toggle('paused', !paused);
+    pause(!paused);
+    try { localStorage.setItem('knoxpo-motion', paused ? 'playing' : 'paused'); } catch {}
+  }}>{paused ? 'Resume motion' : 'Pause motion'}</button>;
   const company = sections.filter(item => ['about','insights','partnerships','careers'].includes(item.id));
   const work = sections.filter(item => ['research','engineering','ventures','publications','open-source'].includes(item.id));
 
@@ -66,7 +81,7 @@ function Navigation({ base, page }: SiteProps) {
 
   function link(item: typeof sections[number]) {
     return <a key={item.id} href={href(base,item.path)}
-      aria-current={page?.path === item.path ? 'page' : undefined}>{item.label}</a>;
+      aria-current={page?.path === item.path || (page?.id === 'auris' && item.id === 'research') ? 'page' : undefined}>{item.label}</a>;
   }
 
   return <header className="header" ref={header}>
@@ -76,15 +91,16 @@ function Navigation({ base, page }: SiteProps) {
         {work.map(link)}
         <details className="company">
           <summary>Company</summary>
-          <div>{company.map(link)}</div>
+          <div>{company.map(link)}{motion}</div>
         </details>
       </nav>
+      <Search base={base}/>
       <a className="header-contact" href={href(base,'/contact/')}>Contact <Arrow /></a>
       <details className="mobile-nav" onToggle={event => isOpen.set(event.currentTarget.open)}>
         <summary aria-label={open?'Close menu':'Open menu'}><span /></summary>
         <nav aria-label="Mobile main">
           <div>{work.map(link)}</div>
-          <div>{company.map(link)}</div>
+          <div>{company.map(link)}{motion}</div>
           <a className="text-link" href={href(base,'/contact/')}>Contact <Arrow /></a>
         </nav>
       </details>
@@ -200,6 +216,9 @@ function Intro({ page, base }: { page: Page; base: string }) {
       </div>
       {(page.id === 'about' || page.id === 'careers' || page.id === 'partnerships' || page.id === 'open-source') &&
         <Guide id={page.id} base={base}/>}
+      {page.id === 'contact' && <Brief/>}
+      {page.id === 'insights' && <Assembly/>}
+      {page.id === 'publications' && <Study kind="research"/>}
       {divisions.filter(item => item.path === page.path).map(item => <Explorer key={item.icon} base={base} kind={item.icon} />)}
     </section>
   );
@@ -245,7 +264,7 @@ function Article({ page, base }: { page: Page; base: string }) {
     /href="(\/(?!\/)[^"]*)"/g,
     (_match, link: string) => 'href="' + href(base, link) + '"',
   );
-  return <div className="frame article-wrap"><article className="prose" dangerouslySetInnerHTML={{ __html: html }} /></div>;
+  return <Reading html={html}/>;
 }
 
 function ContactAddress({ email, subject }: {email:string; subject:string}) {
@@ -271,18 +290,22 @@ function ContactAddress({ email, subject }: {email:string; subject:string}) {
 function SectionContent({ page, base }: { page: Page; base: string }) {
   const Link = createLinks(base);
   switch (page.id) {
+    case 'auris':
+      return <Auris base={base}/>;
     case 'research':
       return <>
         <Rows title="Research portfolio">
           {projects.map((project) => <Item key={project.name} tag={project.domain} title={project.name} description={project.description}>
             <p className="supporting">{project.evidence}</p>
-            <Link className="text-link" to={project.url}>Explore {project.name} <Arrow external /></Link>
+            {project.name === auris.title && <Link className="button" to={auris.path}>Explore Auris research →</Link>}
+            <Link className="text-link" to={project.url}>Visit {project.name} <Arrow external /></Link>
           </Item>)}
         </Rows>
         <Callout base={base} title="Explore the evidence behind our work." to="/publications/" label="Browse publications" />
       </>;
     case 'engineering':
       return <>
+        <RequestLab/>
         <Rows title="Capabilities" id="capabilities">
           {services.map((service) => <Item key={service.id} {...service} />)}
         </Rows>
@@ -294,7 +317,7 @@ function SectionContent({ page, base }: { page: Page; base: string }) {
         <Callout base={base} title="Talk through your project with us." to="/contact/#engineering" label="Discuss a project" />
       </>;
     case 'ventures':
-      return <><Rows title="Portfolio"><Item tag="A Knoxpo venture" title="Bidancer"
+      return <><TradeLab/><Rows title="Portfolio"><Item tag="A Knoxpo venture" title="Bidancer"
         description="A business looking for a supplier needs more than a directory. Bidancer brings company verification, enquiries and tenders into one place so buyers and suppliers can start with a clear requirement.">
         <Link className="text-link" to="https://bidancer.com/">Explore Bidancer <Arrow external /></Link>
       </Item></Rows>
@@ -388,7 +411,7 @@ export function Site({ base, page }: SiteProps) {
       <Navigation base={base} page={page} />
       <main id="main">
         {page?.path === homePath ? <Home base={base} /> : page ? <>
-          <Intro base={base} page={page} />
+          {page.id !== 'auris' && <Intro base={base} page={page} />}
           <SectionContent base={base} page={page} />
         </> : (
           <section className="frame intro">

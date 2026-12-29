@@ -4,7 +4,7 @@ import { findPage, href, legacy, pages } from './routes';
 import type { Page } from './routes';
 
 const opening = `try {
-  if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+  if (!location.hash && localStorage.getItem('knoxpo-motion') !== 'paused' && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
       !sessionStorage.getItem('knoxpo-x')) {
     sessionStorage.setItem('knoxpo-x', 'seen');
     const root = document.documentElement;
