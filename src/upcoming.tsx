@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { ArrowRight, Clock3 } from 'lucide-react';
 import { ProjectMark } from './brand';
 import { href } from './routes';
-import { upcoming, type Upcoming } from './projects';
+import { suite, upcoming, type Upcoming } from './projects';
 
 type Product = Upcoming['id'];
 
@@ -24,33 +24,35 @@ function DeskObject({ product }: { product: Product }) {
       )}
     </defs>
     <g className="upcoming-object" strokeLinejoin="round" strokeLinecap="round">
-      {product==='finopser' && <>
-        {[36,54,45,76].map((height,i)=>
-          <g key={i} transform={'translate('+(57+i*26)+' '+(106-i*3)+')'}>
-            <path d={'M-10 0v-'+height+'l20 5v'+height+'z'} fill={paint(i===3?'enamel':'ink')}/>
-            <path d={'M10 5v-'+height+'l9-5v'+height+'z'} fill={i===3?'var(--shade)':'#131416'}/>
-            <path d={'M-10 -'+height+'l9-5 20 5-9 5z'} fill={i===3?'var(--light)':'#888e91'}/>
-          </g>
-        )}
-        {[111,105,99,93].map(y=><g key={y} transform={'translate(145 '+y+')'}>
-          <path d="M-24-5V0a24 9 0 0 0 48 0v-5" fill={paint('metal')} stroke="#635739" strokeWidth=".5"/>
-          <ellipse cy="-5" rx="24" ry="9" fill={paint('paper')} stroke="#8a8b85"/>
-          <ellipse cy="-5" rx="19" ry="6.5" fill={paint('enamel')} stroke="#fff"/>
+      {product==='finopser' && <g transform="rotate(-6 110 74)">
+        <rect x="104" y="14" width="76" height="98" rx="5" transform="rotate(13 142 63)" fill={paint('ink')}/>
+        <rect x="46" y="18" width="112" height="108" rx="6" fill={paint('paper')} stroke="#c5c6ca"/>
+        <path d="M46 40V24q0-6 6-6h100q6 0 6 6v16z" fill={paint('enamel')}/>
+        <path d="M58 30h34" stroke="white" strokeWidth="4"/>
+        {[54,68,82].map((y,i)=><g key={y}>
+          <path d={'M58 '+y+'h'+(38-i*6)} stroke="#9ca2ac" strokeWidth="3"/>
+          <path d={'M112 '+y+'h14M134 '+y+'h14'} stroke={i===1?'var(--accent)':'#c4c6ca'} strokeWidth="3"/>
         </g>)}
-      </>}
-      {product==='planner' && <g transform="translate(108 75) skewY(-9)">
-        <rect x="-49" y="-38" width="109" height="82" rx="10" fill={paint('ink')}/>
-        <rect x="-53" y="-40" width="109" height="82" rx="9" fill={paint('metal')}/>
-        <rect x="-56" y="-42" width="109" height="82" rx="8" fill={paint('paper')}/>
-        <path d="M-56 -20v-14q0-8 8-8h93q8 0 8 8v14z" fill={paint('enamel')}/>
-        {[-34,30].map(x=><g key={x}>
-          <circle cx={x} cy="-31" r="5" fill="#1e2428"/>
-          <rect x={x-3} y="-50" width="6" height="21" rx="3" fill={paint('metal')}/>
+        <path d="M58 98h90" stroke="#d5d7da" strokeWidth="1.5"/>
+        <path d="M58 110h24" stroke="#242630" strokeWidth="4"/>
+        <path d="M112 110h14M134 110h14" stroke="var(--shade)" strokeWidth="4"/>
+        <circle cx="160" cy="112" r="19" fill={paint('enamel')} stroke="white" strokeWidth="2"/>
+        <text x="160" y="120" textAnchor="middle" fontSize="23" fontWeight="700" fill="white" stroke="none">₹</text>
+      </g>}
+      {product==='planner' && <g transform="translate(110 74) skewY(-7)">
+        <rect x="-78" y="-46" width="162" height="100" rx="10" fill={paint('ink')}/>
+        <rect x="-82" y="-50" width="162" height="100" rx="9" fill={paint('paper')} stroke="#c5c6ca"/>
+        {[0,1,2].map(column=><g key={column} transform={'translate('+(-74+column*52)+' -42)'}>
+          <rect width="46" height="84" rx="6" fill="#eceded"/>
+          <path d="M7 9h20" stroke={column===2?'var(--accent)':'#7d838b'} strokeWidth="3.5"/>
+          {Array.from({length:[3,2,2][column]},(_,card)=>
+            <g key={card} transform={'translate(5 '+(18+card*21)+')'}>
+              <rect width="36" height="17" rx="4" fill={column===1&&card===0?paint('enamel'):'white'} stroke="#d2d4d7"/>
+              <path d="M5 6h18M5 11h11" stroke={column===1&&card===0?'white':'#b4b8bd'} strokeWidth="2"/>
+            </g>)}
         </g>)}
-        {Array.from({length:15},(_,i)=><rect key={i} x={-44+i%5*18} y={-11+Math.floor(i/5)*15} width="13" height="10" rx="2"
-          fill={i===4 || i===7?'var(--accent)':'#c4c6ca'}/>)}
-        <circle cx="40" cy="28" r="19" fill={paint('enamel')} stroke="white" strokeWidth="2"/>
-        <path d="m31 28 6 6 12-14" stroke="white" strokeWidth="4"/>
+        <circle cx="62" cy="38" r="17" fill={paint('enamel')} stroke="white" strokeWidth="2"/>
+        <path d="m54 38 6 6 11-13" stroke="white" strokeWidth="3.6"/>
       </g>}
       {product==='econtract' && <g transform="rotate(-9 105 72)">
         <rect x="83" y="21" width="76" height="96" rx="5" transform="rotate(19 121 69)" fill={paint('enamel')}/>
@@ -87,16 +89,31 @@ const previousAnchors: Partial<Record<Product,string>> = {
 };
 
 const examples = {
-  finopser: ['Compare the GST recorded in your books with the amount paid and spot a difference before your next compliance review.', 'Compare monthly payments'],
-  planner: ['Move a task from development to review, see who owns the next step and track how much of the sprint is complete.', 'Try the sprint board'],
-  econtract: ['Turn a project brief into an agreement. Change the scope of a website project and see how the deliverables and dates change with it.', 'Build a sample contract'],
-  esign: ['See what a client receives when a design handover is ready. Review the document, add a signature and check the signed copy.', 'Try a sample signature'],
+  finopser: ['Every document posts to the books as you issue it, so the profit and loss, balance sheet and tax position are always current.', 'See a month in the books'],
+  planner: ['Each task has a key, an owner and a discussion. Closing a sprint keeps a record of what the team committed to and what it finished.', 'Try the sprint board'],
+  econtract: ['Start from a ready-made NDA, service agreement or lease, or write your own template with fields for names, dates and amounts.', 'Build a sample contract'],
+  esign: ['Contracts finalised in eContract arrive ready to send, and the signed PDF returns to the contract with its evidence.', 'Try a sample signature'],
 } as const;
 
 export function UpcomingProducts({base}:{base:string}) {
   return <section className="frame upcoming" id="upcoming" aria-label="Product previews">
-    <span id="business-suite" aria-hidden/>
-    <ul>
+    <div className="suite-intro" id="business-suite">
+      <p className="eyebrow"><span/>SaaS platform</p>
+      <h2>{suite.title}</h2>
+      <p>{suite.description} Each product works on its own. Together they follow one job from the first agreement to the final entry in the ledger.</p>
+      <ol className="suite-flow">
+        {suite.flow.map(([id,step],i)=>{
+          const product = upcoming.find(item=>item.id===id)!;
+          return <li key={id} data-product={id}>
+            <a href={href(base,product.path)}>
+              <span>{i+1}. {step}</span>
+              <strong><ProjectMark base={base} id={id}/>{product.title.replace('Knoxpo ','')}</strong>
+            </a>
+          </li>;
+        })}
+      </ol>
+    </div>
+    <ul className="suite-products">
       {upcoming.map(product=>{
         const [example,action] = examples[product.id];
         return <li id={product.id} key={product.id} data-product={product.id}>

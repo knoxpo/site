@@ -1,8 +1,8 @@
 .doc-preview {
-  --doc-line: #e3e5ed;
+  --doc-line: #e6e3de;
   --doc-tint: color-mix(in srgb, var(--light) 18%, white);
   --doc-pad: clamp(14px, 5.5cqi, 30px);
-  color: #212435;
+  color: #1f1d1b;
   font: 400 14px/1.5 var(--font-sans);
   padding: 0 var(--doc-pad);
 }
@@ -14,7 +14,7 @@
 .doc-heading {padding-block: 23px 20px; border-bottom: 1px solid var(--doc-line)}
 .doc-signer strong {display: block; font-weight: 570}
 .doc-heading h2 {font: 570 clamp(18px, 4.4cqi, 22px)/1.25 var(--font-display); letter-spacing: -.035em}
-.doc-heading span, .doc-actions>span, .doc-signer div span {color: #606478}
+.doc-heading span, .doc-actions>span, .doc-signer div span {color: #625f5b}
 .doc-heading span {display: block; margin-top: 3px}
 .doc-builder {padding-block: 18px 25px}
 .doc-builder fieldset {display: grid; gap: 8px; min-width: 0; margin-bottom: 15px}
@@ -24,7 +24,7 @@
 .doc-options label {
   flex: 1;
   justify-content: center;
-  border: 1px solid #ced0dd;
+  border: 1px solid #d5d1cb;
   border-radius: 10px;
   font-weight: 500;
 }
@@ -37,12 +37,12 @@
   padding: clamp(15px, 4cqi, 24px);
   border: 1px solid color-mix(in srgb, var(--light) 55%, white);
   border-radius: 12px;
-  background: linear-gradient(130deg, var(--doc-tint), #fafafe);
+  background: linear-gradient(130deg, var(--doc-tint), #fdfcfa);
 }
 .doc-draft .doc-heading {padding: 0; border-bottom: none}
 .doc-draft p {min-height: 2lh; margin: 16px 0; font-size: clamp(14px, 3cqi, 16px); line-height: 1.6}
 .doc-draft strong {color: var(--shade); font-weight: 600}
-.doc-date {gap: 6px; padding-top: 14px; border-top: 1px solid #dcddef}
+.doc-date {gap: 6px; padding-top: 14px; border-top: 1px solid #e6e3de}
 .doc-date svg {margin-right: 2px; color: var(--shade)}
 .doc-handover .doc-heading {border-bottom: none; padding-block: 19px 12px}
 .doc-handover>p {padding-bottom: 14px; border-bottom: 1px solid var(--doc-line); text-wrap: pretty}
@@ -128,3 +128,13 @@
 @media (prefers-reduced-motion: reduce) {
   .doc-actions button {transition: none}
 }
+
+.doc-signer .doc-status {margin-left:auto;width:auto;height:auto;border-radius:20px;padding:5px 12px;font-size:13px;white-space:nowrap}
+.doc-status[data-signed=true] {background:var(--shade);color:white}
+.doc-page {background:white;border-color:var(--doc-line);box-shadow:0 6px 18px -12px #1c1e2b55}
+.doc-meta {display:flex;justify-content:space-between;gap:8px;font:12px var(--font-mono);text-transform:uppercase;color:#625f5b}
+.doc-page h2 {font:570 clamp(18px,4.4cqi,22px)/1.25 var(--font-display);letter-spacing:-.035em;margin:14px 0 6px}
+.doc-page h3 {font:600 13px/1.4 var(--font-sans);letter-spacing:0;margin-top:14px}
+.doc-draft.doc-page p {min-height:0;margin:4px 0 0}
+.doc-page mark {background:var(--doc-tint);color:var(--shade);font-weight:550;border-radius:4px;padding:1px 4px;box-shadow:inset 0 -1px var(--light)}
+.doc-page .doc-date {border-top:none;padding-top:4px}

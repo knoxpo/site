@@ -1,8 +1,9 @@
 import { renderToString } from 'react-dom/server';
 import { renderSite } from './site';
-import { findPage, href, legacy, pages } from './routes';
+import { findPage, href, legacy, pages, sections } from './routes';
 import type { Page } from './routes';
 import type { Project, Upcoming } from './projects';
+import { contacts, socials } from './content';
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (char) => ({
@@ -56,6 +57,11 @@ function metadata(page: Page | undefined, base: string, origin: string) {
     '<meta property="og:image:alt" content="' + escapeHtml(alt) + '">',
     '<meta name="twitter:card" content="summary_large_image">',
     ...(project ? [projectMetadata(project, origin + base, image)] : []),
+    ...(page.id === 'home' ? ['<script type="application/ld+json">' + JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'Organization', name: 'Knoxpo',
+      legalName: 'Knoxpo Solutions Pvt. Ltd.', url: origin + base, logo: origin + base + 'knoxpo.png',
+      email: contacts[0].email, description: page.description, sameAs: socials.map(([, url]) => url),
+    }) + '</script>'] : []),
   ].join('\n  ');
 }
 
@@ -84,6 +90,24 @@ export async function documents(template: string, base: string, origin: string) 
 
   const urls = pages.map((page) => '  <url><loc>' + escapeHtml(href(origin + base, page.path)) + '</loc></url>');
   files.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join('\n') + '\n</urlset>\n');
+  // Same page list as the sitemap, grouped for assistants. Policies go under Optional per llmstxt.org.
+  const groups = new Map<string, string[]>();
+  for (const page of pages) {
+    const group = 'division' in page || ['research', 'engineering', 'ventures'].includes(page.id)
+      ? 'Knoxpo ' + page.label : page.label === 'Knoxpo' ? 'Optional' : 'Company';
+    // Section headlines are slogans. Their labels say what the page is.
+    const title = sections.some(item => item.id === page.id) && !page.title.startsWith('Knoxpo ') ? page.label : page.title;
+    groups.set(group, [...groups.get(group) ?? [],
+      '- [' + title + '](' + href(origin + base, page.path) + '): ' + page.description]);
+  }
+  files.set('llms.txt', [
+    '# Knoxpo',
+    '> Knoxpo Solutions Pvt. Ltd. is a software company in Surat and Mumbai, India, with three divisions. Knoxpo Research studies embedded systems, reactive software and database tools. Knoxpo Engineering builds software for clients. Knoxpo Ventures runs the Bidancer B2B marketplace and is building the Knoxpo Business Suite: Finopser, Planner, eContract and eSign.',
+    'Contact: ' + contacts[0].email + '. Careers: ' + contacts.find(item => item.id === 'careers')!.email + '.\n' +
+      'Profiles: ' + socials.map(([, url]) => url).join(', '),
+    ...[...groups].sort(([a], [b]) => +(a === 'Optional') - +(b === 'Optional'))
+      .map(([name, lines]) => '## ' + name + '\n\n' + lines.join('\n')),
+  ].join('\n\n') + '\n');
   files.set('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origin + base + 'sitemap.xml\n');
   return files;
 }

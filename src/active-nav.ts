@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
-import { bidancer, upcoming } from './projects';
+import { bidancer, suite, upcoming } from './projects';
 import { sections, type Page } from './routes';
 
 const projects = '/research/#projects';
 
 export const localMenus = {
-  research: [['Projects',projects],['Publications','/publications/'],['Open source','/open-source/']],
+  research: [['Projects',projects],['Research areas','/research/#questions'],['How we work','/research/#method'],['Publications','/publications/'],['Open source','/open-source/']],
   engineering: [
     ['Solutions','/engineering/#solutions'],['Services','/engineering/#services'],
     ['Technologies','/engineering/#technologies'],['Industries','/engineering/#industries'],
     ['Project planner','/engineering/#capabilities'],
   ],
-  ventures: [bidancer,...upcoming].map(product=>[product.title.replace(/^Knoxpo /,''),product.path] as const),
+  ventures: [bidancer,{title:'Business Suite',path:suite.path},...upcoming].map(product=>[product.title.replace(/^Knoxpo /,''),product.path] as const),
 } as const;
 
 export type CurrentLink = (url: string) => 'page' | 'location' | undefined;

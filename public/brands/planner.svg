@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Knoxpo Planner</title>
-  <path fill="#ff7126" fill-rule="evenodd" d="M8 61V16A12 12 0 0 1 20 4H38A22 22 0 0 1 38 48H25V54Z M19 26L31 38L52 15H41L31 26L26 21Z"/>
-  <path fill="#b33a04" fill-rule="evenodd" d="M8 44L25 48V54L8 61Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#292524" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="19" height="18" rx="3"/><path stroke="#fd620a" d="M7.5 8v8m4.5-8v4m4.5-4v6"/></svg>

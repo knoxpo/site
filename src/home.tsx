@@ -4,6 +4,21 @@ import { publications } from './content';
 import { MotionMark } from './motion-mark';
 import { href, linkProps } from './routes';
 import { Showcase, ProjectDirectory } from './showcase';
+import { ProjectMark } from './brand';
+import { bidancer, researchProjects, upcoming } from './projects';
+import { solutions } from './engineering-catalog';
+
+const built = [
+  ...researchProjects.map(item=>({...item, status:'Open source'})),
+  {...bidancer, status:'Live'},
+  ...upcoming.map(item=>({...item, description:item.summary, status:'Early beta soon'})),
+];
+
+const loop = [
+  ['engineering','Engineering finds the problem','Client projects show us which problems keep coming back: a device that drops a task, a screen that redraws too much, a schema nobody dares to change.'],
+  ['research','Research builds the tool','We take the hardest of those problems apart in the open. Auris Micro OS, JoinBud and Unified DB each started as a question from delivery work.'],
+  ['ventures','Ventures ships the product','When many businesses share a problem, we build a product for it. Bidancer and the Knoxpo Business Suite are the result.'],
+] as const;
 
 export function Home({ base }: { base: string }) {
   return (
@@ -22,6 +37,40 @@ export function Home({ base }: { base: string }) {
       </section>
       <ProjectDirectory base={base}/>
       <Showcase base={base}/>
+      <section className="frame division-section home-built" aria-labelledby="built-title">
+        <p className="eyebrow"><span/>Projects and products</p>
+        <h2 id="built-title">What we’ve built, and what’s next</h2>
+        <div>{built.map(item=><a key={item.id} href={href(base,item.path)}>
+          <ProjectMark base={base} id={item.id}/>
+          <span className="eyebrow">{item.domain} · {item.status}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </a>)}</div>
+      </section>
+      <section className="feature-ink">
+        <div className="frame division-section division-split">
+          <div>
+            <p className="eyebrow"><span/>Client work</p>
+            <h2>Software built around your team</h2>
+            <p>Knoxpo Engineering designs, builds and maintains software for clients. We start from the task your users find hardest and agree a first release you can test.</p>
+            <a className="text-link" href={href(base,'/engineering/#capabilities')}>Plan a first release <ArrowRight aria-hidden size={16}/></a>
+          </div>
+          <div className="record-list">
+            {solutions.slice(0,4).map(({title,description})=><a key={title} href={href(base,'/engineering/#solutions')}>
+              <div className="titled">{title}<span>{description}</span></div><ArrowRight size={18} aria-hidden/>
+            </a>)}
+          </div>
+        </div>
+      </section>
+      <section className="frame division-section market-tools" aria-labelledby="loop-title">
+        <p className="eyebrow"><span/>One company, three divisions</p>
+        <h2 id="loop-title">How the work connects</h2>
+        <div>{loop.map(([icon,title,text])=><article key={icon}>
+          <MotionMark name={icon}/>
+          <h3>{title}</h3><p>{text}</p>
+          <a className="text-link" href={href(base,'/'+icon+'/')}>Knoxpo {icon[0].toUpperCase()+icon.slice(1)} <ArrowRight aria-hidden size={15}/></a>
+        </article>)}</div>
+      </section>
       <section className="home-library frame" aria-labelledby="library-title">
         <div>
           <MotionMark/>

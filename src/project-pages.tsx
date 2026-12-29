@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { BidancerWordmark, ProjectMark } from './brand';
 import { projectPages, type Project, type ProjectId } from './projects';
 import { externalLink, href, linkProps } from './routes';
@@ -92,8 +92,8 @@ const details:Record<ProjectId,Detail> = {
     ],
   },
   bidancer: {
-    heading:'A marketplace for verified businesses.',
-    introduction:'Bidancer is Knoxpo Ventures’ B2B platform. Buyers describe a purchase, suppliers review the details and both sides decide whether to start a conversation.',
+    heading:'A trust-first marketplace for business buying.',
+    introduction:'Bidancer is Knoxpo Ventures’ B2B marketplace. Every business is verified before it trades. Buyers describe what they need, suppliers review it, and contact details are shared only when both sides agree to talk.',
     demo:{
       id:'enquiry', action:'Try an enquiry', title:'Would you accept this enquiry?',
       detail:'A tea retailer needs packaging for a launch. Review the request as a supplier and see when contact details become visible. Your choice here stays in the example.',
@@ -115,6 +115,60 @@ const details:Record<ProjectId,Detail> = {
   },
 };
 
+// Bidancer's own product documents describe it as trust-first and intent-priced. The owner confirmed every platform feature below is live (2026-12-30).
+const bidancerSides = [
+  ['For buyers', [
+    ['Find verified suppliers', 'Browse by category and see who has passed business verification before you reach out.'],
+    ['Ask once, clearly', 'One enquiry carries the specification, quantity and delivery window, so suppliers can answer without a round of questions.'],
+    ['Keep your details private', 'Your contact details stay hidden until a supplier accepts and you both agree to talk.'],
+  ]],
+  ['For suppliers', [
+    ['Show who you are', 'A verified business profile tells buyers they are dealing with a real, checked company.'],
+    ['Review before you commit', 'Read the full requirement and check your capacity before deciding. Declining costs nothing.'],
+    ['Pay for real intent', 'Credits are used when an introduction is accepted, not for every lead that lands in an inbox.'],
+  ]],
+] as const;
+
+const bidancerPlatform = [
+  ['Verification', 'Identity checks for the people and the businesses on the marketplace.'],
+  ['Business profiles', 'One profile per organisation, with the team members who act for it.'],
+  ['Product catalogues', 'Listings with materials, sizes and finishes, so buyers can check the fit first.'],
+  ['Discovery', 'Search and category browsing to find businesses that match a need.'],
+  ['Enquiries', 'Structured requests that a supplier can accept or decline.'],
+  ['Tenders and bidding', 'Share one specification with eligible suppliers and compare their bids.'],
+  ['Wallet and credits', 'A credit balance that pays for accepted introductions.'],
+  ['Ratings and reputation', 'Feedback after an engagement, building a track record over time.'],
+] as const;
+
+function BidancerStory() {
+  return <>
+    <section className="frame division-section division-split bidancer-why">
+      <div>
+        <p className="eyebrow"><span/>Why we built it</p>
+        <h2>Not another business directory</h2>
+        <p>Directories reward whoever lists the most and buys the most leads. Buyers get calls they did not ask for, and suppliers pay for enquiries that go nowhere. Bidancer starts from trust and only counts a result when two businesses choose to talk.</p>
+      </div>
+      <dl>
+        <div><dt>A directory optimises for</dt><dd>Listings</dd><dd>Clicks</dd><dd>Enquiry volume</dd><dd>Traffic</dd></div>
+        <div><dt>Bidancer optimises for</dt><dd>Trust</dd><dd>Successful engagements</dd><dd>Procurement quality</dd><dd>Long-term relationships</dd></div>
+      </dl>
+    </section>
+    <section className="frame division-section bidancer-sides">
+      <p className="eyebrow"><span/>Who it’s for</p>
+      <h2>One marketplace, two sides</h2>
+      <div>{bidancerSides.map(([side,points])=><article key={side}>
+        <h3>{side}</h3>
+        <ul>{points.map(([title,text])=><li key={title}><Check size={18} aria-hidden/><div><h4>{title}</h4><p>{text}</p></div></li>)}</ul>
+      </article>)}</div>
+    </section>
+    <section className="frame division-section bidancer-sides bidancer-platform">
+      <p className="eyebrow"><span/>Inside the platform</p>
+      <h2>What you can do on Bidancer</h2>
+      <ul>{bidancerPlatform.map(([title,text])=><li key={title}><Check size={18} aria-hidden/><div><h4>{title}</h4><p>{text}</p></div></li>)}</ul>
+    </section>
+  </>;
+}
+
 function AurisArt() {
   return <div className="device"><Processor/></div>;
 }
@@ -125,8 +179,10 @@ const examples = {auris:AurisDemo,joinbud:JoinBudDemo,'unified-db':UnifiedDemo,b
 function ProjectTitle({base,project}:Props) {
   if (project.id==='auris' || project.id==='bidancer') return <>
     <span className="sr-only">{project.title}</span>
-    {project.id==='auris' ? <img className="auris-wordmark" src={href(base,'/brands/auris-wordmark.svg')}
-      alt="" width="1220" height="380"/> : <BidancerWordmark base={base} alt=""/>}
+    {project.id==='auris' ? <>
+      <img className="auris-wordmark" src={href(base,'/brands/auris-wordmark.svg')} alt="" width="1220" height="380"/>
+      <img className="auris-wordmark on-dark" src={href(base,'/brands/auris-wordmark-dark.svg')} alt="" width="1220" height="380"/>
+    </> : <BidancerWordmark base={base} alt=""/>}
   </>;
   return <><ProjectMark base={base} id={project.id}/>{project.title}</>;
 }
@@ -170,6 +226,7 @@ export function ProjectPage({base,project}:Props) {
         <p>{text}</p>
       </article>)}</div>
     </section>
+    {id==='bidancer' && <BidancerStory/>}
     <section className="frame division-section division-split project-guides">
       <div>
         <p className="eyebrow"><span/>Resources</p>

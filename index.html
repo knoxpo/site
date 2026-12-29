@@ -53,6 +53,22 @@
       }, options);
     }
   </script>
+  <script>
+    // Light, dark or system. Runs before first paint so the page never flashes the wrong theme.
+    function setTheme(choice) {
+      const dark = choice === 'dark' || (choice !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      try {
+        if (choice === 'light' || choice === 'dark') localStorage.setItem('knoxpo:theme', choice);
+        else localStorage.removeItem('knoxpo:theme');
+      } catch {}
+    }
+    function storedTheme() {
+      try { return localStorage.getItem('knoxpo:theme') ?? 'system'; } catch { return 'system'; }
+    }
+    setTheme(storedTheme());
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => setTheme(storedTheme()));
+  </script>
 </head>
 <body>
   <div id="root"></div>

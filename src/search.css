@@ -93,3 +93,6 @@ html:has(.search-dialog[open]) {overflow: hidden}
     background: #f6f6f4; border: 1px solid #e6e5e2; font: 400 12px/1.5 var(--font-sans);
   }
 }
+
+.search-ask {display:flex;gap:16px;justify-content:center}
+.search-ask a {display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-underline-offset:3px}

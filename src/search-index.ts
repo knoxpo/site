@@ -1,6 +1,6 @@
 import { publications } from './content';
 import { services, solutions, technologies, industries } from './engineering-catalog';
-import type { ProjectId, Upcoming } from './projects';
+import { suite, upcoming, type ProjectId, type Upcoming } from './projects';
 import { pages } from './routes';
 
 type Group = 'Divisions' | 'Projects' | 'Product previews' | 'Engineering' | 'Resources' | 'Company';
@@ -35,6 +35,8 @@ const destinations: Destination[] = [
   }),
   ...publications.slice(1).map(({ title, path, description, type }): Destination =>
     ({ title, path, group: 'Resources', details: [type, description, 'GitHub'] })),
+  { title: suite.title, path: suite.path, group: 'Product previews',
+    details: [suite.description, upcoming.map(item => item.title).join(', '), 'SaaS platform'] },
   { title: 'Solutions', path: '/engineering/#solutions', group: 'Engineering',
     details: solutions.map(item => item.title + ' · ' + item.description) },
   { title: 'Services', path: '/engineering/#services', group: 'Engineering',

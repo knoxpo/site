@@ -3,16 +3,17 @@ import { CheckCircle2, CircleAlert } from 'lucide-react';
 
 // Each pair is a fictional ledger entry and the corresponding payment.
 const months = [
-  { name:'January', payments:[ [82000,82000], [9200,9200], [13800,13800] ] },
-  { name:'February', payments:[ [88000,88000], [9700,9200], [15400,15400] ] },
-  { name:'March', payments:[ [95000,95000], [10500,10500], [18600,17400] ] },
+  { name:'January', figures:[412000,376000,198000], payments:[ [82000,82000], [9200,9200], [13800,13800] ] },
+  { name:'February', figures:[448000,405000,214000], payments:[ [88000,88000], [9700,9200], [15400,15400] ] },
+  { name:'March', figures:[503000,461000,239000], payments:[ [95000,95000], [10500,10500], [18600,17400] ] },
 ] as const;
 const entries = ['Payroll', 'Tax withheld', 'GST'];
+const figureNames = ['Invoiced', 'Collected', 'Expenses'];
 const currency = new Intl.NumberFormat('en-IN', {style:'currency', currency:'INR', maximumFractionDigits:0});
 
 export function FinopserPreview() {
   const [index, choose] = useState(2);
-  const { name, payments } = months[index];
+  const { name, payments, figures } = months[index];
   const total = payments.reduce((sum,[,paid])=>sum+paid,0);
   const gaps = payments.flatMap(([recorded,paid],i) =>
     recorded===paid ? [] : [entries[i]+' differs by '+currency.format(Math.abs(recorded-paid))+'.']
@@ -25,6 +26,9 @@ export function FinopserPreview() {
           aria-pressed={index===i} onClick={()=>choose(i)}>{month.name.slice(0,3)}</button>)}
       </div>
     </div>
+    <dl className="books-figures">
+      {figures.map((value,i)=><div key={figureNames[i]}><dt>{figureNames[i]}</dt><dd>{currency.format(value)}</dd></div>)}
+    </dl>
     <div className="books-summary">
       <p>Payments made in {name}</p>
       <strong>{currency.format(total)}</strong>

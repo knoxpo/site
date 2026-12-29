@@ -40,10 +40,14 @@ export function EContractPreview() {
         Include a clickable prototype
       </label>
     </fieldset>
-    <div className="doc-draft" role="status" aria-atomic="true">
-      <DocumentHeading title="Draft contract"/>
-      <p>The designer will deliver <strong>{pages} page layouts</strong> for desktop and mobile
-        {includePrototype && <>, plus <strong>a clickable prototype</strong></>}.</p>
+    <div className="doc-draft doc-page" role="status" aria-atomic="true">
+      <div className="doc-meta"><span>Draft contract</span><span>Version 3 · Autosaved</span></div>
+      <h2>Website redesign agreement</h2>
+      <p>Between <mark>Asha Design Studio</mark> and <mark>Kiran Traders</mark>.</p>
+      <h3>1. Scope</h3>
+      <p>The designer will deliver <mark>{pages} page layouts</mark> for desktop and mobile
+        {includePrototype && <>, plus <mark>a clickable prototype</mark></>}.</p>
+      <h3>2. Delivery</h3>
       <div className="doc-date">
         <CalendarDays size={18} aria-hidden/>Delivery by <strong key={day}>{day} May</strong>
       </div>
@@ -70,8 +74,8 @@ export function ESignPreview() {
     <p>This handover covers five page layouts and a clickable prototype.</p>
     <div className="doc-signer">
       <span aria-hidden>SP</span>
-      <div><strong>Sam Patel</strong><span>Sample signer</span></div>
-      <Signature/>
+      <div><strong>Sam Patel</strong><span>Verified by email code</span></div>
+      <span className="doc-status" data-signed={visible}>{visible ? 'Signed' : 'Awaiting signature'}</span>
     </div>
     <div className="doc-field" role="status" aria-atomic="true">
       <span>{visible ? 'Signature preview' : 'Signature field'}</span>

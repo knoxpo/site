@@ -121,130 +121,93 @@ function Engineering({ id, fill }: Paint) {
   </>;
 }
 
-const plane = 'matrix(.91 .46 -.91 .46 0 0)';
-const turns = [0,90,180,270];
+// The Research plate: one object per project. A device board for Auris Micro OS,
+// a dependency graph for JoinBud and a database for Unified DB.
+const graphNodes = [[34,-118],[92,-84],[34,-48],[150,-118],[150,-48]] as const;
 
-function Research({ id, fill }: Paint) {
-  return <g transform="translate(310 0)">
-    <defs>
-      <g id={id+'pins'}>
-        {sequence(22).map(i=><rect key={i} x={i*10-108} y="-139" width="6" height="19" rx="1"
-          fill={fill('copper')} stroke="#ffe8b5" strokeWidth="1"/>)}
-      </g>
-      <g id={id+'leads'}>
-        {sequence(13).map(i=><path key={i} d={`M${i*11-68} -99v-26h5v26`}
-          fill={fill('steel')} stroke="#f5f4ee" strokeWidth=".8"/>)}
-      </g>
-      <g id={id+'wire'} fill="none" strokeWidth="1.2">
-        {sequence(6).map(i=><g key={i}>
-          <path d={`M${i*14-36} -98v-43l${i*17-43} -48v-${(i%3)*22}`}/>
-          <circle cx={i*31-79} cy={-189-(i%3)*22} r="3"/>
-        </g>)}
-      </g>
-      <g id={id+'bolt'}>
-        <circle r="9" fill="#06090b" stroke="#6d737a"/>
-        <circle cy="-2" r="7" fill={fill('steel')} stroke="#c8cccf"/>
-        <path d="M-4 -2h8m-4 -4v8" stroke="#303336" strokeWidth="2.3"/>
-      </g>
-    </defs>
-    <ellipse cy="337" rx="287" ry="137" fill={fill('shadow')}/>
-    <g transform={`translate(0 309) ${plane}`}>
-      {turns.map(angle=><use key={angle} href={'#'+id+'wire'} transform={`rotate(${angle})`} stroke="#b7b4ab"/>)}
+function Research({ fill }: Paint) {
+  const top = 'matrix(.909 -.417 .909 .417 70 300)';
+  return <>
+    <ellipse cx="310" cy="392" rx="279" ry="92" fill={fill('shadow')}/>
+    <path d="M70 300L310 410V440L70 330Z" fill={fill('carbon')}/>
+    <path d="M310 410L550 300V330L310 440Z" fill={fill('ink')}/>
+    <path d="M70 300L310 190L550 300L310 410Z" fill={fill('carbon')} stroke="#74797d"/>
+    <path d="M70 300L310 190L550 300L310 410Z" fill={fill('grain')}/>
+    <path d="M70 300L310 410L550 300" fill="none" stroke={fill('fire')} strokeWidth="3"/>
+    <g className="division-art__lift"><g transform="matrix(.909 -.417 0 1 130 314)">
+      <rect x="-5" y="-146" width="184" height="150" rx="9" fill={fill('ink')}/>
+      <rect y="-150" width="184" height="150" rx="9" fill={fill('porcelain')} stroke="#c9cccd"/>
+      <path d="M34 -118L92 -84L34 -48M92 -84L150 -118M92 -84L150 -48" fill="none" stroke="#9aa0a5" strokeWidth="3"/>
+      <path d="M92 -84L150 -48" fill="none" stroke={fill('fire')} strokeWidth="4" pathLength="1" className="division-art__check"/>
+      {graphNodes.map(([x,y],i)=>
+        <circle key={i} cx={x} cy={y} r={i===1?15:11} fill={i===1||i===4?fill('fire'):fill('steel')} stroke="white" strokeWidth="2.5"/>)}
+      <path d="M22 -20h62M96 -20h34" stroke="#a5a8ac" strokeWidth="6" strokeLinecap="round"/>
+    </g></g>
+    <g className="division-art__lead">
+      {[0,1,2].map(level=>{
+        const y = 318-level*30;
+        return <g key={level}>
+          <path d={`M400 ${y-24}V${y}a50 21 0 0 0 100 0V${y-24}Z`} fill={fill('steel')} stroke="#5d6166" strokeWidth=".8"/>
+          <ellipse cx="450" cy={y-24} rx="50" ry="21" fill={level===2?fill('fire'):fill('porcelain')} stroke={level===2?'#ffbd83':'#a9adae'}/>
+          {level<2 && <circle cx="414" cy={y-4} r="3" fill="#ff6b1e"/>}
+        </g>;
+      })}
     </g>
-    {[17,14,8,6,0].map(y=><rect key={y} transform={`translate(0 ${y+292}) ${plane}`} x="-150" y="-150"
-      width="300" height="300" rx="14" fill={fill(y===8?'fire':y===0?'carbon':'ink')} stroke={fill('steel')} strokeWidth="1.4"/>)}
-    <g transform={`translate(0 292) ${plane}`}>
-      <rect x="-146" y="-146" width="292" height="292" rx="13" fill={fill('grain')} stroke="#a3a6aa" strokeWidth=".7"/>
-      {turns.map(angle=><g key={angle} transform={`rotate(${angle})`}>
-        <use href={'#'+id+'bolt'} x="-130" y="-130"/>
-        <use href={'#'+id+'pins'}/>
-        <path d="M-77 -114h154l26 26v40" stroke="#fc7d34" fill="none"/>
-      </g>)}
-      <rect x="-100" y="-100" width="200" height="200" rx="12" fill={fill('ink')}/>
-      <ellipse rx="160" ry="160" fill={fill('shadow')}/>
+    <g transform={'translate(0 8) '+top}><rect x="36" y="152" width="92" height="92" rx="12" fill="#0f1011"/></g>
+    <g transform={top}>
+      <path d="M48 144v108M66 144v108M84 144v108M102 144v108M116 144v108M28 164h108M28 182h108M28 200h108M28 218h108M28 232h108"
+        stroke={fill('copper')} strokeWidth="5" strokeLinecap="round"/>
+      <rect x="36" y="152" width="92" height="92" rx="12" fill={fill('ink')} stroke="#74797d"/>
+      <rect x="56" y="172" width="52" height="52" rx="7" fill={fill('fire')} stroke="#ffbd83"/>
+      <circle cx="48" cy="164" r="3.5" fill="#cdd0d2"/>
     </g>
-    <g className="division-art__lift">
-      {[19,15,6,0].map(y=><rect key={y} transform={`translate(0 ${y+222}) ${plane}`} x="-121" y="-121"
-        width="242" height="242" rx="10" fill={fill(y===0?'fire':y===6?'copper':'carbon')}
-        stroke={y===6?'#ffbf88':'#a9adb2'} strokeWidth="1.6"/>)}
-      <g transform={`translate(0 222) ${plane}`}>
-        <rect x="-117" y="-117" width="234" height="234" rx="8" fill={fill('grain')} stroke="#ffe1b8" strokeWidth="2"/>
-        {turns.map(angle=><use key={angle} href={'#'+id+'wire'} transform={`rotate(${angle}) scale(.52)`} stroke="#fff6d6"/>)}
-      </g>
-      <g className="division-art__lead">
-        <g transform={`translate(0 164) ${plane}`}>
-          {turns.map(angle=><use key={angle} href={'#'+id+'leads'} transform={`rotate(${angle})`}/>)}
-        </g>
-        {[27,21,15,12,4,0].map(y=><rect key={y} transform={`translate(0 ${y+142}) ${plane}`} x="-105" y="-105"
-          width="210" height="210" rx="10" fill={fill(y===0?'carbon':y===4?'steel':'ink')} stroke="#969b9f" strokeWidth="1.3"/>)}
-        <g transform={`translate(0 142) ${plane}`}>
-          {turns.map(angle=><g key={angle} transform={`rotate(${angle})`}>
-            <circle cx="-90" cy="-90" r="5" fill="#1b1b1c" stroke="#aeb2b5"/>
-            <path d="M-74 -96h45m6 0h5m6 0h27" stroke="#d6d9da" strokeWidth="2"/>
-          </g>)}
-          <rect x="-82" y="-82" width="164" height="164" rx="5" fill={fill('steel')} stroke="#dadbde" strokeWidth="1.4"/>
-          <rect x="-77" y="-77" width="154" height="154" rx="4" fill={fill('ink')}/>
-          <rect x="-77" y="-77" width="154" height="154" rx="4" fill={fill('grain')}/>
-          <path d="M17 18H60L92 54Q110 31 127 8L169 0Q134 36 109 73L165 135H121L93 104Q80 128 72 154L1 171L71 79Z"
-            transform="translate(-52 -53) scale(.62)" fill={fill('fire')} stroke="#ffb375" strokeWidth="1.3"/>
-        </g>
-      </g>
-    </g>
-  </g>;
+  </>;
 }
 
+// The Ventures plate: a buyer and a supplier trading on Bidancer, with the four suite products in front.
+const suiteTiles = [
+  ['#fd620a','#b33a04','white','M16 18h24M16 28h24M16 38h14'],
+  ['#f6f5f1','#b9bbbd','#fd620a','M12 36c8-16 12-18 12-6s8-10 10-2 6 2 10 0'],
+  ['#f6f5f1','#b9bbbd','#fd620a','M15 29l9 9 17-20'],
+  ['#fd620a','#b33a04','white','M16 40V28M28 40V16M40 40V22'],
+] as const;
+
 function Ventures({ fill }: Paint) {
+  const top = 'matrix(.909 -.417 .909 .417 70 300)';
   return <>
-    <ellipse cx="309" cy="377" rx="279" ry="103" fill={fill('shadow')}/>
-    <path d="M130 213L310 125L490 213L310 301Z" fill={fill('ink')}/>
-    <path d="M130 213L310 125V273L130 361Z" fill={fill('carbon')}/>
-    <path d="M130 213L310 125L284 67L104 155Z" fill={fill('steel')} stroke="#727679" strokeLinejoin="round"/>
-    <path d="M490 213L310 125L336 67L516 155Z" fill={fill('porcelain')} stroke="#a9adae" strokeLinejoin="round"/>
-    <g className="division-art__lift">
-      <g transform="matrix(.93 -.37 0 1 178 115)">
-        <rect x="-5" y="-4" width="210" height="222" rx="9" fill={fill('ink')}/>
-        <rect width="210" height="222" rx="9" fill={fill('carbon')} stroke="#91969b"/>
-        <circle cx="26" cy="24" r="9" fill={fill('fire')}/>
-        <path d="M46 24h73m23 0h24" stroke="#cbd0d2" strokeWidth="6" strokeLinecap="round"/>
+    <ellipse cx="310" cy="392" rx="279" ry="92" fill={fill('shadow')}/>
+    <path d="M70 300L310 410V440L70 330Z" fill={fill('carbon')}/>
+    <path d="M310 410L550 300V330L310 440Z" fill={fill('ink')}/>
+    <path d="M70 300L310 190L550 300L310 410Z" fill={fill('carbon')} stroke="#74797d"/>
+    <path d="M70 300L310 190L550 300L310 410Z" fill={fill('grain')}/>
+    <path d="M70 300L310 410L550 300" fill="none" stroke={fill('fire')} strokeWidth="3"/>
+    <g className="division-art__lift"><g transform="matrix(.909 -.417 0 1 115 321)">
+      {[10,150].map((x,i)=><g key={x} transform={`translate(${x} -150)`}>
+        <rect x="-5" y="4" width="100" height="146" rx="8" fill={fill('ink')}/>
+        <rect width="100" height="146" rx="8" fill={fill('porcelain')} stroke="#c9cccd"/>
+        <circle cx="26" cy="28" r="12" fill={i ? fill('fire') : fill('steel')}/>
+        <path d="M46 23h36M46 34h22" stroke="#52565a" strokeWidth="6" strokeLinecap="round"/>
+        <path d="M14 62h72M14 78h72M14 94h50" stroke="#a5a8ac" strokeWidth="6" strokeLinecap="round"/>
+        <rect x="14" y="112" width="72" height="20" rx="10" fill={i ? '#ffc397' : '#dfe1e2'}/>
+      </g>)}
+      <g transform="translate(130 -78)">
+        <circle r="25" cy="3" fill={fill('copper')}/>
+        <circle r="25" fill={fill('fire')} stroke="#ffbd83" strokeWidth="1.8"/>
+        <path d="M-11 -6h22l-6 -6M11 7h-22l6 6" fill="none" stroke="white" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/>
       </g>
-      <g className="division-art__lead">
-        <g transform="matrix(.93 -.36 0 1 228 137)">
-          <path d="M-7 5Q-7 -6 5 -6H172L210 32V229H-7Z" fill={fill('steel')} stroke="#d2d3d5"/>
-          <path d="M0 5Q0 0 6 0H172L210 38V229H0Z" fill={fill('porcelain')} stroke="white" strokeWidth="2"/>
-          <path d="M172 0V38H210" fill="#bfc2c4"/>
-          <path d="M172 0L169 42L210 38" fill="#222" opacity=".07"/>
-          <path d="M26 33h70" stroke="#292c2f" strokeWidth="12" strokeLinecap="round"/>
-          <path d="M26 56h114m-114 17h79" stroke="#a5a8ac" strokeWidth="6" strokeLinecap="round"/>
-          {[94,125,156].map(y=><g key={y} transform={`translate(24 ${y})`}>
-            <rect width="18" height="18" rx="4" fill="#ffc397"/>
-            <path d="M5 9l3 3 5 -6" fill="none" stroke="#6e300b" strokeWidth="2.3"/>
-            <path d="M30 9h65" stroke="#777b7e" strokeWidth="7" strokeLinecap="round"/>
-            <path d="M132 9h29" stroke="#b9bcc0" strokeWidth="6" strokeLinecap="round"/>
-          </g>)}
-        </g>
-        <g transform="matrix(.93 -.36 0 1 435 146)">
-          <circle cx="-7" cy="-5" r="46" fill={fill('copper')}/>
-          <circle r="46" fill={fill('fire')} stroke="#ffbd83" strokeWidth="1.8"/>
-          <circle r="38" stroke="#ffcf9f" strokeWidth="1.3" fill="none"/>
-          <path d="M-18 0L-5 14L20 -14" stroke="white" fill="none" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"
-            pathLength="1" className="division-art__check"/>
-        </g>
-      </g>
+    </g></g>
+    <g className="division-art__lead">
+      {suiteTiles.map(([colour,shade,ink,glyph],i)=>{
+        const place = `translate(${72+i%2*70} ${124+Math.floor(i/2)*70})`;
+        return <g key={glyph}>
+          <g transform={'translate(0 9) '+top}><rect transform={place} width="56" height="56" rx="12" fill={shade}/></g>
+          <g transform={top}><g transform={place}>
+            <rect width="56" height="56" rx="12" fill={colour} stroke="#ffffff66"/>
+            <path d={glyph} fill="none" stroke={ink} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+          </g></g>
+        </g>;
+      })}
     </g>
-    <path d="M130 213L310 301V456L130 368Z" fill={fill('carbon')}/>
-    <path d="M310 301L490 213V368L310 456Z" fill={fill('ink')}/>
-    <path d="M130 213L310 301L490 213V368L310 456L130 368Z" fill={fill('grain')}/>
-    <path d="M310 301V455" stroke="#8c8f91" strokeWidth="1.4"/>
-    <g transform="matrix(1 .489 0 1 157 291)">
-      <rect width="111" height="65" rx="5" fill={fill('porcelain')}/>
-      <path d="M10 12h30m9 0h13m6 0h31M10 20h45" stroke="#56585a" strokeWidth="3"/>
-      <path d="M10 43H99" stroke="#191a1e" strokeWidth="24" strokeDasharray="1 2 4 2 3 3 2 1 4 2 2 3"/>
-    </g>
-    <g transform="matrix(1 -.489 0 1 406 344)" fill="none" stroke="#cdced2" strokeWidth="5">
-      <path d="M0 0l10 -10L20 0M10 -10V22M28 0l10 -10L48 0M38 -10V22M0 28H48"/>
-    </g>
-    <path d="M130 213L310 301L233 316L53 228Z" fill={fill('fire')} stroke="#f47525" strokeLinejoin="round"/>
-    <path d="M310 301L490 213L567 228L387 316Z" fill={fill('fire')} stroke="#d75612" strokeLinejoin="round"/>
   </>;
 }
 
