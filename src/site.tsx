@@ -1,8 +1,9 @@
+import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react';
 import { DesktopNav } from './navigation';
 import { Button } from './components/ui/button';
 import { Paths } from './paths';
 import { Portfolio, Showcase, Stack } from './showcase';
-import { Auris, RequestLab, TradeLab } from './labs';
+import { Auris, ProjectPlanner } from './labs';
 import { Search, Brief, Reading } from './discovery';
 import { Explorer, Guide } from './explore';
 import { Assembly, InsideMark, Opening } from './assembly';
@@ -11,7 +12,7 @@ import { useDeltaValue } from '@joinbud/delta-react';
 import { marked } from 'marked';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { contacts, divisions, launchArticle, projects, publications, services } from './content';
+import { contacts, divisions, launchArticle, projects, publications } from './content';
 import { auris, href, sections } from './routes';
 import privacy from './content/privacy-policy.html?raw';
 import terms from './content/terms-and-conditions.html?raw';
@@ -54,7 +55,7 @@ function Navigation({ base, page }: SiteProps) {
     engineering: [['Services','/engineering/#capabilities'],['Our process','/engineering/#process']],
     ventures: [['Bidancer','/ventures/#bidancer'],['Partnerships','/partnerships/']],
   };
-  const contact = division ? '/contact/#'+(division.icon==='ventures'?'partnerships':division.icon) : '/contact/';
+  const contact = division && division.icon !== 'engineering' ? '/contact/#'+(division.icon==='ventures'?'partnerships':division.icon) : '/contact/';
   useEffect(() => {
     const close = (event: Event) => {
       for (const panel of header.current?.querySelectorAll('details[open]') ?? []) {
@@ -105,37 +106,45 @@ function Navigation({ base, page }: SiteProps) {
 function Footer({ base }: { base: string }) {
   const Link = createLinks(base);
   return (
-    <footer className="directory">
+    <footer className="directory" id="footer">
       <div className="frame footer-main">
-        <div>
+        <div className="footer-brand">
           <Wordmark base={base}/>
-          <p>Knowledge into power.</p>
-          <a href="#main">Back to top ↑</a>
+          <p>We research computing systems, develop software for clients and build our own products.</p>
+          <a href={'mailto:'+contacts[0].email}><Mail size={16} aria-hidden/>{contacts[0].email}</a>
         </div>
         <nav aria-label="Footer">
+          <div>
+            <h2>Divisions</h2>
+            {divisions.map(item=><Link key={item.name} to={item.path}>Knoxpo {item.name}</Link>)}
+          </div>
+          <div>
+            <h2>Projects</h2>
+            <Link to={auris.path}>Auris Micro OS</Link>
+            {projects.slice(1).map(item=><Link key={item.name} to={item.url}>{item.name}<ArrowUpRight aria-hidden size={14}/></Link>)}
+            <Link to="https://bidancer.com/">Bidancer<ArrowUpRight aria-hidden size={14}/></Link>
+          </div>
           {Object.entries({
-            Divisions: ['research','engineering','ventures'],
-            Resources: ['open-source','publications','insights'],
+            Resources: ['publications','open-source','insights'],
             Company: ['about','careers','partnerships','contact'],
           }).map(([title,ids])=><div key={title}>
             <h2>{title}</h2>
             {ids.map(id=>sections.find(item=>item.id===id)!).map(item=>
-              <Link key={item.id} to={item.path}>{title==="Divisions"?"Knoxpo ":""}{item.label}</Link>)}
+              <Link key={item.id} to={item.path}>{item.label}</Link>)}
+            {title==='Resources' && <Link to="https://github.com/knoxpo">GitHub<ArrowUpRight aria-hidden size={14}/></Link>}
           </div>)}
-          <div><h2>Projects</h2>
-            <Link to={auris.path}>Auris Micro OS</Link>
-            {projects.slice(1).map(item=><Link key={item.name} to={item.url}>{item.name} <Arrow external/></Link>)}
-            <Link to="https://bidancer.com/">Bidancer <Arrow external/></Link>
-            <Link to="https://github.com/knoxpo">GitHub <Arrow external/></Link>
-          </div>
         </nav>
       </div>
       <div className="frame footer-bottom">
-        <span>© Knoxpo Solutions Pvt. Ltd.</span>
-        <nav aria-label="Company policies" className="actions">
-          <Link to="/privacy-policy/">Privacy</Link>
-          <Link to="/terms-and-conditions/">Terms</Link>
+        <span>© {new Date().getUTCFullYear()} Knoxpo Solutions Pvt. Ltd.</span>
+        <nav aria-label="Footer utilities" className="actions">
+          <Link to="/privacy-policy/">Privacy policy</Link>
+          <Link to="/terms-and-conditions/">Terms and conditions</Link>
+          <a href="#main" aria-label="Back to top"><ArrowUp size={16} aria-hidden/></a>
         </nav>
+      </div>
+      <div className="frame footer-art" aria-hidden>
+        <img src={href(base,'/knoxpo.png')} width="764" height="190" alt=""/>
       </div>
     </footer>
   );
@@ -155,7 +164,7 @@ function Home({ base }: { base: string }) {
           <p className="lede">We research computing systems, build software for clients and develop our own products, starting with Bidancer.</p>
           <div className="actions">
             <Link to="#work" className="button">Explore our divisions <span aria-hidden="true">↓</span></Link>
-            <Link to="/contact/#engineering" className="text-link">Discuss a project <Arrow /></Link>
+            <Link to="/contact/" className="text-link">Discuss a project <Arrow /></Link>
           </div>
         </div>
         <Assembly />
@@ -182,7 +191,7 @@ function Home({ base }: { base: string }) {
           <h2>What would you like to build?</h2>
           <p>Tell us what’s getting in the way, who it affects and what you’ve tried.</p>
           <div className="actions">
-            <Link className="button" to="/contact/#engineering">Discuss a project <Arrow/></Link>
+            <Link className="button" to="/contact/">Discuss a project <Arrow/></Link>
             <Link className="button" to="/partnerships/">Partner with us <Arrow/></Link>
           </div>
         </div>
@@ -216,8 +225,8 @@ function Intro({ page, base,topic,choose }: { page: Page; base: string; topic:nu
           : division ? division.label : page.label}
       </p>
       <h1>{division ? <>Knoxpo <em>{division.name}</em></> : page.title}</h1>
-      {page.label !== 'Knoxpo' && <p className="lede">{division?.description ?? page.description}</p>}
-      {division && <Link className="button" to={division.icon==='research'?'#projects':division.icon==='engineering'?'/contact/#engineering':'https://bidancer.com/'}>
+      {page.label !== 'Knoxpo' && <p className="lede">{division?.purpose ?? page.description}</p>}
+      {division && <Link className="button" to={division.icon==='research'?'#projects':division.icon==='engineering'?'/contact/':'https://bidancer.com/'}>
         {division.icon==='research'?'Research projects ↓':division.icon==='engineering'?'Discuss a project →':'Visit Bidancer ↗'}
       </Link>}
       {article && <p className="article-meta">
@@ -309,26 +318,23 @@ function SectionContent({ page, base,topic }: { page: Page; base: string; topic:
       </>;
     case 'engineering':
       return <>
-        <Rows title="Capabilities" id="capabilities">
-          {services.map((service) => <Item key={service.id} {...service} />)}
-        </Rows>
-        <RequestLab/>
+        <ProjectPlanner base={base}/>
         <Rows title="How we work" id="process">
-          <Item title="Understand the system" description="We start with the problem, the current architecture, your users, and the constraints that shape delivery." />
-          <Item title="Define the work" description="We agree on scope, priorities, milestones, and how we’ll evaluate the result." />
-          <Item title="Build and hand over" description="We implement and validate the work, documenting decisions and preparing the handover." />
+          <Item title="Walk through the current process" description="Show us how a customer or teammate handles the task today. Together we identify the slowest step, the exceptions and a way to measure improvement." />
+          <Item title="Choose a first release" description="We agree on one complete workflow to build first. You see what fits in the release, which decisions are still open and what can wait." />
+          <Item title="Test with the people doing the work" description="Your team tries the software with real scenarios. We use that feedback to refine the release and walk your engineers through testing, deployment and support." />
         </Rows>
-        <Callout base={base} title="Talk through your project with us." to="/contact/#engineering" label="Discuss a project" />
+        <Callout base={base} title="Talk through your project with us." to="/contact/" label="Discuss a project" />
       </>;
     case 'ventures':
       return <><Rows title="Our product" id="bidancer"><Item tag="A Knoxpo venture" title="Bidancer"
-        description="A business looking for a supplier needs more than a directory. Bidancer brings company verification, enquiries and tenders into one place so buyers and suppliers can start with a clear requirement.">
+        description="A list of suppliers rarely tells a buyer who can meet a particular requirement. Bidancer pairs business profiles with specific enquiries so both parties can decide whether to start a conversation.">
         <Link className="text-link" to="https://bidancer.com/">Explore Bidancer <Arrow external /></Link>
       </Item></Rows>
-      <TradeLab/>
-      <Rows title="How businesses use Bidancer">
-        <Item title="For buyers" description="Describe a purchase, publish an enquiry or tender and find suppliers that offer the right products or services." />
-        <Item title="For suppliers" description="Present your offering to verified businesses and respond to buying requests that fit what you provide." />
+      <Rows title="From a requirement to a reply">
+        <Item tag="Buyer" title="Describe the purchase" description="Imagine a retailer looking for packaging. The buyer can specify the box dimensions, order quantity and delivery date so suppliers know what to quote." />
+        <Item tag="Supplier" title="Show what you can deliver" description="A packaging supplier can present its products, check the enquiry against its production capacity and reply with available sizes, pricing and lead times." />
+        <Item tag="Both businesses" title="Check the details together" description="With company identities established, the two businesses can focus on outstanding questions. Does the price include printing? Can the supplier send a sample before production?" />
       </Rows>
       <Callout base={base} title="Work with our ventures team." to="/partnerships/" label="Explore partnerships" /></>;
     case 'publications':

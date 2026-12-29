@@ -3,7 +3,7 @@ import { Button } from './components/ui/button';
 import { Minus, Plus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { pages, href } from './routes';
-import { contacts, projects, publications } from './content';
+import { contacts, projects, publications, services } from './content';
 
 const destinations = [
   ...pages.map(p=>({title:p.id==='home'?'Home':p.path.split('/').length>3?p.title:p.label==='Knoxpo'?p.title:p.label, text:p.title+' '+p.description,path:p.path})),
@@ -48,7 +48,12 @@ export function Search({base}:{base:string}) {
 
 export function Brief() {
   const [index, select] = useState(0);
-  const [message, write] = useState('');
+  const [drafts, setDrafts] = useState<Record<string,string>>({});
+  useEffect(()=>{
+    const id = new URLSearchParams(location.search).get('service');
+    const service = services.find(item => item.id === id);
+    if (service) setDrafts({engineering:service.brief});
+  },[]);
   useEffect(()=>{
     const sync = () => {
       const next = contacts.findIndex(c=>location.hash==='#'+c.id);
@@ -59,6 +64,10 @@ export function Brief() {
     return ()=>window.removeEventListener('hashchange',sync);
   },[]);
   const contact = contacts[index];
+  const message = drafts[contact.id] ?? '';
+  function write(value:string) {
+    setDrafts(previous=>({...previous,[contact.id]:value}));
+  }
   return <div className="brief">
     <label>Inquiry topic<select value={index} onChange={event=>select(Number(event.target.value))}>
       {contacts.map((item,i)=><option value={i} key={item.id}>{item.title}</option>)}
@@ -70,7 +79,7 @@ export function Brief() {
 }
 
 export function Reading({html}:{html:string}) {
-  const [size,resize] = useState(17);
+  const [size,resize] = useState(14);
   const [active,setActive] = useState(-1);
   const prose = useRef<HTMLElement>(null);
   useEffect(()=>{
@@ -87,9 +96,9 @@ export function Reading({html}:{html:string}) {
   });
   return <div className="frame article-wrap reading">
     <nav aria-label="On this page"><div className="type-tools">
-        <Button variant="outline" size="icon" aria-label="Decrease text size" disabled={size<=15} onClick={()=>resize(size-2)}><Minus/></Button>
+        <Button variant="outline" size="icon" aria-label="Decrease text size" disabled={size<=14} onClick={()=>resize(size-2)}><Minus/></Button>
         <output aria-label="Text size">{size} px</output>
-        <Button variant="outline" size="icon" aria-label="Increase text size" disabled={size>=23} onClick={()=>resize(size+2)}><Plus/></Button>
+        <Button variant="outline" size="icon" aria-label="Increase text size" disabled={size>=22} onClick={()=>resize(size+2)}><Plus/></Button>
       </div>
       {!!headings.length && <strong>On this page</strong>}
       {headings.map((title,i)=><a key={title} aria-current={active===i?"location":undefined} href={'#part-'+(i+1)}>{title}</a>)}

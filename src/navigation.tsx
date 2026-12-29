@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ArrowRight, BookOpen, BriefcaseBusiness, Building2, ChevronDown, CodeXml, Cpu, Database, FileText, GitBranch, Handshake, Layers, Microscope, Package, PanelsTopLeft, ShoppingBag, Users, Workflow, type LucideIcon } from 'lucide-react';
 import { auris, href } from './routes';
 import { projects } from './content';
@@ -49,6 +49,24 @@ export function DesktopNav({base,division,local}:{base:string;division?:string;l
   const hoverOnly=useRef(false);
   const timer=useRef<number|undefined>(undefined);
   const groups=division ? [all,company] : [research,engineering,ventures,resources,company];
+  const panel=useRef<HTMLDivElement>(null);
+  const current=groups.find(group=>group.label===active);
+  useLayoutEffect(()=>{
+    if(!current || !panel.current || !nav.current) return;
+    const menu=panel.current;
+    const bar=nav.current;
+    const trigger=bar.querySelector<HTMLElement>('[data-open=true]')!;
+    const left=bar.getBoundingClientRect().left;
+    const x=Math.min(trigger.offsetLeft,document.documentElement.clientWidth-left-menu.offsetWidth-16);
+    menu.style.setProperty('--panel-x',x+'px');
+    const content=menu.firstElementChild as HTMLElement;
+    const measure=()=>menu.style.height=content.offsetHeight+2+'px';
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(content);
+    menu.scrollTop=0;
+    return ()=>observer.disconnect();
+  },[current]);
   function track(item:HTMLElement) {
     const bar=nav.current!;
     bar.style.setProperty('--nav-x',item.offsetLeft+'px');
@@ -65,25 +83,56 @@ export function DesktopNav({base,division,local}:{base:string;division?:string;l
     const reset=()=>show('');
     window.addEventListener('resize',reset);
     const outside=(e:Event)=>{if(!nav.current?.contains(e.target as Node)) show('')};
+    const dismissHover=(e:KeyboardEvent)=>{
+      if(e.key==='Escape' && hoverOnly.current && !nav.current?.contains(e.target as Node)) show('');
+    };
+    document.addEventListener('keydown',dismissHover);
     document.addEventListener('pointerdown',outside);
     document.addEventListener('focusin',outside);
     return ()=>{
       clearTimeout(timer.current);
+      document.removeEventListener('keydown',dismissHover);
       window.removeEventListener('resize',reset);
       document.removeEventListener('pointerdown',outside);
       document.removeEventListener('focusin',outside);
     };
   },[]);
   return <nav className="desktop-nav" ref={nav} aria-label="Main"
-    onPointerLeave={e=>{if(e.pointerType==='mouse' && !nav.current?.matches(':focus-within :focus-visible')) timer.current=window.setTimeout(()=>show(''),160)}}
+    onPointerEnter={()=>clearTimeout(timer.current)}
+    onFocusCapture={()=>clearTimeout(timer.current)}
+    onPointerLeave={e=>{
+      if(e.pointerType==='mouse' && !e.currentTarget.querySelector(':focus-visible')){
+        clearTimeout(timer.current);
+        timer.current=window.setTimeout(()=>show(''),160);
+      }
+    }}
     onKeyDown={e=>{
+      const button=nav.current?.querySelector<HTMLButtonElement>('[aria-expanded=true]');
+      const inside=panel.current?.contains(e.target as Node);
       if(e.key==='Escape' && active){
-        nav.current?.querySelector<HTMLButtonElement>('[aria-expanded=true]')?.focus();
+        button?.focus();
         show('');
+      } else if(inside && (e.key==='ArrowDown'||e.key==='ArrowUp')){
+        e.preventDefault();
+        const links=Array.from(panel.current!.querySelectorAll('a'));
+        const offset=e.key==='ArrowDown'?1:-1;
+        links[(links.indexOf(e.target as HTMLAnchorElement)+offset+links.length)%links.length].focus();
+      } else if(e.key==='Tab' && current && button){
+        if(e.target===button && !e.shiftKey){
+          e.preventDefault();
+          panel.current?.querySelector('a')?.focus();
+        } else if(inside && e.shiftKey && e.target===panel.current?.querySelector('a')){
+          e.preventDefault();
+          button.focus();
+        } else if(inside && !e.shiftKey && e.target===panel.current?.querySelector('.nav-overview')){
+          // After the last group, allow native Tab to leave the shared panel.
+          const next=button.closest('.nav-group')?.nextElementSibling?.querySelector<HTMLAnchorElement>('.nav-label a');
+          if(next){e.preventDefault();next.focus()}
+        }
       }
     }}>
     {local.map(([name,url])=><a className="local-link" key={name} href={href(base,url)} onPointerEnter={e=>{show('');track(e.currentTarget)}} onFocus={e=>{show('');track(e.currentTarget)}}>{name}</a>)}
-    {groups.map(({label,path,items})=>{
+    {groups.map(({label,path})=>{
       const open=active===label;
       return <div className="nav-group" key={label} data-open={open}
         onPointerEnter={e=>{if(e.pointerType==='mouse'){track(e.currentTarget);if(!open)show(label,true)}}}
@@ -91,32 +140,31 @@ export function DesktopNav({base,division,local}:{base:string;division?:string;l
         onKeyDown={e=>{
           if(e.key==='ArrowDown' || e.key==='ArrowUp'){
             e.preventDefault();
-            const links=Array.from(e.currentTarget.querySelectorAll<HTMLAnchorElement>('.flyout a'));
-            const i=links.indexOf(e.target as HTMLAnchorElement);
-            const next=e.key==='ArrowDown'?(i+1)%links.length:i<=0?links.length-1:i-1;
             show(label);
-            if(open) links[next]?.focus();
-            else requestAnimationFrame(()=>links[next]?.focus());
+            const selector=e.key==='ArrowDown'?'a':'.nav-overview';
+            requestAnimationFrame(()=>panel.current?.querySelector<HTMLAnchorElement>(selector)?.focus());
           }
         }}>
         <div className="nav-label">
           <a href={href(base,path)}>{label}</a>
-          <button aria-label={label+' menu'} aria-expanded={open} aria-controls={'panel-'+label.replaceAll(' ','-')}
+          <button aria-label={label+' menu'} aria-expanded={open} aria-controls="nav-panel"
             onClick={()=>show(open && !hoverOnly.current?'':label)}><ChevronDown size={14}/></button>
-        </div>
-        <div className="flyout" id={'panel-'+label.replaceAll(' ','-')} hidden={!open}
-          onClick={e=>{if((e.target as Element).closest('a'))show('')}}>
-          <div className="menu-items" onPointerLeave={e=>{e.currentTarget.dataset.tracking='false'}}>
-            {items.map(([Icon,name,detail,url])=><a key={name} href={href(base,url)}
-              onPointerEnter={e=>highlight(e.currentTarget)} onFocus={e=>highlight(e.currentTarget)}>
-              <Icon size={19} strokeWidth={1.7} aria-hidden/>
-              <span>{name}<small>{detail}</small></span>
-              {url.startsWith('https')?<ArrowUpRight size={15}/>:<ArrowRight size={15}/>}
-            </a>)}
-          </div>
-          <a className="nav-overview" href={href(base,path)}>{label==='All Knoxpo'?'Knoxpo home':label==='Company'?'About Knoxpo':label==='Resources'?'Browse publications':'Explore Knoxpo '+label}<ArrowRight size={15}/></a>
         </div>
       </div>;
     })}
+    <div ref={panel} className="flyout" id="nav-panel" hidden={!current}
+      onClick={e=>{if((e.target as Element).closest('a'))show('')}}>
+      {current && <div key={active} className="panel-body">
+        <div className="menu-items" onPointerLeave={e=>{e.currentTarget.dataset.tracking='false'}}>
+          {current.items.map(([Icon,name,detail,url])=><a key={name} href={href(base,url)}
+            onPointerEnter={e=>highlight(e.currentTarget)} onFocus={e=>highlight(e.currentTarget)}>
+            <Icon size={19} strokeWidth={1.7} aria-hidden/>
+            <span>{name}<small>{detail}</small></span>
+            {url.startsWith('https')?<ArrowUpRight size={15}/>:<ArrowRight size={15}/>}
+          </a>)}
+        </div>
+        <a className="nav-overview" href={href(base,current.path)}>{active==='All Knoxpo'?'Knoxpo home':active==='Company'?'About Knoxpo':active==='Resources'?'Browse publications':'Explore Knoxpo '+active}<ArrowRight size={15}/></a>
+      </div>}
+    </div>
   </nav>;
 }

@@ -17,7 +17,7 @@ const topics = {
     ['Integration', 'Connect two systems that disagree about the same data. We map records, define an API and plan how to recover if a transfer fails halfway through.', '/engineering/#enterprise'],
   ],
   ventures: [
-    ['Source', 'On Bidancer, buyers describe a requirement in an enquiry or tender. Suppliers get a specific brief to respond to.', 'https://bidancer.com/'],
+    ['Source', 'On Bidancer, buyers describe a requirement in an enquiry. Suppliers get a specific brief to respond to.', 'https://bidancer.com/'],
     ['Discover', 'Buyers can explore products and services. Suppliers can make their offering visible to businesses looking for it.', 'https://bidancer.com/'],
     ['Verify', 'Bidancer puts business verification at the start of the relationship so participants know which company is on the other side of a conversation.', 'https://bidancer.com/'],
   ],

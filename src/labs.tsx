@@ -1,5 +1,6 @@
 import { Button } from './components/ui/button';
-import { useState } from 'react';
+import { services } from './content';
+import { useEffect, useState } from 'react';
 import { Processor } from './processor';
 import { href } from './routes';
 
@@ -10,39 +11,43 @@ function Lab({title, description, children}: {title:string; description:string; 
   </section>;
 }
 
-export function RequestLab() {
-  const [calls, change] = useState(6);
-  const [parallel, toggle] = useState(false);
-  const time = parallel ? 120 : 120*calls;
-  return <Lab title="Where does the wait come from?" description="A dashboard needs several independent API responses. Try fetching them together. This example gives each request 120 ms and assumes enough connections for all of them.">
-    <div className="readout">Time to last response <strong>{time} ms</strong></div>
-    <div className="waterfall" aria-hidden="true">
-      {Array.from({length:calls},(_,i)=><div key={i}><i style={{left:(parallel?0:i)*10+'%'}}/></div>)}
+export function ProjectPlanner({base}:{base:string}) {
+  const [index, select] = useState(0);
+  useEffect(()=>{
+    const sync = () => {
+      const next = services.findIndex(item => location.hash === '#'+item.id);
+      if (next >= 0) select(next);
+    };
+    sync();
+    window.addEventListener('hashchange',sync);
+    return () => window.removeEventListener('hashchange',sync);
+  },[]);
+  const service = services[index];
+  return <section className="frame planner" id="capabilities">
+    {services.map(item=><span key={item.id} id={item.id} aria-hidden/>)}
+    <div>
+      <h2>What do you need to build?</h2>
+      <div role="group" aria-label="Project type">
+        {services.map((item,i)=><Button key={item.id} variant="ghost" aria-pressed={i===index}
+          onClick={()=>{
+            history.replaceState(history.state,'','#'+item.id);
+            select(i);
+          }}>{item.goal}<span aria-hidden>→</span></Button>)}
+      </div>
     </div>
-    <label>API requests <output>{calls}</output><input type="range" min="2" max="10" value={calls} onChange={e=>change(e.target.valueAsNumber)}/></label>
-    <div className="switch">{['One at a time','In parallel'].map((name,i)=><Button variant="ghost" key={name} aria-pressed={parallel===Boolean(i)} onClick={()=>toggle(Boolean(i))}>{name}</Button>)}</div>
-    <p aria-live="polite">{parallel ? 'The requests start together. This saves '+(calls-1)*120+' ms in this model.' : 'Each request waits for the previous response. The delays add up.'}</p>
-  </Lab>;
-}
-
-const offers = [
-  {name:'A',days:3,units:250}, {name:'B',days:7,units:600}, {name:'C',days:12,units:1000},
-];
-
-export function TradeLab() {
-  const [units, setUnits] = useState(400);
-  const [days, setDays] = useState(8);
-  const matches = offers.filter(o=>o.units>=units && o.days<=days);
-  return <Lab title="What makes an offer fit?" description="A buyer needs packaging for a product launch. Adjust the order and the deadline to compare three fictional offers. This illustrates the buyer’s decision using sample data.">
-    <div className="readout">Offers that fit <strong>{matches.length} / 3</strong></div>
-    <div className="offers">{offers.map(o=><div key={o.name} className={matches.includes(o)?'match':''}>
-      <b>Offer {o.name}</b><span>{o.units} units</span><span>{o.days} days</span>
-      <strong>{matches.includes(o)?'Fits':o.units<units?'Too few':'Too late'}</strong>
-    </div>)}</div>
-    <label>Order size <output>{units} units</output><input type="range" min="100" max="1000" step="50" value={units} onChange={e=>setUnits(e.target.valueAsNumber)}/></label>
-    <label>Delivery within <output>{days} days</output><input type="range" min="3" max="14" value={days} onChange={e=>setDays(e.target.valueAsNumber)}/></label>
-    <p aria-live="polite">{matches.length ? 'Meets both requirements: '+matches.map(o=>'Offer '+o.name).join(', ') : 'No offer fits both constraints. Try a later deadline or a smaller order.'}</p>
-  </Lab>;
+    <div className="scope" aria-live="polite">
+      <article key={service.id}>
+        <p className="eyebrow"><span/>Example project</p>
+        <h3>{service.title}</h3>
+        <p>{service.example}</p>
+        <h4>First milestone</h4>
+        <p>{service.milestone}</p>
+        <h4>What you receive</h4>
+        <ul>{service.deliverables.map(text=><li key={text}>{text}</li>)}</ul>
+        <a className="button" href={href(base,'/contact/?service='+service.id)}>Start a project brief →</a>
+      </article>
+    </div>
+  </section>;
 }
 
 export function Auris({base}:{base:string}) {

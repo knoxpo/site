@@ -82,6 +82,7 @@ export function Portfolio({base}:{base:string}) {
       <p className="eyebrow">{project.domain}</p>
       <h3>{project.name}</h3>
       <p>{project.description}</p>
+      <p>{project.evidence}</p>
       <div>
         {index===0 && <a className="text-link" href={href(base,auris.path)}>Explore Auris research →</a>}
         <a className="text-link" href={project.url}>Visit {project.name} ↗</a>
