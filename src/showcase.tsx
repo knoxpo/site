@@ -96,7 +96,7 @@ function Release() {
         <Button variant="outline" onClick={()=>setRun({fail:true,step:0})}>Fail a test</Button>
       </div>
     </div>
-    <div className="console" ref={log}>
+    <div className="release-log" ref={log}>
       <div><GitBranch size={18}/> knoxpo/site <span>main</span></div>
       {steps.map((name,i)=>{
         const [Icon,label] = !run ? [Circle,'Ready'] : i<run.step ? [Check,'Passed'] :

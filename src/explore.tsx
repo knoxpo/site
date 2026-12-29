@@ -1,3 +1,5 @@
+import { Paths } from './paths';
+import { Button } from './components/ui/button';
 import { useState } from 'react';
 import { Study } from './assembly';
 import { auris, href } from './routes';
@@ -28,13 +30,13 @@ export function Explorer({ kind, base }: { kind: keyof typeof topics; base: stri
   return <div className={'explorer ' + kind}>
     <Study kind={kind} step={index}/>
     <div className="picker" role="group" aria-label={'Explore ' + kind}>
-      {topics[kind].map(([label],i) => <button type="button" key={label} aria-pressed={i===index}
-        onClick={() => select(i)}>{label}</button>)}
+      {topics[kind].map(([label],i) => <Button variant="ghost" type="button" key={label} aria-pressed={i===index}
+        onClick={() => select(i)}>{label}</Button>)}
     </div>
-    <div className="explanation" aria-live="polite">
+    <div className="explanation" aria-live="polite"><div key={index}>
       <p>{detail}</p>
       <a className="text-link" href={href(base,url)}>{action} <span aria-hidden="true">{url.startsWith('/')?'→':'↗'}</span></a>
-    </div>
+    </div></div>
   </div>;
 }
 
@@ -66,16 +68,16 @@ export function Guide({ id, base }: { id: keyof typeof guides; base: string }) {
   const [,title,detail,url] = guides[id][index];
   const kind = ['research','engineering','ventures'][index];
   return <div className="explorer guide">
-    <Study kind={kind} step={index}/>
+    <Paths kind={id} active={index} select={select} labels={guides[id].map(([label])=>label)}/>
     <div className="picker" role="group" aria-label="Explore topics">
-      {guides[id].map(([label],i)=><button key={label} type="button" aria-pressed={i===index}
-        onClick={()=>select(i)}>{label}</button>)}
+      {guides[id].map(([label],i)=><Button variant="ghost" key={label} type="button" aria-pressed={i===index}
+        onClick={()=>select(i)}>{label}</Button>)}
     </div>
-    <div className="explanation" aria-live="polite">
+    <div className="explanation" aria-live="polite"><div key={index}>
       <h2>{title}</h2><p>{detail}</p>
       <a className="text-link" href={href(base,url)}>
         {id==='about' ? 'Explore '+kind : id==='open-source' ? 'Open project' : 'Get in touch'} <span aria-hidden="true">↗</span>
       </a>
-    </div>
+    </div></div>
   </div>;
 }

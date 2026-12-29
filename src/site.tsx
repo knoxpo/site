@@ -1,8 +1,10 @@
+import { Button } from './components/ui/button';
+import { Paths } from './paths';
 import { Showcase } from './showcase';
 import { Auris, RequestLab, TradeLab } from './labs';
 import { Search, Brief, Reading } from './discovery';
 import { Explorer, Guide } from './explore';
-import { Assembly, Opening, Study } from './assembly';
+import { Assembly, InsideMark, Opening } from './assembly';
 import { signal } from '@joinbud/delta';
 import { useDeltaValue } from '@joinbud/delta-react';
 import { marked } from 'marked';
@@ -219,8 +221,9 @@ function Callout({ base, title, to, label }: { base: string; title: string; to: 
   );
 }
 
-function Intro({ page, base }: { page: Page; base: string }) {
+function Intro({ page, base,topic,choose }: { page: Page; base: string; topic:number; choose:(index:number)=>void }) {
   const article = page.id === 'embedded-validation' ? publications[0] : page.id === 'one-knoxpo' ? launchArticle : null;
+  const count = publications.filter(item=>!topic || item.category===topicNames[topic]).length;
   const Link = createLinks(base);
   return (
     <section className="frame intro">
@@ -241,8 +244,14 @@ function Intro({ page, base }: { page: Page; base: string }) {
       {(page.id === 'about' || page.id === 'careers' || page.id === 'partnerships' || page.id === 'open-source') &&
         <Guide id={page.id} base={base}/>}
       {page.id === 'contact' && <Brief/>}
-      {page.id === 'insights' && <Assembly/>}
-      {page.id === 'publications' && <Study kind="research"/>}
+      {page.id === 'insights' && <InsideMark/>}
+      {page.id === 'publications' && <div className="explorer">
+        <Paths kind="publications" active={topic} select={choose} labels={[...topicNames]}/>
+        <div className="picker" role="group" aria-label="Publication topics">
+          {topicNames.map((name,i)=><Button key={name} variant="ghost" aria-pressed={i===topic} onClick={()=>choose(i)}>{name}</Button>)}
+        </div>
+        <a className="text-link" href="#records">View {count} matching {count===1?'record':'records'} ↓</a>
+      </div>}
       {divisions.filter(item => item.path === page.path).map(item => <Explorer key={item.icon} base={base} kind={item.icon} />)}
     </section>
   );
@@ -261,18 +270,11 @@ function Item({ title, tag, description, children, id }: { title: string; tag?: 
   );
 }
 
-function PublicationList({ base }: { base: string }) {
-  const [topic] = useState(() => signal<(typeof topicNames)[number]>('All'));
-  const [ready, setReady] = useState(false);
-  const selected = useDeltaValue(topic);
+function PublicationList({ base,topic }: { base: string; topic:number }) {
+  const selected = topicNames[topic];
   const Link = createLinks(base);
-  useEffect(() => setReady(true), []);
-
   return (
-    <Rows title="Browse publications">
-      {ready && <div className="filters" role="group" aria-label="Filter publication topics">
-        {topicNames.map((name) => <button type="button" key={name} aria-pressed={selected === name} onClick={() => topic.set(name)}>{name}</button>)}
-      </div>}
+    <Rows title="Browse publications" id="records">
       {publications.filter((item) => selected === 'All' || selected === item.category).map((item) => (
         <Item key={item.path} tag={item.type + ' / ' + item.category} title={item.title} description={item.description}>
           <Link className="text-link" to={item.path}>Read {item.type.toLowerCase()} <Arrow external={item.path.startsWith('https:')} /></Link>
@@ -300,18 +302,18 @@ function ContactAddress({ email, subject }: {email:string; subject:string}) {
   }, [message]);
   return <div className="actions">
     <a className="text-link" href={'mailto:' + email + '?subject=' + encodeURIComponent(subject)}>{email} <Arrow external /></a>
-    <button type="button" className="copy" aria-live="polite" onClick={async () => {
+    <Button variant="outline" className="copy" aria-live="polite" onClick={async () => {
       try {
         await navigator.clipboard.writeText(email);
         show('Copied');
       } catch {
         show('Select the address to copy');
       }
-    }}>{message}</button>
+    }}>{message}</Button>
   </div>;
 }
 
-function SectionContent({ page, base }: { page: Page; base: string }) {
+function SectionContent({ page, base,topic }: { page: Page; base: string; topic:number }) {
   const Link = createLinks(base);
   switch (page.id) {
     case 'auris':
@@ -351,7 +353,7 @@ function SectionContent({ page, base }: { page: Page; base: string }) {
       </Rows>
       <Callout base={base} title="Work with our ventures team." to="/partnerships/" label="Explore partnerships" /></>;
     case 'publications':
-      return <PublicationList base={base} />;
+      return <PublicationList base={base} topic={topic} />;
     case 'open-source':
       return <Rows title="Projects and repositories">
         {projects.map((project) => <Item key={project.name} title={project.name} tag="By Knoxpo Research" description={project.description}>
@@ -420,14 +422,15 @@ function SectionContent({ page, base }: { page: Page; base: string }) {
       return <Article base={base} page={page} />;
     case 'privacy-policy':
     case 'terms-and-conditions':
-      return <div className="frame article-wrap"><article className="prose"
-        dangerouslySetInnerHTML={{ __html: page.id === 'privacy-policy' ? privacy : terms }} /></div>;
+      return <Reading html={page.id === 'privacy-policy' ? privacy : terms}/>;
     case 'home':
       return null;
   }
 }
 
 export function Site({ base, page }: SiteProps) {
+  const [filter] = useState(()=>signal(0));
+  const topic = useDeltaValue(filter);
   const Link = createLinks(base);
   return (
     <>
@@ -435,8 +438,8 @@ export function Site({ base, page }: SiteProps) {
       <Navigation base={base} page={page} />
       <main id="main">
         {page?.path === homePath ? <Home base={base} /> : page ? <>
-          {page.id !== 'auris' && <Intro base={base} page={page} />}
-          <SectionContent base={base} page={page} />
+          {page.id !== 'auris' && <Intro base={base} page={page} topic={topic} choose={index=>filter.set(index)} />}
+          <SectionContent base={base} page={page} topic={topic} />
         </> : (
           <section className="frame intro">
             <h1>Page unavailable.</h1>

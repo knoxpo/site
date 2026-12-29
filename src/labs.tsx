@@ -1,3 +1,4 @@
+import { Button } from './components/ui/button';
 import { useState } from 'react';
 import { Processor } from './processor';
 import { href } from './routes';
@@ -19,7 +20,7 @@ export function RequestLab() {
       {Array.from({length:calls},(_,i)=><div key={i}><i style={{left:(parallel?0:i)*10+'%'}}/></div>)}
     </div>
     <label>API requests <output>{calls}</output><input type="range" min="2" max="10" value={calls} onChange={e=>change(e.target.valueAsNumber)}/></label>
-    <div className="switch">{['One at a time','In parallel'].map((name,i)=><button key={name} aria-pressed={parallel===Boolean(i)} onClick={()=>toggle(Boolean(i))}>{name}</button>)}</div>
+    <div className="switch">{['One at a time','In parallel'].map((name,i)=><Button variant="ghost" key={name} aria-pressed={parallel===Boolean(i)} onClick={()=>toggle(Boolean(i))}>{name}</Button>)}</div>
     <p aria-live="polite">{parallel ? 'The requests start together. This saves '+(calls-1)*120+' ms in this model.' : 'Each request waits for the previous response. The delays add up.'}</p>
   </Lab>;
 }
@@ -65,7 +66,7 @@ export function Auris({base}:{base:string}) {
       </div>
       <div className="device" data-expanded={expanded}>
         <Processor/>
-        <button className="device-toggle" onClick={()=>expand(!expanded)}>{expanded?'Assemble layers':'Separate layers'}</button>
+        <Button variant="ghost" className="device-toggle" onClick={()=>expand(!expanded)}>{expanded?'Assemble layers':'Separate layers'}</Button>
       </div>
     </section>
     <div id="recovery">
@@ -73,11 +74,11 @@ export function Auris({base}:{base:string}) {
         <div className="readout">Firmware update <strong>{result?'Restarted':stages[phase]}</strong></div>
         <div className="slots">{['Previous image','New image'].map((label,i)=><div key={label}>
           <b>{label}</b>
-          <div className="blocks" aria-hidden="true">{Array.from({length:32},(_,n)=><i key={n} className={i===0 || phase>0 || n<15?'written':''}/>)}</div>
+          <div key={phase} className="blocks" aria-hidden="true">{Array.from({length:32},(_,n)=><i key={n} className={i===0 || phase>0 || n<15?'written':''}/>)}</div>
           <span>{i===0 ? phase===3?'Backup':'Confirmed' : phase===0?'Partial':phase===3?'Confirmed':phase===1?'Pending':'Trial'}</span>
         </div>)}</div>
-        <div className="switch">{stages.map((stage,i)=><button key={stage} aria-pressed={phase===i} onClick={()=>{select(i);report('')}}>{stage}</button>)}</div>
-        <button className="button" onClick={()=>report(result?'':outcomes[phase])}>{result?'Reset example':'Interrupt power'}</button>
+        <div className="switch">{stages.map((stage,i)=><Button variant="ghost" key={stage} aria-pressed={phase===i} onClick={()=>{select(i);report('')}}>{stage}</Button>)}</div>
+        <Button className="button" onClick={()=>report(result?'':outcomes[phase])}>{result?'Reset example':'Interrupt power'}</Button>
         <p aria-live="polite">{result || 'Choose a stage to explore the restart behavior.'}</p>
       </Lab>
     </div>

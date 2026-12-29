@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { Slider } from './components/ui/slider';
 import type { CSSProperties, PointerEvent } from 'react';
 
 const range = (count: number) => Array.from({ length: count }, (_, i) => i);
@@ -17,6 +19,16 @@ function tilt(event: PointerEvent<SVGSVGElement>) {
   const box=canvas.getBoundingClientRect();
   canvas.style.setProperty('--turn', ((event.clientX-box.left)/box.width-.5)*22+'deg');
   canvas.style.setProperty('--tip', (.5-(event.clientY-box.top)/box.height)*16+'deg');
+}
+
+export function InsideMark() {
+  const [spacing,spread] = useState(20);
+  return <div className="inside-mark" style={{'--spread':spacing/100} as CSSProperties}>
+    <Assembly/>
+    <div className="scale"><span>Assembled</span><span>Exploded view</span></div>
+    <Slider thumbLabel="Separate the layers of the Knoxpo X" value={[spacing]}
+      onValueChange={value=>spread(Array.isArray(value)?value[0]:value)}/>
+  </div>;
 }
 
 export function Assembly() {
