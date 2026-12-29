@@ -39,8 +39,8 @@ The project uses shadcn/ui Base Nova components in `src/components/ui` with Base
 
 The icons in `src/motion-mark.tsx` share paths between static SVG and Lottie. The light SVG player loads on demand when a mark comes into view and motion is enabled.
 
-- Open any page in a fresh tab with motion enabled. The X and “Knowledge into power.” should appear once. A key press, tap or scroll dismisses the intro. Internal links, the logo, reloads and browser history should skip it. A direct section link or reduced motion also skips the intro for that visit.
-- The intro uses a per-tab session flag scoped to the site’s base path. If the browser blocks storage, navigation type and referrer still suppress replays on reloads, history and ordinary internal links.
+- Open any page in a fresh tab with motion enabled. The X and “Knowledge into power.” should appear on arrival and replay each time you refresh the homepage. A key press, tap or scroll dismisses it. Internal links, the logo, subpage reloads, browser history and direct section links should skip the intro. Reduced motion always skips it.
+- The intro uses a per-tab session flag scoped to the site’s base path. Homepage refreshes bypass that flag. If the browser blocks storage, navigation type and referrer still distinguish refreshes from history and ordinary internal links.
 - In the footer, verify that the CIN appears in muted 12px text below the copyright.
 - Check that division and project headers show only their own navigation. Confirm the Company menu remains on corporate pages, the footer lists projects as text, and external project links open in new tabs.
 - Expand individual Engineering solutions and services, then use each list’s Expand all and Collapse all controls. Search for a technology and an upcoming product and follow the results.

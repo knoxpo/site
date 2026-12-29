@@ -5,23 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Knoxpo</title>
   <script>
-    function firstArrival() {
+    function shouldPlayOpening() {
+      const base = '%BASE_URL%';
+      const navigation = performance.getEntriesByType('navigation')[0];
+      // A deliberate homepage refresh should replay the X, even in a returning tab.
+      if (navigation?.type === 'reload') {
+        return location.pathname === base || location.pathname === base + 'index.html';
+      }
+
       // Mark the first page even if reduced motion or a section link skips the intro.
-      const key = 'knoxpo:visited:%BASE_URL%';
+      const key = 'knoxpo:visited:' + base;
       try {
         if (sessionStorage.getItem(key)) return false;
         sessionStorage.setItem(key, '1');
       } catch {
         // Some browsers block storage. Navigation timing and referrer still work.
       }
-      const navigation = performance.getEntriesByType('navigation')[0];
       return (!navigation || navigation.type === 'navigate')
         && !location.hash
-        && !document.referrer.startsWith(location.origin + '%BASE_URL%');
+        && !document.referrer.startsWith(location.origin + base);
     }
 
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-    if (firstArrival() && motion.matches) {
+    if (shouldPlayOpening() && motion.matches) {
       const events = new AbortController();
       const options = { signal: events.signal };
       let fallback;
