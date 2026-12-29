@@ -95,7 +95,8 @@ export function UpcomingProducts({base}:{base:string}) {
         <a id={previousAnchors[product.id]} href={href(base,product.path)}>
           <div className="product-tile"><DeskObject product={product.id}/></div>
           <h3>{product.title}<ArrowRight size={17} aria-hidden/></h3>
-          <p>Early beta starting soon</p>
+          <p>{product.summary}</p>
+          <span className="upcoming-status">Early beta starting soon</span>
         </a>
       </li>)}
     </ul>

@@ -14,7 +14,8 @@ beforeAll(async () => {
   });
   try {
     const { documents } = await vite.ssrLoadModule('/src/render.tsx') as typeof import('../src/render');
-    files = await documents(await Bun.file('index.html').text(), base, origin);
+    const template = (await Bun.file('index.html').text()).replaceAll('%BASE_URL%', base);
+    files = await documents(template, base, origin);
   } finally {
     await vite.close();
   }
@@ -62,6 +63,17 @@ test('the homepage strip has one keyboard stop per project and a pause control',
   expect(main).not.toContain('tabindex="-1"');
   expect(copy.match(/tabindex="-1"/gi)).toHaveLength(urls.length);
   expect(strip).toContain('aria-label="Pause project scrolling"');
+});
+
+test('the site icon uses the opening X and resolves from nested pages', async () => {
+  const svg = await Bun.file('public/knoxpo-x.svg').text();
+  const openingPath = html('/').match(/class="opening"><svg[^>]*><path d="([^"]+)"/)?.[1];
+  expect(openingPath).toBeDefined();
+  expect(svg).toContain('d="' + openingPath + '"');
+  for (const name of ['knoxpo-x.svg','favicon.ico','knoxpo-touch.png']) {
+    expect(await Bun.file('public/'+name).exists()).toBe(true);
+    for (const {path} of pages) expect(html(path)).toContain('href="'+base+name);
+  }
 });
 
 test('each static page includes a heading, the company CIN and a single Contact link in the header', () => {
@@ -127,12 +139,13 @@ test('upcoming products link directly to their own Ventures previews', async () 
     expect(listings).toContain('id="'+anchor+'"');
   }
   expect(upcoming.map(p=>p.title)).toEqual(['Knoxpo Finopser','Knoxpo Planner','Knoxpo eContract','Knoxpo eSign']);
-  for (const { id, title, path } of upcoming) {
+  for (const { id, title, path, summary, description } of upcoming) {
     const listing = listings.split('id="'+id+'"')[1].split('</li>')[0];
     const url = base+path.slice(1);
     expect(listing).toContain('href="'+url+'"');
     expect(listing).toContain('Early beta starting soon');
     expect(listing).toContain(title);
+    expect(listing).toContain(summary);
     const preview = html(path);
     expect(preview).toContain('<h1>'+title+'</h1>');
     expect(preview).toContain('Early beta starting soon');
@@ -141,10 +154,29 @@ test('upcoming products link directly to their own Ventures previews', async () 
     expect(preview).toContain('<link rel="canonical" href="'+origin+url+'">');
     const data = JSON.parse(preview.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
     expect(data.image).toBe(origin+base+'art/share-'+id+'.jpg');
+    expect(data.description).toBe(description);
     expect(data.mainEntity).toBeUndefined();
     expect(files.get('sitemap.xml')).toContain('<loc>'+origin+url+'</loc>');
     expect(await Bun.file('public/art/share-'+id+'.jpg').exists()).toBe(true);
   }
+});
+
+test('each Ventures preview demonstrates its own workflow in the static page', () => {
+  const books = html('/ventures/finopser/');
+  for (const term of ['Monthly books','Payroll','Tax withheld','GST','In books','Paid']) {
+    expect(books).toContain(term);
+  }
+  const planner = html('/ventures/planner/');
+  for (const term of ['Sprint 3','To do','In progress','Done','assigned to']) {
+    expect(planner).toContain(term);
+  }
+  const builder = html('/ventures/econtract/');
+  expect(builder).toContain('Project scope');
+  expect(builder).toContain('Draft contract');
+  expect(builder).toContain('Include a clickable prototype');
+  const signing = html('/ventures/esign/');
+  expect(signing).toContain('Design handover');
+  expect(signing).toContain('Preview signature');
 });
 
 test('Contact offers an accessible topic picker and Auris opens with the scheduler', () => {

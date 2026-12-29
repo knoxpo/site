@@ -46,50 +46,9 @@
 .preview-links .project-mark {--mark:28px}
 .preview-links .product-tile svg {width:66px;flex:none}
 .preview-links a:hover .upcoming-object {translate:0 -3px}
-.expense-report,.plan-example {padding:clamp(18px,5.2cqi,34px);font-size:15px}
-.example-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;min-height:40px}
-.example-head h2 {font-size:clamp(21px,4.2cqi,25px);line-height:1.2;letter-spacing:-.04em}
-.expense-months {display:flex;gap:2px;padding:3px;border-radius:10px;background:#f1f3f2}
-.expense-months button {min-height:36px;padding:5px 14px;color:#4c5251;border-radius:7px;font-weight:550;font-size:14px}
-.expense-months button[aria-pressed=true] {background:#fff;color:var(--shade);box-shadow:0 1px 4px #1516191c}
-.expense-months button:is(:hover,:focus-visible) {color:var(--shade)}
-.expense-body {margin-top:28px;font-variant-numeric:tabular-nums}
-.expense-body p {color:var(--color-graphite);font-size:14px}
-.expense-body strong {display:block;font:550 36px/1.1 var(--font-display);letter-spacing:-.04em;margin-block:6px 18px}
-.expense-bar {display:flex;gap:3px;height:16px;overflow:hidden;border-radius:6px;margin-bottom:16px}
-.expense-body dl>div {display:flex;justify-content:space-between;align-items:center;padding-block:12px;gap:8px}
-.expense-body dl>div+div {border-top:1px solid #ecece8}
-.expense-body dt {display:flex;align-items:center;gap:10px}
-.expense-body dt::before {content:'';height:11px;width:11px;border-radius:3px}
-.expense-body dd {font-weight:550}
-.expense-bar span:first-child,.expense-body dl>div:first-child dt::before {background:var(--shade)}
-.expense-bar span:nth-child(2),.expense-body dl>div:nth-child(2) dt::before {background:var(--accent)}
-.expense-bar span:last-child,.expense-body dl>div:last-child dt::before {background:var(--light)}
-.plan-example .example-head span {font-size:14px;color:var(--shade);font-variant-numeric:tabular-nums;font-weight:550}
-.plan-progress {background:#f3ede9;height:8px;border-radius:8px;margin:20px 0;overflow:hidden}
-.plan-progress span {display:block;height:100%;border-radius:inherit;background:var(--accent)}
-.plan-example li+li {border-top:1px solid #ecece8}
-.plan-example button {display:flex;width:100%;align-items:center;gap:12px;text-align:left;min-height:61px;padding-block:10px}
-.plan-example button svg {flex:none;color:#757572}
-.plan-example [aria-pressed=true] svg {color:var(--shade);fill:#fff2e8}
-.plan-example [aria-pressed=true] span:first-of-type {text-decoration:line-through;color:var(--color-graphite)}
-.plan-example button:hover span:first-of-type {color:var(--shade)}
-.plan-owner {margin-left:auto;display:flex;align-items:center;gap:10px;min-width:79px;color:var(--color-graphite);font-size:14px}
-.plan-owner i {font-style:normal;font-weight:600;font-size:13px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffede1;color:#973a00}
-.plan-example li:nth-child(2) i {background:#e0f3ed;color:#165446}
-.plan-example li:nth-child(3) i {background:#ede7fb;color:#5c367c}
-.plan-example li:nth-child(4) i {background:#e2f0ff;color:#20548b}
+.preview-hint {border-left:2px solid var(--accent);padding-left:12px;margin-top:22px;font-size:14px;line-height:1.55;color:var(--shade);max-width:42ch}
 @container (width < 440px) {
   .preview-bar>span:nth-child(2) {display:none}
-  .example-head {align-items:start;flex-direction:column}
-  .expense-months {width:100%}
-  .expense-months button {flex:1;min-height:40px}
-  .expense-body {margin-top:16px}
-  .expense-body strong {font-size:30px}
-  .expense-report,.plan-example {font-size:14px}
-  .plan-owner i {display:none}
-  .plan-owner {min-width:36px;font-size:13px;justify-content:end}
-  .plan-example button {gap:8px}
 }
 @media (max-width:1080px){
   .preview-links>div {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -108,7 +67,6 @@
   .preview-links a {padding-block:12px}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .expense-bar span,.plan-progress span {transition:width .4s cubic-bezier(.2,.7,.2,1)}
   .preview-copy {animation:home-enter .4s both}
   .preview-window {animation:preview-in .55s .08s cubic-bezier(.2,.7,.2,1) both}
   @keyframes preview-in {from {opacity:0;transform:translateY(12px)}}

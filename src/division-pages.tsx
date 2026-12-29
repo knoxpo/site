@@ -26,7 +26,7 @@ const heroes = {
   ventures: {
     name: 'Knoxpo Ventures',
     heading: 'Products for the way businesses work',
-    lead: 'Bidancer helps buyers and suppliers find each other and compare offers. Explore our upcoming products for managing finances, planning projects, reviewing contracts and signing documents.',
+    lead: 'Bidancer helps buyers and suppliers find each other and compare offers. Preview four upcoming tools for keeping the books, managing team projects, creating contracts and signing documents online.',
     primary: ['Meet Bidancer',bidancer.path],
     secondary: ['Upcoming products','#upcoming'],
   },

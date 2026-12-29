@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { CalendarDays, EyeOff, FileClock, GitCompareArrows, PanelsTopLeft, PenLine } from 'lucide-react';
+import { useId, useState } from 'react';
+import { CalendarDays, EyeOff, PenLine } from 'lucide-react';
 import { Button } from './components/ui/button';
 
 function DocumentHeading({ title }: { title: string }) {
@@ -19,36 +19,34 @@ function DocumentHeading({ title }: { title: string }) {
 }
 
 export function EContractPreview() {
-  const [compare, setCompare] = useState(true);
+  const scope = useId();
+  const [pages, setPages] = useState(3);
+  const [includePrototype, setIncludePrototype] = useState(true);
+  const day = (pages === 3 ? 12 : 19) + (includePrototype ? 2 : 0);
 
-  function edit(before: string, after: string) {
-    return compare ? <span className="doc-change">
-      <del><span className="sr-only">Removed </span>{before}</del>{' '}
-      <ins><span className="sr-only">Added </span>{after}</ins>
-    </span> : <span className="doc-change">{before}</span>;
-  }
-
-  return <div className="doc-preview">
-    <DocumentHeading title="Project proposal"/>
-    <div className="doc-edits" role="status" aria-atomic="true">
-      <span className="sr-only">{compare ? 'Proposed changes' : 'Original proposal'}</span>
-      <dl>
-        <div>
-          <dt><PanelsTopLeft size={17} aria-hidden/>Scope</dt>
-          <dd>Design {edit('3', '5')} page layouts for desktop and mobile.</dd>
-        </div>
-        <div>
-          <dt><CalendarDays size={17} aria-hidden/>Delivery</dt>
-          <dd>Send the final designs to the team by {edit('12 May', '19 May')}.</dd>
-        </div>
-      </dl>
-    </div>
-    <div className="doc-actions">
-      <span>{compare ? '2 changes' : 'Original draft'}</span>
-      <Button size="lg" onClick={() => setCompare(!compare)}>
-        {compare ? <><FileClock data-icon="inline-start" aria-hidden/>Show original</>
-          : <><GitCompareArrows data-icon="inline-start" aria-hidden/>Compare edits</>}
-      </Button>
+  return <div className="doc-preview doc-builder">
+    <fieldset>
+      <legend>Project scope</legend>
+      <div className="doc-options">
+        {[3, 5].map(count => <label key={count}>
+          <input type="radio" name={scope} value={count} checked={pages === count}
+            onChange={() => setPages(count)}/>
+          {count} pages
+        </label>)}
+      </div>
+      <label className="doc-prototype">
+        <input type="checkbox" checked={includePrototype}
+          onChange={event => setIncludePrototype(event.target.checked)}/>
+        Include a clickable prototype
+      </label>
+    </fieldset>
+    <div className="doc-draft" role="status" aria-atomic="true">
+      <DocumentHeading title="Draft contract"/>
+      <p>The designer will deliver <strong>{pages} page layouts</strong> for desktop and mobile
+        {includePrototype && <>, plus <strong>a clickable prototype</strong></>}.</p>
+      <div className="doc-date">
+        <CalendarDays size={18} aria-hidden/>Delivery by <strong key={day}>{day} May</strong>
+      </div>
     </div>
   </div>;
 }
@@ -67,8 +65,9 @@ function Signature() {
 
 export function ESignPreview() {
   const [visible, setVisible] = useState(false);
-  return <div className="doc-preview">
+  return <div className="doc-preview doc-handover">
     <DocumentHeading title="Design handover"/>
+    <p>This handover covers five page layouts and a clickable prototype.</p>
     <div className="doc-signer">
       <span aria-hidden>SP</span>
       <div><strong>Sam Patel</strong><span>Sample signer</span></div>
@@ -76,6 +75,7 @@ export function ESignPreview() {
     </div>
     <div className="doc-field" role="status" aria-atomic="true">
       <span>{visible ? 'Signature preview' : 'Signature field'}</span>
+      <span className="sr-only">{visible ? 'Showing' : 'Awaiting'} the sample signature for Sam Patel.</span>
       {visible && <Signature/>}
       <span className="doc-line" aria-hidden/>
     </div>

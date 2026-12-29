@@ -6,7 +6,7 @@
   font: 400 14px/1.5 var(--font-sans);
   padding: 0 var(--doc-pad);
 }
-.doc-heading, .doc-actions, .doc-signer, .doc-edits dt {
+.doc-heading, .doc-actions, .doc-signer, .doc-date {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -16,21 +16,38 @@
 .doc-heading h2 {font: 570 clamp(18px, 4.4cqi, 22px)/1.25 var(--font-display); letter-spacing: -.035em}
 .doc-heading span, .doc-actions>span, .doc-signer div span {color: #606478}
 .doc-heading span {display: block; margin-top: 3px}
-.doc-edits dl {display: grid; gap: 22px; padding-block: 25px}
-.doc-edits dt {gap: 7px; font-weight: 550; color: var(--shade)}
-.doc-edits dd {margin-top: 5px; font-size: clamp(14px, 3.4cqi, 16px); line-height: 1.9; text-wrap: pretty}
-.doc-change {white-space: nowrap}
-.doc-edits :is(del, ins) {
-  display: inline-block;
-  border-radius: 4px;
-  padding-inline: .38em;
-  font-weight: 520;
-  line-height: 1.6;
+.doc-builder {padding-block: 18px 25px}
+.doc-builder fieldset {display: grid; gap: 8px; min-width: 0; margin-bottom: 15px}
+.doc-builder legend {font-weight: 550; margin-bottom: 8px}
+.doc-builder label {display: flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer}
+.doc-options {display: flex; gap: 10px}
+.doc-options label {
+  flex: 1;
+  justify-content: center;
+  border: 1px solid #ced0dd;
+  border-radius: 10px;
+  font-weight: 500;
 }
-.doc-edits del {color: #983747; background: #ffebee; text-decoration-thickness: 1.5px}
-.doc-edits ins {color: #14624a; background: #ddf7eb; text-underline-offset: .15em}
+.doc-options label:is(:hover,:has(:checked)) {border-color: var(--accent); background: var(--doc-tint)}
+.doc-options label:has(:checked) {border-color: var(--shade); color: var(--shade)}
+.doc-builder input {width: 17px; height: 17px; accent-color: var(--shade); cursor: pointer}
+.doc-builder input:focus-visible {outline: 2px solid var(--shade); outline-offset: 3px}
+.doc-prototype {width: fit-content}
+.doc-draft {
+  padding: clamp(15px, 4cqi, 24px);
+  border: 1px solid color-mix(in srgb, var(--light) 55%, white);
+  border-radius: 12px;
+  background: linear-gradient(130deg, var(--doc-tint), #fafafe);
+}
+.doc-draft .doc-heading {padding: 0; border-bottom: none}
+.doc-draft p {min-height: 2lh; margin: 16px 0; font-size: clamp(14px, 3cqi, 16px); line-height: 1.6}
+.doc-draft strong {color: var(--shade); font-weight: 600}
+.doc-date {gap: 6px; padding-top: 14px; border-top: 1px solid #dcddef}
+.doc-date svg {margin-right: 2px; color: var(--shade)}
+.doc-handover .doc-heading {border-bottom: none; padding-block: 19px 12px}
+.doc-handover>p {padding-bottom: 14px; border-bottom: 1px solid var(--doc-line); text-wrap: pretty}
 .doc-actions {
-  padding-block: 18px;
+  padding-block: 14px;
   justify-content: space-between;
   border-top: 1px solid var(--doc-line);
   gap: 8px;
@@ -45,7 +62,7 @@
 }
 .doc-actions button:hover {background: color-mix(in srgb, var(--shade) 85%, black)}
 .doc-actions button:focus-visible {outline: 2px solid var(--shade); outline-offset: 3px}
-.doc-signer {padding-block: 17px}
+.doc-signer {padding-block: 14px}
 .doc-signer>span {
   background: var(--doc-tint);
   border-radius: 50%;
@@ -62,8 +79,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  height: 124px;
-  margin-bottom: 20px;
+  height: 116px;
+  margin-bottom: 14px;
   border: 1px dashed var(--accent);
   border-radius: 10px;
   color: var(--shade);
@@ -82,14 +99,16 @@
     linear-gradient(-45deg, transparent 43%, var(--accent) 44% 56%, transparent 57%);
 }
 .doc-field .doc-signature {width: min(74%, 208px); margin-top: 16px}
-@container (width < 490px) {
-  .doc-edits dd {min-height: 2lh}
+@container (width < 435px) {
+  .doc-draft p {min-height: 3lh}
+}
+@container (width < 325px) {
+  .doc-draft p {min-height: 4lh}
 }
 @container (width < 400px) {
   .doc-heading {padding-block: 18px}
   .doc-heading svg {width: 40px; height: auto}
   .doc-signer {gap: 8px}
-  .doc-edits :is(del, ins) {padding-inline: .28em}
   .doc-actions button {padding-inline: 10px}
 }
 @container (width < 310px) {
@@ -97,7 +116,7 @@
   .doc-actions button {width: 100%}
 }
 @media (prefers-reduced-motion: no-preference) {
-  .doc-edits :is(del, ins) {animation: doc-highlight .3s ease-out}
+  .doc-date strong {animation: doc-highlight .3s ease-out}
   @keyframes doc-highlight {from {transform: translateY(3px); opacity: .5}}
   .doc-field .doc-signature path {stroke-dasharray: 1; animation: doc-write .35s ease-in-out both}
   .doc-field .doc-signature path:nth-child(2) {animation-delay: .34s; animation-duration: .06s}

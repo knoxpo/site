@@ -10,7 +10,7 @@ const guides = {
   about: [
     ['Research', 'What can we demonstrate?', 'We publish technical decisions and test records so developers can examine how a result was obtained.', '/research/'],
     ['Engineering', 'What does the client need?', 'We select an approach around the systems a team already uses, the work it needs to support and the constraints on delivery.', '/engineering/'],
-    ['Ventures', 'Who faces the same problem?', 'Bidancer gives companies a place to describe a purchase, find suppliers and respond to enquiries.', '/ventures/'],
+    ['Ventures', 'Who faces the same problem?', 'Bidancer connects buyers and suppliers. We’re also building tools to help teams keep their books, plan sprints, draft contracts and collect signatures.', '/ventures/'],
   ],
   partnerships: [
     ['Research lab', 'Propose a shared experiment.', 'Include your research question, the equipment or data available and how you would like to share the results.', '/contact/#research'],

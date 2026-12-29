@@ -8,6 +8,8 @@ import './verticals.css';
 import './engineering.css';
 import './upcoming.css';
 import './product-preview.css';
+import './finopser-preview.css';
+import './planner-preview.css';
 import './document-previews.css';
 import './division-art.css';
 import './careers.css';

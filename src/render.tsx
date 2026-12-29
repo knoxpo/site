@@ -35,8 +35,7 @@ function projectMetadata(project: Project | Upcoming, root: string, image: strin
 }
 
 function metadata(page: Page | undefined, base: string, origin: string) {
-  const icon = '<link rel="icon" href="' + escapeHtml(href(base, '/favicon.ico')) + '">';
-  if (!page) return '<title>Page unavailable | Knoxpo</title><meta name="robots" content="noindex">' + icon;
+  if (!page) return '<title>Page unavailable | Knoxpo</title><meta name="robots" content="noindex">';
   const project = 'division' in page ? page : undefined;
   const brand = project ? 'Knoxpo ' + project.label : 'Knoxpo';
   const title = escapeHtml(page.title.startsWith('Knoxpo ') ? page.title : page.title + ' | ' + brand);
@@ -46,7 +45,6 @@ function metadata(page: Page | undefined, base: string, origin: string) {
   const alt = project ? project.title + ' from ' + brand : 'Intersecting graphite planes with an orange seam';
   return [
     '<title>' + title + '</title>',
-    icon,
     '<meta name="description" content="' + description + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<meta property="og:site_name" content="Knoxpo">',

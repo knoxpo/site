@@ -1,0 +1,49 @@
+.books {
+  padding:clamp(14px,5cqi,32px);font-size:15px;
+  font-variant-numeric:tabular-nums;
+  --muted:#575f5d;--review:#854201;
+}
+.books-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.books-heading h2 {font-size:clamp(21px,4.2cqi,25px);line-height:1.2;letter-spacing:-.04em}
+.books-months {display:flex;gap:2px;padding:3px;border-radius:10px;background:#f1f3f2}
+.books-months button {min-height:36px;padding:5px 14px;color:var(--muted);border-radius:7px;font-weight:550;font-size:14px}
+.books-months button[aria-pressed=true] {background:#fff;color:var(--shade);box-shadow:0 1px 4px #1516191c}
+.books-months button:is(:hover,:focus-visible) {color:var(--shade)}
+.books-summary {margin-block:22px 18px}
+.books-summary p {color:var(--muted);font-size:14px}
+.books-summary strong {display:block;font:550 clamp(28px,6cqi,36px)/1.1 var(--font-display);letter-spacing:-.04em;margin-block:5px 16px}
+.books-bar {display:flex;gap:3px;height:13px;overflow:hidden;border-radius:4px}
+.books table {width:100%;text-align:right}
+.books th:first-child {text-align:left}
+.books thead th {color:var(--muted);font-weight:450;font-size:13px;padding-bottom:6px}
+.books tbody tr {border-top:1px solid #e6ebe8}
+.books tbody th {font-weight:450;padding-block:11px}
+.books tbody th span {display:flex;align-items:center;gap:10px}
+.books tbody th span::before {content:'';height:10px;width:10px;border-radius:3px}
+.books-bar span:first-child,.books tr:first-child th span::before {background:var(--shade)}
+.books-bar span:nth-child(2),.books tr:nth-child(2) th span::before {background:var(--accent)}
+.books-bar span:last-child,.books tr:last-child th span::before {background:var(--light)}
+.books td {width:26%;font-weight:550}
+.books [data-match=false] {color:var(--review)}
+.books-check {
+  display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 14px;
+  font-size:14px;color:var(--shade);background:#e7f7f0;border-radius:10px;
+}
+.books-check[data-match=false] {background:#fff4e3}
+.books-check svg {flex:none}
+.books-check b {display:block;font-weight:600}
+@container (width < 440px) {
+  .books {font-size:14px}
+  .books-months {width:100%}
+  .books-months button {flex:1;min-height:40px}
+  .books-summary {margin-top:16px}
+  .books tbody th span {gap:6px}
+}
+@container (width < 335px) {
+  .books, .books-check {font-size:13px}
+  .books-check {padding:10px;gap:7px}
+  .books tbody th span::before {width:7px;height:7px;border-radius:2px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .books-bar span {transition:flex-grow .35s ease}
+}

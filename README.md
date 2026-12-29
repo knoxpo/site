@@ -16,7 +16,7 @@ Edit the homepage in `src/home.tsx`, the three division homepages in `src/divisi
 
 Project names, parent divisions, URLs and summaries live in `src/projects.ts`. Each entry is a static route with its own description, breadcrumb data and preview card. The page copy and documentation links live in `src/project-pages.tsx`. [Project marks](docs/project-marks.md) lists the original brand assets and their sources.
 
-The Engineering catalogue in `src/engineering-catalog.ts` supplies both the Engineering page and site search. The four upcoming products in `src/projects.ts` have internal Ventures pages. Their illustrations in `src/upcoming.tsx` and sample interfaces in `src/product-preview.tsx` and `src/document-previews.tsx` are concepts for the site. They use fictional data and run entirely in the browser.
+The Engineering catalogue in `src/engineering-catalog.ts` supplies both the Engineering page and site search. The four upcoming products in `src/projects.ts` have internal Ventures pages. The artwork in `src/upcoming.tsx` and sample interfaces in `src/finopser-preview.tsx`, `src/planner-preview.tsx` and `src/document-previews.tsx` are illustrative concepts. They use fictional data and run entirely in the browser.
 
 ## GitHub Pages
 
@@ -25,6 +25,7 @@ The Website workflow validates and builds pull requests. It deploys pushes to `m
 ## Assets and dependencies
 
 - `public/knoxpo.png` is the original light-background wordmark from the previous corporate website.
+- The tab icon in `public/knoxpo-x.svg` uses the same X as the opening animation. The ICO fallback contains 16, 32, 48 and 64px versions. The 180px touch icon has a solid white background for the device’s icon mask.
 - The 1200 × 630 previews in `public/art/share-*.jpg` use the actual project page artwork. To refresh them, run `node scripts/project-cards.mjs http://localhost:4173/` against a running production preview, including the trailing slash and any base path. This optional command uses Node 24, Chrome and `playwright-core`. Set `PLAYWRIGHT_PATH` to its absolute module entry point if installed elsewhere. Rebuild to include the updated previews.
 - `public/art/planes-*.webp` are responsive exports of an original ImageGen illustration. The built-in ImageGen [prompt](#hero-artwork-prompt) is recorded below.
 - The Delta packages in `vendor/` are unchanged packages built from [JoinBud commit 5927b07](https://github.com/knoxpo/joinbud/tree/5927b070a5221adf0197d61ec6850ac5672b836e). They include their upstream licenses. Use the registry packages when both start publishing compatible versions.
@@ -44,7 +45,7 @@ The icons in `src/motion-mark.tsx` share paths between static SVG and Lottie. Th
 - In the footer, verify that the CIN appears in muted 12px text below the copyright.
 - Check that division and project headers show only their own navigation. Confirm the Company menu remains on corporate pages, the footer lists projects as text, and external project links open in new tabs.
 - Expand individual Engineering solutions and services, then use each list’s Expand all and Collapse all controls. Search for a technology and an upcoming product and follow the results.
-- Open each upcoming product on Ventures. Change the month in Finopser, check off a task in Planner, compare the two proposal versions in eContract and toggle the sample signature in eSign.
+- In Finopser, switch from March to January and verify that all three payments match. In Planner, move a task to Done and reset the sprint. In eContract, change the number of pages and toggle the prototype to update the draft and delivery date. In eSign, show and hide the sample signature.
 - On a phone, scroll down and open the menu. Check for one Contact action and one arrow per division. Close the menu and verify that the page keeps its position. Repeat in landscape and check that the last link is reachable.
 - On a phone, pause and resume the homepage project strip. Verify all four links are reachable by touch and keyboard. With reduced motion, all four should appear in a static grid.
 - Switch through the edge-to-edge homepage division tabs and the Bidancer sample conversation using touch and the keyboard. The content below each panel should stay still, and only the selected panel should accept focus.

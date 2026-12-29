@@ -37,14 +37,18 @@ export const researchProjects = [auris, joinbud, unified] as const;
 // These are Knoxpo preview pages. The products have no public app URLs yet.
 const preview = { label:'Ventures', division:'ventures', preview:true } as const;
 export const upcoming = [
-  { ...preview, id:'finopser', title:'Knoxpo Finopser', path:'/ventures/finopser/', domain:'Financial operations',
-    description:'Explore a sample monthly spending report in this preview of Knoxpo Finopser. Early beta starting soon.' },
-  { ...preview, id:'planner', title:'Knoxpo Planner', path:'/ventures/planner/', domain:'Project planning',
-    description:'Preview a project plan with tasks, owners and progress in Knoxpo Planner. Early beta starting soon.' },
-  { ...preview, id:'econtract', title:'Knoxpo eContract', path:'/ventures/econtract/', domain:'Digital contracts',
-    description:'Compare two versions of a sample proposal in this preview of Knoxpo eContract. Early beta starting soon.' },
+  { ...preview, id:'finopser', title:'Knoxpo Finopser', path:'/ventures/finopser/', domain:'Bookkeeping and tax',
+    summary:'Keep your books, manage payroll and check GST payments.',
+    description:'Knoxpo Finopser brings bookkeeping, payroll, GST and tax payment checks together for compliance reviews. Early beta starting soon.' },
+  { ...preview, id:'planner', title:'Knoxpo Planner', path:'/ventures/planner/', domain:'Project management',
+    summary:'Plan sprints, assign tasks and track work on a Kanban board.',
+    description:'Manage projects and teams with Knoxpo Planner. Organize sprints, assign tasks and track progress on a Kanban board. Early beta starting soon.' },
+  { ...preview, id:'econtract', title:'Knoxpo eContract', path:'/ventures/econtract/', domain:'Contract creation',
+    summary:'Create a contract with your own scope, terms and deadlines.',
+    description:'Create a contract in Knoxpo eContract. Define the scope, add terms and review the draft before sharing it. Early beta starting soon.' },
   { ...preview, id:'esign', title:'Knoxpo eSign', path:'/ventures/esign/', domain:'Electronic signatures',
-    description:'See a sample document before and after a signature in this preview of Knoxpo eSign. Early beta starting soon.' },
+    summary:'Request electronic signatures and sign documents online.',
+    description:'Request and collect electronic signatures with Knoxpo eSign. Preview how a signer reviews and signs a document online. Early beta starting soon.' },
 ] as const;
 export type Upcoming = typeof upcoming[number];
 export const projectPages = [...researchProjects, bidancer] as const;

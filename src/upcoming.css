@@ -12,11 +12,12 @@
 }
 .product-tile svg {width:100%;max-height:190px}
 .upcoming-object {filter:drop-shadow(0 9px 6px #191d2730)}
-.upcoming a {display:block}
+.upcoming a {display:flex;flex-direction:column;height:100%}
 .upcoming h3 svg {flex:none;color:var(--shade)}
 .upcoming a:is(:hover,:focus-visible) h3 {color:var(--shade)}
 .upcoming h3 {display:flex;justify-content:space-between;align-items:center;gap:3px;font-size:clamp(18px,1.65vw,22px);letter-spacing:-.035em;line-height:1.25;margin:20px 0 6px}
-.upcoming li p {color:var(--color-graphite)}
+.upcoming li p {flex:1;color:var(--color-graphite);line-height:1.55;text-wrap:pretty}
+.upcoming-status {font-weight:550;font-size:13px;color:var(--shade);margin-top:12px;text-wrap:balance}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .upcoming-object {transition:translate .32s cubic-bezier(.2,.85,.35,1.55)}
   .upcoming li:hover .upcoming-object {translate:0 -5px}
@@ -29,4 +30,5 @@
   .upcoming h3 svg {display:none}
   .upcoming h3 {font-size:clamp(15px,4.2vw,18px);margin:12px 0 4px}
   .upcoming li p {font-size:13px;line-height:1.4;text-wrap:balance}
+  .upcoming-status {font-size:12px;margin-top:9px}
 }
