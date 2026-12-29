@@ -12,7 +12,7 @@ bun run preview
 
 The build writes one HTML document per route to `dist/`. For a local build and preview at the GitHub Pages project path, run both commands with `SITE_BASE=/site/`. Set `SITE_ORIGIN` to the public origin to generate the corresponding canonical URLs and sitemap.
 
-Edit the homepage in `src/home.tsx`, corporate pages in `src/site.tsx`, shared content in `src/content.ts`, and article bodies in `src/content/`. Update `src/routes.ts` when adding a route or moving a legacy URL. Contact addresses come from Knoxpo's previous public corporate site.
+Edit the homepage in `src/home.tsx`, the three division homepages in `src/division-pages.tsx`, Careers in `src/careers.tsx`, and office locations in `src/contact.tsx`. The shared header and footer live in `src/site.tsx`, shared content in `src/content.ts`, and article bodies in `src/content/`. Update `src/routes.ts` when adding a route or moving a legacy URL.
 
 ## GitHub Pages
 
@@ -37,4 +37,6 @@ The icons in `src/motion-mark.tsx` share paths between static SVG and Lottie. Th
 - Refresh the homepage twice with motion enabled. The X and “Knowledge into power.” should appear each time. A direct link to `#work` or a system preference for reduced motion should skip the entrance.
 - On a phone, scroll down and open the menu. Check for one Contact action and one arrow per division. Close the menu and verify that the page keeps its position. Repeat in landscape and check that the last link is reachable.
 - Switch through the homepage divisions and the Bidancer sample conversation using touch and the keyboard. The content below each panel should stay still, and only the selected panel should accept focus.
+- Select an example in Engineering’s project planner. Start a brief and verify that Contact opens with the matching draft. Switch topics and back to check that edits survive.
+- Check both map queries against the displayed addresses. On Careers, check that the editor draws on first load and remains visible with reduced motion.
 - Open the privacy policy or terms on a narrow screen. Change the reading size and follow a section link from Contents. The selected section should remain visible below the header.

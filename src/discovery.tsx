@@ -91,6 +91,7 @@ export function Brief() {
   }
   return <div className="brief">
     {contacts.map(item=><span className="topic-anchor" key={item.id} id={item.id} aria-hidden/>)}
+    <h2>Start a conversation</h2>
     <label>Inquiry topic<select value={index} onChange={event=>{
       const next = Number(event.target.value);
       history.replaceState(history.state,'','#'+contacts[next].id);
@@ -99,6 +100,7 @@ export function Brief() {
       {contacts.map((item,i)=><option value={i} key={item.id}>{item.title}</option>)}
     </select></label>
     <label>Message <span className="counter">{message.length} / 700</span><Textarea value={message} maxLength={700} onChange={event=>write(event.target.value)} placeholder={contact.description}/></label>
+    <p className="draft-note">You’ll review and send the message in your email app.</p>
     <div className="actions"><a className="button" href={'mailto:'+contact.email+'?subject='+encodeURIComponent(contact.subject)+'&body='+encodeURIComponent(message)}>Open email draft <ArrowUpRight size={16} aria-hidden/></a>
     <span>{contact.email}</span></div>
   </div>;

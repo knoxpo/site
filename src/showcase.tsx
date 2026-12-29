@@ -22,7 +22,7 @@ export function Stack() {
 
 const highlights = [
   [['Auris Micro OS',auris.path],['JoinBud',projects[1].url],['Unified DB',projects[2].url]],
-  [['Services','/engineering/#capabilities'],['How we work','/engineering/#process']],
+  [['Services','/engineering/#services'],['How we work','/engineering/#process']],
   [['Visit Bidancer','https://bidancer.com/'],['Partnerships','/partnerships/']],
 ];
 

@@ -1,0 +1,8 @@
+.city-art {display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference) {
+  .city-ripples {animation:city-light 4s ease-in-out infinite alternate}
+  .city-sail {animation:city-drift 7s ease-in-out infinite alternate}
+  .city-ferry {animation:city-drift 9s ease-in-out infinite alternate-reverse}
+  @keyframes city-light {to {opacity:.65;transform:translateX(3px)}}
+  @keyframes city-drift {50% {transform:translate(4px,-1.5px)}to {transform:translateX(8px)}}
+}

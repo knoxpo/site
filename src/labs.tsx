@@ -26,11 +26,12 @@ export function ProjectPlanner({base}:{base:string}) {
     window.addEventListener('hashchange',sync);
     return () => window.removeEventListener('hashchange',sync);
   },[]);
-  const service = services[index];
   return <section className="frame planner" id="capabilities">
     {services.map(item=><span key={item.id} id={item.id} aria-hidden/>)}
     <div>
-      <h2>What do you need to build?</h2>
+      <p className="eyebrow"><span/>Project planning</p>
+      <h2>What would a first release look like?</h2>
+      <p className="planner-intro">Choose a project to see an example problem, a first milestone and what your team would take away.</p>
       <div role="group" aria-label="Project type">
         {services.map((item,i)=>{
           const Icon = serviceIcons[item.id];
@@ -45,7 +46,7 @@ export function ProjectPlanner({base}:{base:string}) {
       </div>
     </div>
     <div className="scope" aria-live="polite">
-      <article key={service.id}>
+      {services.map((service,i)=><article key={service.id} inert={i!==index}>
         <p className="eyebrow"><span/>Example project</p>
         <h3>{service.title}</h3>
         <p>{service.example}</p>
@@ -53,8 +54,8 @@ export function ProjectPlanner({base}:{base:string}) {
         <p>{service.milestone}</p>
         <h4>What you receive</h4>
         <ul>{service.deliverables.map(text=><li key={text}><Check size={16} aria-hidden/>{text}</li>)}</ul>
-        <a className="button" href={href(base,'/contact/?service='+service.id)}>Start a project brief <ArrowRight size={16} aria-hidden/></a>
-      </article>
+      </article>)}
+      <a className="button" href={href(base,'/contact/?service='+services[index].id+'#engineering')}>Start a project brief <ArrowRight size={16} aria-hidden/></a>
     </div>
   </section>;
 }
@@ -82,7 +83,7 @@ export function VentureStory() {
     <div>
       <p className="eyebrow"><span/>A Knoxpo venture</p>
       <h2>Bidancer</h2>
-      <p className="lede">A supplier directory tells you who makes a product. An enquiry helps you find out who can make it to your specifications, in the right quantity and on time.</p>
+      <p className="lede">Who can make the right packaging, in the right quantity, before launch day? Bidancer lets a buyer put those questions to verified suppliers in a single enquiry.</p>
       <p className="lede">Follow a sample conversation between a tea retailer and a packaging supplier.</p>
       <a className="text-link" href="https://bidancer.com/">Explore Bidancer <ArrowUpRight size={16} aria-hidden/></a>
     </div>

@@ -28,9 +28,9 @@ export const projects = [
 ] as const;
 
 export const divisions = [
-  { name: 'Research', path: '/research/', label: 'Computing systems', purpose: 'Software teams often have to make decisions before they know how a system will behave. We build small experiments that let other developers inspect the assumptions, run the code and challenge the results.', description: 'We study how embedded devices recover, how software reacts to change and how databases evolve. Our three research projects are Auris Micro OS, JoinBud and Unified DB.', cta: 'Explore research', icon: 'research' },
-  { name: 'Engineering', path: '/engineering/', label: 'Client services', purpose: 'We work with product teams that need a first release, a way out of a design constraint or a connection between tools. Bring us a workflow your customers struggle with or a system your team needs to change.', description: 'We build web and mobile applications for clients, connect existing business systems and help teams modernize software they already run.', cta: 'Explore engineering', icon: 'engineering' },
-  { name: 'Ventures', path: '/ventures/', label: 'Our products', purpose: 'When many companies face the same problem, we build a product they can use together. Knoxpo Ventures owns and operates Bidancer, where verified businesses find one another and discuss purchasing requirements.', description: 'We build and operate our own products. Our first venture, Bidancer, helps verified businesses find trading partners, exchange enquiries and describe what they sell.', cta: 'Explore ventures', icon: 'ventures' },
+  { name: 'Research', path: '/research/', description: 'We study how embedded devices recover, how software reacts to change and how databases evolve. Our three research projects are Auris Micro OS, JoinBud and Unified DB.', cta: 'Explore research', icon: 'research' },
+  { name: 'Engineering', path: '/engineering/', description: 'We build web and mobile applications for clients, connect existing business systems and help teams modernize software they already run.', cta: 'Explore engineering', icon: 'engineering' },
+  { name: 'Ventures', path: '/ventures/', description: 'We build and operate our own products. Our first venture, Bidancer, helps verified businesses find trading partners, exchange enquiries and describe what they sell.', cta: 'Explore ventures', icon: 'ventures' },
 ] as const;
 
 export const publications = [

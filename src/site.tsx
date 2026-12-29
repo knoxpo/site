@@ -1,17 +1,14 @@
 import { MotionMark } from './motion-mark';
 import { Home } from './home';
-import { ArrowRight, ArrowDown, ArrowUp, ArrowUpRight, Mail, Check, Copy, BriefcaseBusiness, MessagesSquare } from 'lucide-react';
+import { ArrowRight, ArrowDown, ArrowUp, ArrowUpRight, Mail } from 'lucide-react';
 import { DesktopNav } from './navigation';
 import { Button } from './components/ui/button';
 import { Paths } from './paths';
-import { Portfolio } from './showcase';
-import { Auris, ProjectPlanner, VentureStory } from './labs';
-import { Search, Brief, Reading, PublicationList, Repositories, Updates, topicNames } from './discovery';
-import { Explorer, Guide } from './explore';
+import { Search, Reading, PublicationList, Repositories, Updates, topicNames } from './discovery';
+import { Guide } from './explore';
 import { InsideMark } from './assembly';
 import { signal } from '@joinbud/delta';
 import { useDeltaValue } from '@joinbud/delta-react';
-import { marked } from 'marked';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { contacts, divisions, launchArticle, projects, publications } from './content';
@@ -23,7 +20,6 @@ import type { Page } from './routes';
 type LinkProps = { to: string; children: ReactNode; className?: string };
 type SiteProps = { base: string; page?: Page };
 
-const homePath = '/';
 const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
 
 function createLinks(base: string) {
@@ -32,9 +28,8 @@ function createLinks(base: string) {
   };
 }
 
-function Arrow({ external = false }: { external?: boolean }) {
-  const Icon = external ? ArrowUpRight : ArrowRight;
-  return <Icon size={16} aria-hidden/>;
+function Arrow() {
+  return <ArrowRight size={16} aria-hidden/>;
 }
 
 function Wordmark({ base }: { base: string }) {
@@ -54,8 +49,8 @@ function Navigation({ base, page }: SiteProps) {
   const library = sections.filter(item=>['publications','open-source'].includes(item.id));
   const local = {
     research: [['Projects','/research/#projects'],['Publications','/publications/'],['Open source','/open-source/']],
-    engineering: [['Services','/engineering/#capabilities'],['Our process','/engineering/#process']],
-    ventures: [['Bidancer','/ventures/#bidancer'],['Partnerships','/partnerships/']],
+    engineering: [['Services','/engineering/#services'],['Project planner','/engineering/#capabilities'],['How we work','/engineering/#process']],
+    ventures: [['Bidancer','/ventures/#bidancer'],['Marketplace','/ventures/#marketplace'],['Partnerships','/partnerships/']],
   };
   const contact = division && division.icon !== 'engineering' ? '/contact/#'+(division.icon==='ventures'?'partnerships':division.icon) : '/contact/';
   useEffect(() => {
@@ -149,7 +144,10 @@ function Footer({ base }: { base: string }) {
         </nav>
       </div>
       <div className="frame footer-bottom">
-        <span>© {new Date().getUTCFullYear()} Knoxpo Solutions Pvt. Ltd.</span>
+        <div className="footer-identity">
+          <span>© {new Date().getUTCFullYear()} Knoxpo Solutions Pvt. Ltd.</span>
+          <span><abbr title="Corporate Identification Number">CIN</abbr> U72900MH2019PTC329210</span>
+        </div>
         <nav aria-label="Footer utilities" className="actions">
           <Link to="/privacy-policy/">Privacy policy</Link>
           <Link to="/terms-and-conditions/">Terms and conditions</Link>
@@ -163,19 +161,8 @@ function Footer({ base }: { base: string }) {
   );
 }
 
-function Callout({ base, title, to, label }: { base: string; title: string; to: string; label: string }) {
-  const Link = createLinks(base);
-  return (
-    <section className="frame callout">
-      <h2>{title}</h2>
-      <Link to={to} className="button">{label} <Arrow external={to.startsWith('https:')} /></Link>
-    </section>
-  );
-}
-
 function Intro({ page, base,topic,choose }: { page: Page; base: string; topic:number; choose:(index:number)=>void }) {
   const article = page.id === 'embedded-validation' ? publications[0] : page.id === 'one-knoxpo' ? launchArticle : null;
-  const division = divisions.find(item=>item.path===page.path);
   const count = publications.filter(item=>!topic || item.category===topicNames[topic]).length;
   const Link = createLinks(base);
   return (
@@ -185,24 +172,18 @@ function Intro({ page, base,topic,choose }: { page: Page; base: string; topic:nu
         <span />
         {article
           ? <><Link to={page.id === 'embedded-validation' ? '/publications/' : '/insights/'}>{page.label}</Link> / {article.type}</>
-          : division ? division.label : page.label}
+          : page.label}
       </p>
-      <h1>{division ? <>Knoxpo <em>{division.name}</em></> : page.title}</h1>
-      {page.label !== 'Knoxpo' && <p className="lede">{division?.purpose ?? page.description}</p>}
-      {division && <Link className="button" to={division.icon==='research'?'#projects':division.icon==='engineering'?'/contact/':'https://bidancer.com/'}>
-        {division.icon==='research'?<>Research projects <ArrowDown size={16} aria-hidden/></>:
-          division.icon==='engineering'?<>Discuss a project <Arrow/></>:<>Visit Bidancer <Arrow external/></>}
-      </Link>}
+      <h1>{page.title}</h1>
+      {page.label !== 'Knoxpo' && <p className="lede">{page.description}</p>}
       {page.id === 'about' && <Link className="text-link" to={launchArticle.path}>Read our story <Arrow/></Link>}
-      {page.id === 'careers' && <Link className="text-link" to="#roles">Open roles <ArrowDown size={16} aria-hidden/></Link>}
       {article && <p className="article-meta">
         {article.author} <span aria-hidden="true">·</span> <time dateTime={article.date}>{dateFormat.format(new Date(article.date))}</time>
         {'version' in article && <> <span aria-hidden="true">·</span> Version {article.version}</>}
       </p>}
       </div>
-      {(page.id === 'about' || page.id === 'careers' || page.id === 'partnerships' || page.id === 'open-source') &&
+      {(page.id === 'about' || page.id === 'partnerships' || page.id === 'open-source') &&
         <Guide id={page.id} base={base}/>}
-      {page.id === 'contact' && <Brief/>}
       {page.id === 'insights' && <InsideMark/>}
       {page.id === 'publications' && <div className="explorer">
         <Paths kind="publications" active={topic} select={choose} labels={[...topicNames]}/>
@@ -211,67 +192,23 @@ function Intro({ page, base,topic,choose }: { page: Page; base: string; topic:nu
         </div>
         <a className="text-link" href="#records">View {count} matching {count===1?'record':'records'} <ArrowDown size={16} aria-hidden/></a>
       </div>}
-      {division && <Explorer base={base} kind={division.icon} />}
     </section>
   );
 }
 
-function Article({ page, base }: { page: Page; base: string }) {
+async function articleBody(page: Page, base: string) {
+  const { marked } = await import('marked');
   const article = page.id === 'embedded-validation' ? publications[0] : launchArticle;
   const html = marked.parse(article.markdown, { async: false }).replace(
     /href="(\/(?!\/)[^"]*)"/g,
     (_match, link: string) => 'href="' + href(base, link) + '"',
   );
-  return <Reading html={html}/>;
-}
-
-function ContactAddress({ email, subject }: {email:string; subject:string}) {
-  const [message, show] = useState('Copy address');
-  useEffect(() => {
-    if (message === 'Copy address') return;
-    const timer = setTimeout(() => show('Copy address'), 3000);
-    return () => clearTimeout(timer);
-  }, [message]);
-  return <div className="actions">
-    <a className="text-link" href={'mailto:' + email + '?subject=' + encodeURIComponent(subject)}>{email} <Arrow external /></a>
-    <Button variant="outline" className="copy" aria-label={message+' '+email} title={message} onClick={async () => {
-      try {
-        await navigator.clipboard.writeText(email);
-        show('Copied');
-      } catch {
-        show('Select the address to copy');
-      }
-    }}>{message==='Copied'?<Check aria-hidden/>:<Copy aria-hidden/>}</Button>
-    <span role="status">{message==='Copy address'?'':message}</span>
-  </div>;
+  return html;
 }
 
 function SectionContent({ page, base,topic }: { page: Page; base: string; topic:number }) {
   const Link = createLinks(base);
   switch (page.id) {
-    case 'auris':
-      return <Auris base={base}/>;
-    case 'research':
-      return <>
-        <Portfolio base={base}/>
-        <Callout base={base} title="Read our test results and design decisions." to="/publications/" label="Browse publications" />
-      </>;
-    case 'engineering':
-      return <>
-        <ProjectPlanner base={base}/>
-        <section className="frame company process" id="process">
-          <h2>How we work</h2>
-          <ol>
-            <li><h3>Map the workflow</h3><p>Show us how a customer or teammate handles the task today. We identify the slowest step, the exceptions and a way to measure improvement.</p></li>
-            <li><h3>Choose a first release</h3><p>We agree on one complete workflow to build first. You see what fits in the release, which decisions are open and what can wait.</p></li>
-            <li><h3>Test and hand over</h3><p>Your team tries the software with real scenarios. We use that feedback to refine the release and walk your engineers through testing, deployment and support.</p></li>
-          </ol>
-        </section>
-        <Callout base={base} title="Talk through your project with us." to="/contact/" label="Discuss a project" />
-      </>;
-    case 'ventures':
-      return <><VentureStory/>
-      <Callout base={base} title="Work with our ventures team." to="/partnerships/" label="Explore partnerships" /></>;
     case 'publications':
       return <PublicationList base={base} topic={topic} />;
     case 'open-source':
@@ -288,22 +225,6 @@ function SectionContent({ page, base,topic }: { page: Page; base: string; topic:
             <h3>Knoxpo {item.name} <Arrow/></h3>
             <p>{item.description}</p>
           </Link>)}
-        </div>
-      </section>;
-    case 'careers':
-      return <section className="frame company split" id="roles">
-        <div>
-          <h2>Open roles</h2>
-          <p>We don’t have any openings listed right now. You can still introduce yourself to the team.</p>
-          <Link className="text-link" to="/contact/#careers">Introduce yourself <Arrow/></Link>
-        </div>
-        <div>
-          <h3>What to include</h3>
-          <ul>
-            <li><Check aria-hidden/>The kind of work you’d like to do at Knoxpo</li>
-            <li><Check aria-hidden/>One project and the part you played in it</li>
-            <li><Check aria-hidden/>A link to a portfolio, repository or write-up you can share</li>
-          </ul>
         </div>
       </section>;
     case 'partnerships':
@@ -324,52 +245,69 @@ function SectionContent({ page, base,topic }: { page: Page; base: string; topic:
           </article>
         </div>
       </section>;
-    case 'contact':
-      return <section className="frame company split">
-        <div>
-          <h2>Email the team directly</h2>
-          <h3><MessagesSquare aria-hidden/>Projects, research and partnerships</h3>
-          <ContactAddress email={contacts[0].email} subject="Knoxpo inquiry"/>
-          <h3><BriefcaseBusiness aria-hidden/>Careers</h3>
-          <ContactAddress email={contacts.find(c=>c.id==='careers')!.email} subject="Career inquiry"/>
-        </div>
-        <div className="product-help">
-          <h2>Product support</h2>
-          <p>Visit the project site for documentation and support.</p>
-          {[...projects, {name:'Bidancer',url:'https://bidancer.com/'}].map(({name,url})=>
-            <Link key={name} to={url}>{name} <Arrow external/></Link>)}
-        </div>
-      </section>;
-    case 'embedded-validation':
-    case 'one-knoxpo':
-      return <Article base={base} page={page} />;
     case 'privacy-policy':
     case 'terms-and-conditions':
       return <Reading html={page.id === 'privacy-policy' ? privacy : terms}/>;
-    case 'home':
-      return null;
   }
 }
 
-export function Site({ base, page }: SiteProps) {
+function StandardPage({ base, page, article }: { base: string; page: Page; article?: string }) {
   const [filter] = useState(()=>signal(0));
   const topic = useDeltaValue(filter);
+  return <>
+    <Intro base={base} page={page} topic={topic} choose={index=>filter.set(index)} />
+    {article !== undefined ? <Reading html={article}/> : <SectionContent base={base} page={page} topic={topic} />}
+  </>;
+}
+
+// Share route selection between static HTML and hydration. Keep the heavier
+// illustrations and examples out of the main bundle.
+async function pageContent({ base, page }: SiteProps) {
   const Link = createLinks(base);
+  if (!page) return <section className="frame intro">
+    <h1>Page unavailable.</h1>
+    <p className="lede">This link may have changed.</p>
+    <Link to="/" className="button">Back to Knoxpo <Arrow /></Link>
+  </section>;
+
+  switch (page.id) {
+    case 'home':
+      return <Home base={base}/>;
+    case 'careers': {
+      const { Careers } = await import('./careers');
+      return <Careers base={base}/>;
+    }
+    case 'contact': {
+      const { Contact } = await import('./contact');
+      return <Contact/>;
+    }
+    case 'auris': {
+      const { Auris } = await import('./labs');
+      return <Auris base={base}/>;
+    }
+    case 'engineering':
+    case 'research':
+    case 'ventures': {
+      const { Engineering, Research, Ventures } = await import('./division-pages');
+      const Division = { engineering: Engineering, research: Research, ventures: Ventures }[page.id];
+      return <Division base={base}/>;
+    }
+    case 'embedded-validation':
+    case 'one-knoxpo':
+      return <StandardPage base={base} page={page} article={await articleBody(page, base)}/>;
+    default:
+      return <StandardPage base={base} page={page}/>;
+  }
+}
+
+export async function renderSite({ base, page }: SiteProps) {
+  const content = await pageContent({ base, page });
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Navigation base={base} page={page} />
       <main id="main" data-page={page?.id}>
-        {page?.path === homePath ? <Home base={base} /> : page ? <>
-          {page.id !== 'auris' && <Intro base={base} page={page} topic={topic} choose={index=>filter.set(index)} />}
-          <SectionContent base={base} page={page} topic={topic} />
-        </> : (
-          <section className="frame intro">
-            <h1>Page unavailable.</h1>
-            <p className="lede">This link may have changed.</p>
-            <Link to="/" className="button">Back to Knoxpo <Arrow /></Link>
-          </section>
-        )}
+        {content}
       </main>
       <Footer base={base} />
     </>

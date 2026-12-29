@@ -1,5 +1,5 @@
 import { renderToString } from 'react-dom/server';
-import { Site } from './site';
+import { renderSite } from './site';
 import { findPage, href, legacy, pages } from './routes';
 import type { Page } from './routes';
 
@@ -38,9 +38,10 @@ export async function documents(template: string, base: string, origin: string) 
     if (page && (await findPage(href(base, page.path), base))?.id !== page.id) {
       throw new Error('Could not resolve ' + page.path);
     }
+    const markup = renderToString(await renderSite({ base, page }));
     const html = template.replace('<title>Knoxpo</title>', () => metadata(page, base, origin))
       .replace('<div id="root"></div>', () => '<div id="root"' + (page ? '' : ' data-page="404"') + '>' +
-        renderToString(<Site base={base} page={page} />) + '</div>');
+        markup + '</div>');
     files.set(page ? page.path.slice(1) + 'index.html' : '404.html', html);
   }
 

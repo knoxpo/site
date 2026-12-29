@@ -1,0 +1,16 @@
+.division-art {display:block;width:100%;height:auto;user-select:none}
+@media (prefers-reduced-motion:no-preference) {
+  .division-art__lift {animation:division-rise 1.2s cubic-bezier(.16,.88,.28,1) both}
+  .division-art__lead {animation:division-rise 1.35s .14s cubic-bezier(.16,.88,.28,1) both}
+  .division-art__check {stroke-dasharray:1;animation:division-check .55s .43s ease-out both}
+  @keyframes division-rise {
+    from {transform:translateY(18px)}
+    60% {transform:translateY(-3px)}
+    to {transform:none}
+  }
+  @keyframes division-check {from {stroke-dashoffset:1}to {stroke-dashoffset:0}}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .division-art__lift,.division-art__lead {transition:translate .65s cubic-bezier(.2,.8,.25,1)}
+  .division-art:hover .division-art__lift,.division-art:hover .division-art__lead {translate:0 -7px}
+}
