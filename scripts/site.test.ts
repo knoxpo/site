@@ -2,7 +2,12 @@ import { beforeAll, expect, test } from 'bun:test';
 import { createServer } from 'vite';
 import { pages } from '../src/routes';
 import { upcoming, projectPages } from '../src/projects';
-import { industries, services, solutions, technologies } from '../src/engineering-catalog';
+import { industries, industryExamples, services, solutions, technologies } from '../src/engineering-catalog';
+import { catalogAnimation } from '../src/catalog-animation';
+import { industryArt } from '../src/industry-art';
+import { serviceArt } from '../src/service-art';
+import { solutionArt } from '../src/solution-art';
+import { technologyMarks } from '../src/technology-marks';
 
 const base = '/site/';
 const origin = 'https://knoxpo.github.io';
@@ -56,9 +61,15 @@ test('project summaries have crawlable links, local artwork and metadata for the
 test('the homepage strip has one keyboard stop per project and a pause control', () => {
   const strip = html('/').split('aria-label="Projects and products"')[1].split('</nav>')[0];
   const [main,copy] = strip.split('<div class="project-row" aria-hidden="true">');
-  const urls = projectPages.map(item=>base+item.path.slice(1));
+  const entries = [...projectPages, ...upcoming];
+  const urls = entries.map(item=>base+item.path.slice(1));
   for (const row of [main,copy]) {
     expect([...row.matchAll(/<a href="([^"]+)"/g)].map(result=>result[1])).toEqual(urls);
+    const links = row.match(/<a href="[^"]+"[^>]*>.*?<\/a>/g) ?? [];
+    entries.forEach(({id,title},index)=>{
+      expect(links[index]).toContain('src="'+base+'brands/'+id+'.svg"');
+      expect(links[index]).toContain(title);
+    });
   }
   expect(main).not.toContain('tabindex="-1"');
   expect(copy.match(/tabindex="-1"/gi)).toHaveLength(urls.length);
@@ -108,6 +119,18 @@ test('all pages share the opening and text-only footer while division menus stay
     expect(header.includes('aria-label="Company menu"'), path).toBe(!isDivision);
     expect(header.includes('class="local-menu"'), path).toBe(isDivision);
     expect(footer, path).not.toContain('project-mark');
+    expect(footer, path).not.toContain('aria-current');
+    if (path.startsWith('/ventures/')) {
+      const menus = header.match(/<nav (?:class="desktop-nav"|aria-label="Mobile main").*?<\/nav>/gs) ?? [];
+      expect(menus).toHaveLength(2);
+      for (const menu of menus) {
+        expect([...menu.matchAll(/href="([^"]+)"/g)].map(match=>match[1])).toEqual(
+          [...projectPages,...upcoming].filter(item=>item.division==='ventures').map(product=>base+product.path.slice(1))
+        );
+      }
+      expect(header).not.toContain('Upcoming products');
+      expect(header).not.toContain('>Partnerships');
+    }
     for (const project of projectPages) expect(footer).toContain('>'+project.title+'</a>');
   }
 });
@@ -139,6 +162,38 @@ test('the Engineering catalogue and legacy redirects share the same destinations
     expect(engineering).toContain('href="'+target+'"');
     const body = engineering.split('<section id="'+section+'"')[1].split('</section>')[0];
     for (const name of entries) expect(body).toContain(name);
+  }
+});
+
+test('each Engineering entry has an example and a distinct animated illustration', () => {
+  const engineering = html('/engineering/');
+  const entries = [
+    ...solutions.map(({ title, example }) => ({ example, scene: solutionArt[title] })),
+    ...services.map(({ title, example }) => ({ example, scene: serviceArt[title] })),
+    ...industries.map(name => ({ example: industryExamples[name], scene: industryArt[name] })),
+  ];
+  const animations = new Set<string>();
+  for (const { example, scene } of entries) {
+    expect(engineering).toContain(example);
+    const data = JSON.stringify(catalogAnimation(scene));
+    expect(data).toContain('"a":1');
+    // JSON serializes nonfinite coordinates as null.
+    expect(data).not.toContain('null');
+    animations.add(data);
+  }
+  expect(animations.size).toBe(entries.length);
+});
+
+test('the technology marquee uses local logos for every category', async () => {
+  const engineering = html('/engineering/');
+  expect(engineering).toContain('Browse by category');
+  expect(engineering).toContain('Pause technology scrolling');
+  for (const { items } of technologies) {
+    for (const item of items) {
+      const path = 'technologies/'+technologyMarks[item]+'.svg';
+      expect(engineering).toContain('src="'+base+path+'"');
+      expect(await Bun.file('public/'+path).exists()).toBe(true);
+    }
   }
 });
 

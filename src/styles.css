@@ -68,7 +68,7 @@ body { background: #faf9f6; }
 .header-inner, .desktop-nav, .desktop-nav a, .header-contact, summary { display:flex; align-items:center; }
 .header-inner { justify-content:space-between; min-height:76px; font-size:14px; font-weight:550; gap:18px; }
 .desktop-nav a, summary { min-height:44px; }
-.desktop-nav a:hover, nav [aria-current], summary:hover { color:var(--color-link); }
+.desktop-nav a:hover, .header nav [aria-current], summary:hover { color:var(--color-link); }
 .desktop-nav a[aria-current] { box-shadow:inset 0 -2px var(--color-signal); }
 summary { cursor:pointer; list-style:none; gap:10px; }
 summary::-webkit-details-marker { display:none; }

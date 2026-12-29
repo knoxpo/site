@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
-import { bidancer } from './projects';
+import { bidancer, upcoming } from './projects';
 import { sections, type Page } from './routes';
 
 const projects = '/research/#projects';
-const previews = '/ventures/#upcoming';
 
 export const localMenus = {
   research: [['Projects',projects],['Publications','/publications/'],['Open source','/open-source/']],
@@ -12,7 +11,7 @@ export const localMenus = {
     ['Technologies','/engineering/#technologies'],['Industries','/engineering/#industries'],
     ['Project planner','/engineering/#capabilities'],
   ],
-  ventures: [['Bidancer',bidancer.path],['Upcoming products',previews],['Partnerships','/partnerships/']],
+  ventures: [bidancer,...upcoming].map(product=>[product.title.replace(/^Knoxpo /,''),product.path] as const),
 } as const;
 
 export type CurrentLink = (url: string) => 'page' | 'location' | undefined;
@@ -21,8 +20,7 @@ export type CurrentLink = (url: string) => 'page' | 'location' | undefined;
 export function currentLinkFor(page?: Page, section?: string): CurrentLink {
   if (!page) return () => undefined;
   let destination: string = page.path;
-  if ('preview' in page) destination = previews;
-  else if ('division' in page) destination = page.division === 'research' ? projects : page.path;
+  if ('division' in page) destination = page.division === 'research' ? projects : page.path;
   else if (section) destination = section;
   else {
     const parent = sections.find(item => item.id !== 'home' && page.path.startsWith(item.path));
@@ -48,6 +46,7 @@ export function useCurrentLink(page?: Page) {
     if (id === 'ventures') {
       add('bidancer', bidancer.path);
       add('marketplace', bidancer.path);
+      for (const product of upcoming) add(product.id, product.path);
     }
 
     // A client-only render can finish after the browser attempts the initial
@@ -62,18 +61,13 @@ export function useCurrentLink(page?: Page) {
     let frame = 0;
     function measure() {
       frame = 0;
-      const target = targetElement();
       const line = Math.max(104, Math.min(innerHeight * .25, 200));
       let selected: string | undefined;
-      let nearest = -Infinity;
       for (const [element, url] of ranges) {
         const { top, bottom } = element.getBoundingClientRect();
-        if (top > line || bottom <= 64) continue;
-        // The Engineering columns can share a row. Prefer the requested column,
-        // including links to a nested entry such as an old product bookmark.
-        if (top > nearest || (top === nearest && element.contains(target))) {
-          nearest = top;
+        if (top <= line && line < bottom) {
           selected = url;
+          break;
         }
       }
       setSection(selected);

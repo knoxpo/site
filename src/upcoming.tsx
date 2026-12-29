@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Clock3 } from 'lucide-react';
 import { ProjectMark } from './brand';
 import { href } from './routes';
 import { upcoming, type Upcoming } from './projects';
@@ -86,20 +86,32 @@ const previousAnchors: Partial<Record<Product,string>> = {
   finopser:'finopsal', econtract:'e-contract', esign:'e-sign',
 };
 
+const examples = {
+  finopser: ['Compare the GST recorded in your books with the amount paid and spot a difference before your next compliance review.', 'Compare monthly payments'],
+  planner: ['Move a task from development to review, see who owns the next step and track how much of the sprint is complete.', 'Try the sprint board'],
+  econtract: ['Turn a project brief into an agreement. Change the scope of a website project and see how the deliverables and dates change with it.', 'Build a sample contract'],
+  esign: ['See what a client receives when a design handover is ready. Review the document, add a signature and check the signed copy.', 'Try a sample signature'],
+} as const;
+
 export function UpcomingProducts({base}:{base:string}) {
-  return <section className="frame division-section upcoming" id="upcoming" aria-labelledby="upcoming-title">
-    {/* Preserve the previously published section link. */}
+  return <section className="frame upcoming" id="upcoming" aria-label="Product previews">
     <span id="business-suite" aria-hidden/>
-    <h2 id="upcoming-title">Upcoming products</h2>
     <ul>
-      {upcoming.map(product=><li id={product.id} key={product.id} data-product={product.id}>
-        <a id={previousAnchors[product.id]} href={href(base,product.path)}>
-          <div className="product-tile"><DeskObject product={product.id}/></div>
-          <h3><ProjectMark base={base} id={product.id}/>{product.title}<ArrowRight size={17} aria-hidden/></h3>
-          <p>{product.summary}</p>
-          <span className="upcoming-status">Early beta starting soon</span>
-        </a>
-      </li>)}
+      {upcoming.map(product=>{
+        const [example,action] = examples[product.id];
+        return <li id={product.id} key={product.id} data-product={product.id}>
+          <a id={previousAnchors[product.id]} href={href(base,product.path)}>
+            <div className="product-tile"><DeskObject product={product.id}/></div>
+            <div className="venture-copy">
+              <p className="eyebrow"><span/>{product.domain}</p>
+              <h2><ProjectMark base={base} id={product.id}/>{product.title}</h2>
+              <span className="upcoming-status"><Clock3 size={15} aria-hidden/>Early beta starting soon</span>
+              <p>{product.summary} {example}</p>
+              <span className="text-link">{action}<ArrowRight size={16} aria-hidden/></span>
+            </div>
+          </a>
+        </li>;
+      })}
     </ul>
   </section>;
 }

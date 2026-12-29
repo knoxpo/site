@@ -16,7 +16,9 @@ Edit the homepage in `src/home.tsx`, the three division homepages in `src/divisi
 
 Project names, parent divisions, URLs and summaries live in `src/projects.ts`. Each entry is a static route with its own description, breadcrumb data and preview card. The page copy and documentation links live in `src/project-pages.tsx`. [Project marks](docs/project-marks.md) lists the original brand assets and their sources.
 
-The Engineering catalogue in `src/engineering-catalog.ts` supplies both the Engineering page and site search. The four upcoming products in `src/projects.ts` have internal Ventures pages. The artwork in `src/upcoming.tsx` and sample interfaces in `src/finopser-preview.tsx`, `src/planner-preview.tsx` and `src/document-previews.tsx` are illustrative concepts. They use fictional data and run entirely in the browser.
+The Engineering catalogue in `src/engineering-catalog.ts` supplies both the Engineering page and site search. Each solution, service and industry has a drawing in `src/solution-art.ts`, `src/service-art.ts` or `src/industry-art.ts`. The same shapes render as static SVG and Lottie animations. See [technology logo sources and licences](docs/technology-marks.md) when updating the marquee.
+
+The four upcoming products in `src/projects.ts` have internal Ventures pages. The artwork in `src/upcoming.tsx` and sample interfaces in `src/finopser-preview.tsx`, `src/planner-preview.tsx` and `src/document-previews.tsx` are illustrative concepts. They use fictional data and run entirely in the browser.
 
 ## GitHub Pages
 
@@ -44,13 +46,13 @@ The icons in `src/motion-mark.tsx` share paths between static SVG and Lottie. Th
 - The intro uses a per-tab session flag scoped to the site’s base path. Homepage refreshes bypass that flag. If the browser blocks storage, navigation type and referrer still distinguish refreshes from history and ordinary internal links.
 - In the footer, verify that the CIN appears in muted 12px text below the copyright.
 - Check that division and project headers show only their own navigation. Confirm the Company menu remains on corporate pages, the footer lists projects as text, and external project links open in new tabs.
-- Check the active link on desktop and in the mobile menu. Open a product preview and confirm Upcoming products stays highlighted. Follow a section link on Engineering, then scroll to another section and check the highlight moves.
+- Check the active link on desktop and in the mobile menu. On Ventures, check that each product link leads to its own page and only that product is highlighted. Footer links should stay neutral. Follow a section link on Engineering and scroll to another section to check the highlight moves.
 - Open Search with Ctrl+K or ⌘K. Search for “GST” or “Kanban”, check the highlighted text and use the arrow keys and Enter to follow a result. Escape should close Search. Verify the [product marks](docs/project-marks.md) match the Ventures listing and each preview.
 - The viewport tag requests a fixed 1× mobile scale. Browsers can override this for accessibility. Where enforced, the setting prevents pinch zoom and triggers the axe `meta-viewport` check. Verify text and controls still fit at 320px.
 - Expand individual Engineering solutions and services, then use each list’s Expand all and Collapse all controls. Search for a technology and an upcoming product and follow the results.
 - In Finopser, switch from March to January and verify that all three payments match. In Planner, move a task to Done and reset the sprint. In eContract, change the number of pages and toggle the prototype to update the draft and delivery date. In eSign, show and hide the sample signature.
 - On a phone, scroll down and open the menu. Check for one Contact action and one arrow per division. Close the menu and verify that the page keeps its position. Repeat in landscape and check that the last link is reachable.
-- On a phone, pause and resume the homepage project strip. Verify all four links are reachable by touch and keyboard. With reduced motion, all four should appear in a static grid.
+- Pause and resume the homepage project strip. Verify all eight project and product links are reachable by touch and keyboard. With reduced motion, all eight should appear in a static grid.
 - Switch through the edge-to-edge homepage division tabs and the Bidancer sample conversation using touch and the keyboard. The content below each panel should stay still, and only the selected panel should accept focus.
 - Select an example in Engineering’s project planner. Start a brief and verify that Contact opens with the matching draft. Switch topics and back to check that edits survive.
 - Check both map queries against the displayed addresses. On Careers, check that the editor draws on first load and remains visible with reduced motion.

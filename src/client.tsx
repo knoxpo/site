@@ -6,6 +6,7 @@ import './home.css';
 import './reading.css';
 import './verticals.css';
 import './engineering.css';
+import './technology-showcase.css';
 import './upcoming.css';
 import './product-preview.css';
 import './finopser-preview.css';

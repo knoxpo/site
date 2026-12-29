@@ -1,85 +1,99 @@
-.engineering-offers,.engineering-fields {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:42px 8%;
-}
-:is(.engineering-offers,.engineering-fields) section {scroll-margin-top:32px}
-.engineering-offers .division-head {margin:12px 0 20px;align-items:center;flex-direction:row}
-.engineering-offers section:target h2 {color:#ffad7e}
-.engineering-fields section:target h2 {color:var(--color-link)}
-.engineering-offers button {
-  min-height:44px;padding-inline:0;color:#ffad7e;cursor:pointer;
-}
-.engineering-offers :focus-visible {outline:2px solid #ffad7e;outline-offset:3px}
-.engineering-offers details {border-top:1px solid #ffffff30}
-.engineering-offers details:last-child {border-bottom:1px solid #ffffff30}
-.engineering-offers summary {
-  min-height:54px;padding-block:12px;justify-content:space-between;
-  font:500 17px/1.35 var(--font-display);letter-spacing:-.025em;
-}
-.engineering-offers summary svg {flex:none;color:#ff995f}
-.engineering-offers details[open] svg {rotate:45deg}
-.engineering-offers summary:is(:hover,:focus-visible) {color:#ffad7e}
-.engineering-offers details p {
-  padding:0 28px 18px 0;color:#cfceca;line-height:1.7;max-width:60ch;text-wrap:pretty;
-}
+.catalog-art {display:grid;width:100%;aspect-ratio:160/112;flex:none;pointer-events:none}
+.catalog-art>svg,.catalog-art>span {grid-area:1/1;width:100%;height:100%}
+.catalog-art:has(>span>svg)>svg {visibility:hidden}
+:is(.engineering-solutions,.engineering-services) .division-head {margin:12px 0 24px;align-items:center;flex-direction:row}
+.offer-toggle {min-height:44px;padding-inline:0;font-size:14px;color:var(--color-link)}
+.engineering-solutions .offer-toggle {color:#ffad7e}
+:is(#solutions-list,#services-list) summary:focus-visible {outline-offset:3px}
+:is(#solutions-list,#services-list) details[open] summary .lucide-plus {rotate:45deg}
 
-.engineering-fields {
-  grid-template-columns:minmax(0,1.9fr) minmax(275px,1fr);
-  border-bottom:1px solid var(--line);
+/* The illustration follows whichever solution the visitor is reading. */
+.engineering-solutions .frame {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);align-items:start;gap:9%;
 }
-.engineering-fields h2 {margin-bottom:24px}
-.technology-group {
-  display:grid;grid-template-columns:26% minmax(0,1fr);gap:4%;
-  border-top:1px solid var(--line);padding-block:15px;
+#solutions-list {border-bottom:1px solid #ffffff30}
+#solutions-list details {border-top:1px solid #ffffff30}
+#solutions-list summary {
+  min-height:54px;gap:20px;padding-block:12px;
+  font:500 18px/1.35 var(--font-display);letter-spacing:-.025em;
 }
-.technology-group:last-child {padding-bottom:0}
-.technology-group h3 {font-size:16px;line-height:1.55;letter-spacing:-.025em}
-.technology-group ul {
-  display:flex;flex-wrap:wrap;gap:2px 21px;overflow:hidden;
-  line-height:1.8;color:var(--color-graphite);
+#solutions-list summary span {font:12px var(--font-mono);color:#aba9a6}
+#solutions-list summary svg {margin-left:auto;flex:none;color:#ffad7e}
+#solutions-list summary:is(:hover,:focus-visible),#solutions-list details[data-selected=true] summary {color:#ffad7e}
+#solutions-list details[data-selected=true] summary span {color:currentColor}
+.solution-detail {padding:0 24px 20px 34px;color:#d4d3cf;line-height:1.65;font-size:15px}
+.inline-example,.service-example {border-left:2px solid var(--color-signal);padding-left:14px;margin-top:14px}
+.solution-focus {
+  position:sticky;top:calc(80px + max(0px, (100vh - 680px) / 2));margin-block:clamp(0px,3vw,44px);
+  border-radius:18px;overflow:hidden;background:var(--color-paper);color:var(--color-ink);
 }
-.technology-group li {position:relative}
-.technology-group li::before {
-  content:'';position:absolute;left:-12px;top:.8em;width:3px;height:3px;
-  border-radius:50%;background:#aaa79e;
+.solution-drawing,.inline-scene {
+  display:grid;place-items:center;
+  background:radial-gradient(#752d131f .9px,transparent 1px) center/16px 16px,linear-gradient(125deg,#fff6e6,#ffdcc0);
 }
-.engineering-fields #industries {display:flex;flex-direction:column}
-.engineering-fields #industries ul {
-  flex:1;display:grid;align-content:space-between;gap:12px;
-  border-top:1px solid var(--line);padding-top:16px;
-}
-.engineering-fields #industries li {display:flex;align-items:center;gap:12px;line-height:1.5}
-.engineering-fields #industries svg {flex:none;color:var(--color-link)}
-
-@media (scripting:none) {
-  .engineering-offers button {display:none}
-}
-@media (prefers-reduced-motion:no-preference) {
-  .engineering-offers summary svg {transition:rotate .25s ease}
-  .engineering-offers summary {transition:color .18s ease}
-  .engineering-offers details[open] p {animation:reveal-menu .2s ease-out}
-  @supports (interpolate-size:allow-keywords) {
-    .engineering-offers details::details-content {
-      interpolate-size:allow-keywords;block-size:0;overflow:clip;
-      transition:block-size .23s ease,content-visibility .23s allow-discrete;
-    }
-    .engineering-offers details[open]::details-content {block-size:auto}
+.solution-drawing {padding:clamp(30px,4vw,52px)}
+.solution-drawing .catalog-art {width:min(100%,330px);filter:drop-shadow(0 10px 9px #77472a1f)}
+.solution-focus figcaption {padding:clamp(22px,2.5vw,36px);min-height:176px}
+.solution-focus figcaption span {font:550 clamp(22px,2vw,28px)/1.15 var(--font-display);letter-spacing:-.04em}
+.solution-focus p {font-size:16px;line-height:1.65;color:var(--color-graphite);margin-top:12px;text-wrap:pretty}
+.inline-scene {display:none}
+@media(min-width:761px) and (scripting:enabled) {
+  /* The example is shown alongside the illustration. Keep the list still as focus changes. */
+  #solutions-list .inline-example {
+    position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;margin:0;
   }
 }
-@media (max-width:960px) {
-  .engineering-offers,.engineering-fields {column-gap:5%}
-  .technology-group {grid-template-columns:minmax(0,1fr);gap:4px;padding-block:12px}
+
+/* Each service has its own diagram, definition and practical example. */
+#services-list,.industry-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4%}
+#services-list details {border-top:1px solid var(--line);padding-block:24px 32px}
+#services-list summary {display:grid;gap:10px}
+#services-list .catalog-art {width:134px;margin:0 0 10px -7px}
+.service-title {
+  display:flex;justify-content:space-between;align-items:start;gap:10px;
+  font:550 clamp(19px,1.55vw,22px)/1.3 var(--font-display);letter-spacing:-.035em;
 }
-@media (max-width:760px) {
-  .engineering-offers,.engineering-fields {grid-template-columns:minmax(0,1fr)}
-  .engineering-offers .division-head {margin:6px 0 12px}
-  .engineering-offers summary {font-size:16px;min-height:48px}
-  .engineering-fields h2 {margin-bottom:18px}
-  .engineering-fields #industries ul {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .engineering-fields #industries li {align-items:start;gap:8px}
-  .engineering-fields #industries svg {margin-top:2px}
+.service-title svg {flex:none;color:var(--color-link);margin-top:3px}
+.service-description,.service-example,.industry-grid p {
+  font-size:15px;line-height:1.65;color:var(--color-graphite);text-wrap:pretty;
 }
-@media (max-width:380px) {
-  .engineering-fields #industries ul {grid-template-columns:minmax(0,1fr);gap:14px}
+.service-example {color:var(--color-ink)}
+#services-list details[open] .service-title {color:var(--color-link)}
+.engineering-industries {background:#f6f4ef;border-block:1px solid var(--line)}
+.industry-grid {gap:0 3%;margin-top:32px}
+.industry-grid article {
+  display:grid;grid-template-columns:26% minmax(0,1fr);gap:6%;align-items:start;
+  border-top:1px solid #d7d4cb;padding:28px 0;
+}
+.industry-grid h3 {font-size:19px;line-height:1.25;letter-spacing:-.03em}
+.industry-grid p {margin-top:8px;font-size:14px}
+@media(max-width:980px) {
+  .engineering-solutions .frame {gap:6%}
+  .industry-grid,#services-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px), (scripting:none) {
+  .engineering-solutions .frame {grid-template-columns:1fr}
+  .solution-focus {display:none}
+  .inline-scene {display:grid;padding:18px;margin-bottom:16px;border-radius:12px}
+  .inline-scene .catalog-art {width:min(74%,210px)}
+  .solution-detail {padding:0 0 22px}
+  #solutions-list summary {gap:14px;font-size:17px}
+  :is(.engineering-solutions,.engineering-services) .division-head {margin:6px 0 16px}
+}
+@media(max-width:640px) {
+  .industry-grid,#services-list {grid-template-columns:minmax(0,1fr)}
+  .industry-grid {margin-top:22px}
+  .industry-grid article {grid-template-columns:min(26%,100px) minmax(0,1fr);gap:16px;padding-block:22px}
+  #services-list details {padding:20px 0}
+  #services-list summary {grid-template-columns:min(26%,100px) minmax(0,1fr);gap:8px 16px}
+  #services-list .catalog-art {grid-row:1/3;width:100%;align-self:start;margin:0}
+  .service-title {font-size:18px;gap:5px}
+  .service-title svg {margin-top:1px}
+  .service-description,.service-example {font-size:14px}
+}
+@media(scripting:none) {.offer-toggle {display:none}}
+@media(prefers-reduced-motion:no-preference) {
+  :is(#solutions-list,#services-list) summary .lucide-plus {transition:rotate .2s ease-out}
+  #solutions-list summary {transition:color .18s ease}
+  .solution-focus figcaption,.service-example,.solution-detail {animation:topic-in .24s ease-out}
 }

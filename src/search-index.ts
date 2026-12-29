@@ -20,7 +20,7 @@ const destinations: Destination[] = [
       return {
         title, path, brand: page.id, group: preview ? 'Product previews' : 'Projects',
         details: [page.domain, ...('example' in page ? [page.example] : []),
-          ...(preview ? [page.summary] : []), description, label],
+          ...(preview ? [page.summary,'Upcoming products'] : []), description, label],
       };
     }
     if (['research', 'engineering', 'ventures'].includes(id)) {
@@ -44,8 +44,6 @@ const destinations: Destination[] = [
   { title: 'Industries', path: '/engineering/#industries', group: 'Engineering', details: industries },
   { title: 'Project planner', path: '/engineering/#capabilities', group: 'Engineering',
     details: ['Plan a first release with Knoxpo Engineering.'] },
-  { title: 'Upcoming products', path: '/ventures/#upcoming', group: 'Product previews',
-    details: ['Knoxpo Ventures · Early beta'] },
 ];
 
 // Keep the small index in memory. An empty search lists the divisions and their products.

@@ -57,11 +57,11 @@ function animation(name:SymbolName) {
   };
 }
 
-export function MotionMark({name='spark'}:{name?:SymbolName}) {
+export function useMotionArt<T>(source:T, build:(value:T)=>object) {
   const host = useRef<HTMLSpanElement>(null);
   useEffect(()=>{
     const node = host.current!;
-    const target = node.closest<HTMLElement>('a,button,article') ?? node;
+    const target = node.closest<HTMLElement>('a,button,article,details,[data-art-trigger]') ?? node;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let player:AnimationItem|undefined;
     let visible = false;
@@ -77,14 +77,17 @@ export function MotionMark({name='spark'}:{name?:SymbolName}) {
       try {
         const {default:lottie} = await import('lottie-web/build/player/lottie_light');
         if (!visible || disposed || reduce.matches) return;
-        player = lottie.loadAnimation({container:node,renderer:'svg',loop:false,autoplay:true,animationData:animation(name)});
+        player = lottie.loadAnimation({container:node,renderer:'svg',loop:false,autoplay:true,animationData:build(source)});
       } catch {
         // The static SVG remains available if the optional player cannot load.
       } finally { loading = false; }
     }
     const sync = () => {
       if (visible && !reduce.matches) void play();
-      else player?.goToAndStop(0,true);
+      else if (player) {
+        player.destroy();
+        player=undefined;
+      }
     };
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
     const stopObserving = observeAfterOpening(observer, node);
@@ -99,7 +102,12 @@ export function MotionMark({name='spark'}:{name?:SymbolName}) {
       target.removeEventListener('focusin',play);
       player?.destroy();
     };
-  },[name]);
+  },[source,build]);
+  return host;
+}
+
+export function MotionMark({name='spark'}:{name?:SymbolName}) {
+  const host = useMotionArt(name,animation);
   return <span className="motion-mark" aria-hidden>
     <svg viewBox="-20 -20 40 40" fill="none" stroke="#ff6b1e" strokeLinecap="round" strokeLinejoin="round"
       strokeWidth={name==='spark'||name==='ventures'?4:2.6}>

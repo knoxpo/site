@@ -25,10 +25,9 @@ type SiteProps = { base: string; page?: Page };
 
 const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
 
-function createLinks(base: string, currentPage?: string) {
+function createLinks(base: string) {
   return function Link({ to, children, className }: LinkProps) {
-    return <a {...linkProps(base, to)} className={className}
-      aria-current={to === currentPage ? 'page' : undefined}>{children}</a>;
+    return <a {...linkProps(base, to)} className={className}>{children}</a>;
   };
 }
 
@@ -61,7 +60,7 @@ function Navigation({ base, page }: SiteProps) {
         if (!(panel instanceof HTMLDetailsElement)) continue;
         if (event instanceof KeyboardEvent) {
           if (event.key !== 'Escape') continue;
-          panel.querySelector('summary')?.focus();
+          panel.querySelector('summary')?.focus({ preventScroll: true });
         } else if (event.target instanceof Node && panel.contains(event.target)) continue;
         panel.open = false;
       }
@@ -111,8 +110,8 @@ function Navigation({ base, page }: SiteProps) {
     </div>
   </header>;
 }
-function Footer({ base, page }: SiteProps) {
-  const Link = createLinks(base, page?.path);
+function Footer({ base }: SiteProps) {
+  const Link = createLinks(base);
   return (
     <footer className="directory" id="footer">
       <div className="frame footer-main">
@@ -321,7 +320,7 @@ export async function renderSite({ base, page }: SiteProps) {
       <main id="main" data-page={page?.id}>
         {content}
       </main>
-      <Footer base={base} page={page} />
+      <Footer base={base} />
     </>
   );
 }

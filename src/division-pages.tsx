@@ -26,9 +26,9 @@ const heroes = {
   ventures: {
     name: 'Knoxpo Ventures',
     heading: 'Products for the way businesses work',
-    lead: 'Bidancer helps buyers and suppliers find each other and compare offers. Preview four upcoming tools for keeping the books, managing team projects, creating contracts and signing documents online.',
+    lead: 'Find suppliers and compare offers with Bidancer. Preview Finopser for bookkeeping, Planner for team projects, eContract for drafting agreements and eSign for collecting signatures.',
     primary: ['Meet Bidancer',bidancer.path],
-    secondary: ['Upcoming products','#upcoming'],
+    secondary: ['Explore product previews','#finopser'],
   },
 } as const;
 
@@ -72,7 +72,7 @@ const engagements = [
 export function Engineering({base}:Props) {
   return <>
     <Hero base={base} kind="engineering"/>
-    <EngineeringCatalog/>
+    <EngineeringCatalog base={base}/>
     <ProjectPlanner base={base}/>
     <section className="frame division-section division-split" id="process">
       <div>
@@ -128,7 +128,6 @@ const tradeTools = [
 export function Ventures({base}:Props) {
   return <>
     <Hero base={base} kind="ventures"/>
-    <UpcomingProducts base={base}/>
     <div className="feature-ink"><VentureStory base={base}/></div>
     <section className="frame division-section market-tools" id="marketplace">
       <p className="eyebrow"><span/>Inside the marketplace</p>
@@ -141,7 +140,8 @@ export function Ventures({base}:Props) {
         </article>)}
       </div>
     </section>
-    <section className="frame division-section division-split venture-partners">
+    <UpcomingProducts base={base}/>
+    <section className="frame division-section division-split venture-partners" id="partnerships">
       <div>
         <p className="eyebrow"><span/>Partnerships</p>
         <h2>Where does a deal get stuck?</h2>
@@ -154,6 +154,6 @@ export function Ventures({base}:Props) {
         <a className="text-link" href={href(base,'/partnerships/')}>How we partner <ArrowRight aria-hidden size={16}/></a>
       </div>
     </section>
-    <Invitation base={base} heading="Bring us a trade problem." detail="Tell us who’s buying, who’s supplying and what slows them down." label="Talk to ventures" path="/contact/#partnerships"/>
+    <Invitation base={base} heading="Interested in a product?" detail="Tell us which product you’d like to try or how you’d like to work together." label="Talk to ventures" path="/contact/#partnerships"/>
   </>;
 }

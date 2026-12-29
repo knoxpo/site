@@ -4,8 +4,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
 import { Study } from './assembly';
 import { divisions } from './content';
 import { externalLink, href, linkProps } from './routes';
-import { projectPages, researchProjects } from './projects';
+import { projectPages, researchProjects, upcoming } from './projects';
 import { ProjectMark } from './brand';
+
+const directory = [...projectPages, ...upcoming];
 
 export function ProjectDirectory({base}:{base:string}) {
   const [paused,setPaused] = useState(false);
@@ -17,7 +19,7 @@ export function ProjectDirectory({base}:{base:string}) {
     <div className="project-window">
       <div className="project-rail">
         {['original','copy'].map(row=><div key={row} className="project-row" aria-hidden={row==='copy' || undefined}>
-          {projectPages.map(project=><a key={project.id} href={href(base,project.path)}
+          {directory.map(project=><a key={project.id} href={href(base,project.path)}
             tabIndex={row==='copy' ? -1 : undefined}>
             <ProjectMark base={base} id={project.id}/>{project.title}<ArrowRight size={16} aria-hidden/>
           </a>)}
@@ -34,7 +36,7 @@ export function ProjectDirectory({base}:{base:string}) {
 const highlights = [
   [['All projects','/research/#projects'],['Publications','/publications/']],
   [['Services','/engineering/#services'],['How we work','/engineering/#process']],
-  [['Meet Bidancer','/ventures/bidancer/'],['Upcoming products','/ventures/#upcoming']],
+  [['Meet Bidancer','/ventures/bidancer/'],['Product previews','/ventures/#finopser']],
 ];
 
 export function Showcase({base}:{base:string}) {

@@ -1,88 +1,103 @@
 import { useRef, useState } from 'react';
-import {
-  Banknote, Building2, Factory, Film, GraduationCap, HeartPulse, Megaphone, MessagesSquare,
-  Plane, Plus, ShoppingCart, Trophy, Utensils,
-} from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import { Button } from './components/ui/button';
-import { industries, services, solutions, technologies } from './engineering-catalog';
+import { industries, industryExamples, services, solutions } from './engineering-catalog';
+import { TechnologyShowcase } from './technology-showcase';
+import { CatalogIllustration } from './catalog-illustration';
+import { solutionArt } from './solution-art';
+import { serviceArt } from './service-art';
+import { industryArt } from './industry-art';
 
-const industryIcons = {
-  Healthcare: HeartPulse,
-  Fintech: Banknote,
-  'Food and beverage': Utensils,
-  Manufacturing: Factory,
-  'E-commerce': ShoppingCart,
-  'Travel and hospitality': Plane,
-  Entertainment: Film,
-  'Real estate': Building2,
-  'Social media and communication': MessagesSquare,
-  Education: GraduationCap,
-  Sports: Trophy,
-  Marketing: Megaphone,
-};
-
-const offerings = {
-  solutions: { title: 'Solutions', label: 'What we build', items: solutions },
-  services: { title: 'Services', label: 'How we can help', items: services },
-};
-
-function OfferingList({ id }: { id: keyof typeof offerings }) {
-  const { title, label, items } = offerings[id];
+function useDisclosures(id:'solutions'|'services') {
   const list = useRef<HTMLDivElement>(null);
-  const [allOpen, setAllOpen] = useState(false);
+  const [allOpen,setAllOpen] = useState(false);
+  const toggle = <Button variant="link" className="offer-toggle" aria-controls={id+'-list'}
+    onClick={()=>list.current?.querySelectorAll('details').forEach(item=>{item.open=!allOpen})}>
+    {allOpen ? <Minus aria-hidden/> : <Plus aria-hidden/>}
+    {allOpen?'Collapse all':'Expand all'}<span className="sr-only"> {id}</span>
+  </Button>;
+  const sync = () => setAllOpen(!list.current?.querySelector('details:not([open])'));
+  return {list,toggle,sync};
+}
 
-  // Individual disclosures also work without JavaScript and support find-in-page.
-  function toggleAll() {
-    list.current?.querySelectorAll('details').forEach(item => { item.open = !allOpen; });
-  }
-
-  return <section id={id} aria-labelledby={id + '-heading'}>
-    <p className="eyebrow"><span/>{label}</p>
-    <div className="division-head">
-      <h2 id={id + '-heading'}>{title}</h2>
-      <Button variant="link" aria-controls={id + '-list'} onClick={toggleAll}>
-        {allOpen ? 'Collapse all' : 'Expand all'}<span className="sr-only"> {id}</span>
-      </Button>
+function Solutions() {
+  const [selected,select] = useState(0);
+  const {list,toggle,sync} = useDisclosures('solutions');
+  const current=solutions[selected];
+  return <section id="solutions" className="feature-ink engineering-solutions" aria-labelledby="solutions-heading">
+    <div className="frame division-section">
+      <div>
+        <p className="eyebrow"><span/>What we build</p>
+        <div className="division-head"><h2 id="solutions-heading">Solutions</h2>{toggle}</div>
+        <div ref={list} id="solutions-list">
+          {solutions.map(({title,description,example},i)=>
+            <details key={title} open={i===0} onToggle={sync} data-selected={i===selected}>
+              <summary onClick={()=>select(i)} onFocus={()=>select(i)}>
+                <span aria-hidden>{String(i+1).padStart(2,'0')}</span>
+                {title}<Plus aria-hidden size={19}/>
+              </summary>
+              <div className="solution-detail">
+                <div className="inline-scene"><CatalogIllustration scene={solutionArt[title]}/></div>
+                <p>{description}</p>
+                <p className="inline-example">{example}</p>
+              </div>
+            </details>
+          )}
+        </div>
+      </div>
+      <figure className="solution-focus" data-art-trigger="" aria-hidden>
+        <div className="solution-drawing">
+          <CatalogIllustration scene={solutionArt[current.title]}/>
+        </div>
+        <figcaption key={current.title}>
+          <span>{current.title}</span>
+          <p>{current.example}</p>
+        </figcaption>
+      </figure>
     </div>
-    <div ref={list} id={id + '-list'}>
-      {items.map(({ title, description }, index) =>
-        <details key={title} open={index === 0}
-          onToggle={() => setAllOpen(!list.current?.querySelector('details:not([open])'))}>
-          <summary>{title}<Plus aria-hidden size={18}/></summary>
-          <p>{description}</p>
+  </section>;
+}
+
+function Services() {
+  const {list,toggle,sync} = useDisclosures('services');
+  return <section id="services" className="frame division-section engineering-services" aria-labelledby="services-heading">
+    <p className="eyebrow"><span/>How we can help</p>
+    <div className="division-head"><h2 id="services-heading">Services</h2>{toggle}</div>
+    <div ref={list} id="services-list">
+      {services.map(({title,description,example})=>
+        <details key={title} onToggle={sync}>
+          <summary>
+            <CatalogIllustration scene={serviceArt[title]}/>
+            <span className="service-title">{title}<Plus aria-hidden size={19}/></span>
+            <span className="service-description">{description}</span>
+          </summary>
+          <p className="service-example">{example}</p>
         </details>
       )}
     </div>
   </section>;
 }
 
-export function EngineeringCatalog() {
-  return <>
-    <div className="feature-ink">
-      <div className="frame division-section engineering-offers">
-        <OfferingList id="solutions"/>
-        <OfferingList id="services"/>
+function Industries() {
+  return <section id="industries" className="engineering-industries" aria-labelledby="industries-heading">
+    <div className="frame division-section">
+      <p className="eyebrow"><span/>Software in everyday use</p>
+      <h2 id="industries-heading">Industries</h2>
+      <div className="industry-grid">
+        {industries.map(name=><article key={name}>
+          <CatalogIllustration scene={industryArt[name]}/>
+          <div><h3>{name}</h3><p>{industryExamples[name]}</p></div>
+        </article>)}
       </div>
     </div>
-    <div className="frame division-section engineering-fields">
-      <section id="technologies" aria-labelledby="technologies-heading">
-        <h2 id="technologies-heading">Technologies</h2>
-        {technologies.map(({ title, items }) =>
-          <div className="technology-group" key={title}>
-            <h3>{title}</h3>
-            <ul>{items.map(item => <li key={item}>{item}</li>)}</ul>
-          </div>
-        )}
-      </section>
-      <section id="industries" aria-labelledby="industries-heading">
-        <h2 id="industries-heading">Industries</h2>
-        <ul>
-          {industries.map(industry => {
-            const Icon = industryIcons[industry];
-            return <li key={industry}><Icon aria-hidden size={18} strokeWidth={1.65}/>{industry}</li>;
-          })}
-        </ul>
-      </section>
-    </div>
+  </section>;
+}
+
+export function EngineeringCatalog({base}:{base:string}) {
+  return <>
+    <Solutions/>
+    <Services/>
+    <TechnologyShowcase base={base}/>
+    <Industries/>
   </>;
 }

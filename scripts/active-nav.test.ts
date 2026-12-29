@@ -7,10 +7,9 @@ test('project pages select exactly one local navigation item', () => {
   for (const page of [...researchProjects, ...upcoming, bidancer]) {
     const current = currentLinkFor(page);
     const links = localMenus[page.division].filter(([, url]) => current(url));
-    const expected = page.division === 'research' ? 'Projects' :
-      'preview' in page ? 'Upcoming products' : 'Bidancer';
+    const expected = page.division === 'research' ? 'Projects' : page.title.replace(/^Knoxpo /,'');
     expect(links.map(([name]) => name)).toEqual([expected]);
-    expect(current(links[0][1])).toBe(page === bidancer ? 'page' : 'location');
+    expect(current(links[0][1])).toBe(page.division === 'ventures' ? 'page' : 'location');
   }
 });
 
