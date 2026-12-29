@@ -1,20 +1,20 @@
 import { createRouteMatcher, defineRoutes, RouteError } from '@joinbud/router';
 
 export const sections = [
-  { id: 'home', path: '/', title: 'Knowledge into power.', label: 'Home', description: 'Knoxpo develops foundational technologies, engineers software and systems, and builds commercial products.' },
-  { id: 'research', path: '/research/', title: 'Developing foundational technologies.', label: 'Research', description: 'Explore Knoxpo Research across embedded systems, developer infrastructure, and data interoperability.' },
-  { id: 'engineering', path: '/engineering/', title: 'Engineering for real needs.', label: 'Engineering', description: 'Knoxpo Engineering designs and builds software products, architectures, and specialized solutions.' },
-  { id: 'ventures', path: '/ventures/', title: 'Building products with purpose.', label: 'Ventures', description: 'Meet Knoxpo’s commercial ventures, starting with Bidancer.' },
-  { id: 'publications', path: '/publications/', title: 'Research and evidence.', label: 'Publications', description: 'Read technical notes, architecture decisions, and measurement records from Knoxpo.' },
-  { id: 'about', path: '/about/', title: 'One Knoxpo. Three mandates.', label: 'About', description: 'Learn how Knoxpo researches, engineers, and commercializes technology.' },
-  { id: 'contact', path: '/contact/', title: 'Let’s get in touch.', label: 'Contact', description: 'Reach the right Knoxpo team for your project, research, partnership, or general inquiry.' },
-  { id: 'open-source', path: '/open-source/', title: 'Build with our public work.', label: 'Open Source', description: 'Find public repositories, documentation, and contribution paths for Knoxpo projects.' },
-  { id: 'insights', path: '/insights/', title: 'News from Knoxpo.', label: 'Insights', description: 'Company, engineering, and research updates from Knoxpo.' },
-  { id: 'careers', path: '/careers/', title: 'Work with Knoxpo.', label: 'Careers', description: 'Explore research, engineering, and product work at Knoxpo.' },
-  { id: 'partnerships', path: '/partnerships/', title: 'Let’s build together.', label: 'Partnerships', description: 'Work with Knoxpo on research, engineering, and commercial partnerships.' },
+  { id: 'home', path: '/', title: 'Knowledge into power.', label: 'Home', description: 'Knoxpo researches computing systems, builds software for clients and develops products for businesses.' },
+  { id: 'research', path: '/research/', title: 'How do systems behave at their limits?', label: 'Research', description: 'We study how devices recover from a failed update, how applications react to change and how data moves between databases.' },
+  { id: 'engineering', path: '/engineering/', title: 'Software built around your business.', label: 'Engineering', description: 'We work with your team to design software, connect existing systems and bring web and mobile products into production.' },
+  { id: 'ventures', path: '/ventures/', title: 'A better way to find a trading partner.', label: 'Ventures', description: 'Our first venture, Bidancer, connects verified businesses. Buyers can describe what they need and suppliers can respond to a specific opportunity.' },
+  { id: 'publications', path: '/publications/', title: 'Inside the work.', label: 'Publications', description: 'Read the decisions behind JoinBud, inspect measurements from Auris and see how we interpret a test result.' },
+  { id: 'about', path: '/about/', title: 'Where Knoxpo began.', label: 'About', description: 'We started by building software for clients. Today we also investigate the systems underneath that software and run a business platform of our own.' },
+  { id: 'contact', path: '/contact/', title: 'What are you working on?', label: 'Contact', description: 'Choose a topic to start an email with the right team. A short description of the problem is enough to get started.' },
+  { id: 'open-source', path: '/open-source/', title: 'Explore the code.', label: 'Open Source', description: 'Read the source, reproduce a test or bring a question to the maintainers. Each project has its own tools and contribution process.' },
+  { id: 'insights', path: '/insights/', title: 'From inside Knoxpo.', label: 'Insights', description: 'Follow the people, projects and decisions shaping our research, engineering and commercial work.' },
+  { id: 'careers', path: '/careers/', title: 'Work with us.', label: 'Careers', description: 'Our projects range from embedded software to business marketplaces. Explore the kind of problems you could work on at Knoxpo.' },
+  { id: 'partnerships', path: '/partnerships/', title: 'Find a shared problem.', label: 'Partnerships', description: 'Collaborate on a research question, connect software across teams or explore a commercial opportunity with Bidancer.' },
 ] as const;
 
-export const primaryNav = sections.slice(1, 7);
+
 
 export const articles = [
   { id: 'embedded-validation', path: '/publications/validating-embedded-systems/', title: 'How we validate embedded systems', label: 'Publications', description: 'What hardware and emulator tests can tell us about an embedded operating system.' },

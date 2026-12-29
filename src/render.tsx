@@ -4,10 +4,18 @@ import { findPage, href, legacy, pages } from './routes';
 import type { Page } from './routes';
 
 const opening = `try {
-  if (matchMedia('(prefers-reduced-motion: no-preference)').matches &&
-      !sessionStorage.getItem('knoxpo-assembly')) {
-    sessionStorage.setItem('knoxpo-assembly', 'seen');
-    document.documentElement.classList.add('hero-assemble');
+  if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+      !sessionStorage.getItem('knoxpo-x')) {
+    sessionStorage.setItem('knoxpo-x', 'seen');
+    const root = document.documentElement;
+    root.classList.add('opening-active');
+    const finish = () => {
+      root.classList.remove('opening-active');
+      for (const event of events) window.removeEventListener(event, finish);
+    };
+    const events = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
+    for (const event of events) window.addEventListener(event, finish, { passive: true });
+    setTimeout(finish, 3700);
   }
 } catch {}`;
 

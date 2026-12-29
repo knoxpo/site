@@ -1,11 +1,12 @@
-import { Assembly, Study } from './assembly';
+import { Explorer, Guide } from './explore';
+import { Assembly, Opening } from './assembly';
 import { signal } from '@joinbud/delta';
 import { useDeltaValue } from '@joinbud/delta-react';
 import { marked } from 'marked';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { contacts, divisions, launchArticle, projects, publications, services } from './content';
-import { href, primaryNav, sections } from './routes';
+import { href, sections } from './routes';
 import privacy from './content/privacy-policy.html?raw';
 import terms from './content/terms-and-conditions.html?raw';
 import type { Page } from './routes';
@@ -36,39 +37,60 @@ function Wordmark({ base }: { base: string }) {
 }
 
 function Navigation({ base, page }: SiteProps) {
-  const menu = useRef<HTMLDetailsElement>(null);
+  const header = useRef<HTMLElement>(null);
   const [isOpen] = useState(() => signal(false));
   const open = useDeltaValue(isOpen);
+  const company = sections.filter(item => ['about','insights','partnerships','careers'].includes(item.id));
+  const work = sections.filter(item => ['research','engineering','ventures','publications','open-source'].includes(item.id));
 
-  function links() {
-    return primaryNav.map((item) => (
-      <a key={item.id} href={href(base, item.path)}
-        className={item.id === 'contact' ? 'header-contact' : undefined}
-        aria-current={page?.path === item.path ? 'page' : undefined}>
-        {item.label}{item.id === 'contact' && <Arrow external />}
-      </a>
-    ));
+  useEffect(() => {
+    const close = (event: Event) => {
+      for (const panel of header.current?.querySelectorAll('details[open]') ?? []) {
+        if (!(panel instanceof HTMLDetailsElement)) continue;
+        if (event instanceof KeyboardEvent) {
+          if (event.key !== 'Escape') continue;
+          panel.querySelector('summary')?.focus();
+        } else if (panel.contains(event.target as Node)) continue;
+        panel.open = false;
+      }
+    };
+    document.addEventListener('keydown',close);
+    document.addEventListener('pointerdown',close);
+    document.addEventListener('focusin',close);
+    return () => {
+      document.removeEventListener('keydown',close);
+      document.removeEventListener('pointerdown',close);
+      document.removeEventListener('focusin',close);
+    };
+  }, []);
+
+  function link(item: typeof sections[number]) {
+    return <a key={item.id} href={href(base,item.path)}
+      aria-current={page?.path === item.path ? 'page' : undefined}>{item.label}</a>;
   }
 
-  return (
-    <header className="header">
-      <div className="frame header-inner">
-        <Wordmark base={base} />
-        <nav aria-label="Main" className="desktop-nav">{links()}</nav>
-        <details className="mobile-nav" ref={menu} onToggle={(event) => isOpen.set(event.currentTarget.open)}
-          onKeyDown={(event) => {
-            if (event.key !== 'Escape' || !menu.current?.open) return;
-            menu.current.open = false;
-            menu.current.querySelector('summary')?.focus();
-          }}>
-          <summary>{open ? 'Close' : 'Menu'} <span className="menu-mark" aria-hidden="true" /></summary>
-          <nav aria-label="Mobile main">{links()}</nav>
+  return <header className="header" ref={header}>
+    <div className="frame header-inner">
+      <Wordmark base={base} />
+      <nav aria-label="Main" className="desktop-nav">
+        {work.map(link)}
+        <details className="company">
+          <summary>Company</summary>
+          <div>{company.map(link)}</div>
         </details>
-      </div>
-    </header>
-  );
+      </nav>
+      <a className="header-contact" href={href(base,'/contact/')}>Contact <Arrow /></a>
+      <details className="mobile-nav" onToggle={event => isOpen.set(event.currentTarget.open)}>
+        <summary aria-label={open?'Close menu':'Open menu'}><span /></summary>
+        <nav aria-label="Mobile main">
+          <div>{work.map(link)}</div>
+          <div>{company.map(link)}</div>
+          <a className="text-link" href={href(base,'/contact/')}>Contact <Arrow /></a>
+        </nav>
+      </details>
+    </div>
+  </header>;
 }
-
 function Footer({ base }: { base: string }) {
   const Link = createLinks(base);
   return (
@@ -100,46 +122,39 @@ function Home({ base }: { base: string }) {
 
   return (
     <>
+      <Opening />
       <section className="frame home-hero" aria-labelledby="home-title">
         <div className="hero-copy">
-          <p className="eyebrow"><span />A research-driven technology company</p>
+          <p className="eyebrow"><span />Research-driven technology</p>
           <h1 id="home-title">Knowledge<br />into power<span className="hero-period">.</span></h1>
-          <p className="lede">Knoxpo researches computing systems, builds software with clients, and brings its own products to market.</p>
+          <p className="lede">We study how computing systems work, engineer software with clients and build products of our own.</p>
           <div className="actions">
-            <Link to="#work" className="button">Explore our work <Arrow /></Link>
-            <Link to="/contact/#engineering" className="secondary">Discuss a project <Arrow /></Link>
+            <Link to="#work" className="button">Explore our work <span aria-hidden="true">↓</span></Link>
+            <Link to="/contact/#engineering" className="text-link">Discuss a project <Arrow /></Link>
           </div>
         </div>
-        <div className="scene"><Assembly /></div>
-        <button type="button" className="replay" aria-label="Replay opening animation" title="Replay opening animation"
-          onClick={() => {
-            const root = document.documentElement;
-            root.classList.remove('hero-assemble');
-            void root.offsetWidth;
-            root.classList.add('hero-assemble');
-          }}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-            <path d="M3 4v6h6M3.5 10a9 9 0 1 1 1 7" />
-          </svg>
-        </button>
+        <Assembly />
       </section>
-      <div className="frame work-heading"><h2>Our work</h2></div>
-      <section className="frame divisions" id="work" aria-label="What we do">
-        {divisions.map((division) => (
-          <article className="division" key={division.name}>
-            <Study kind={division.icon} />
-            <h2><Link to={division.path}>{division.name}</Link></h2>
-            <p>{division.description}</p>
-            <Link to={division.path} className="text-link">{division.cta} <Arrow /></Link>
-          </article>
-        ))}
-      </section>
+      <nav className="frame index-strip" aria-label="Our work" id="work">
+        {divisions.map(item => <Link key={item.icon} to={'#'+item.icon}>{item.name} <span aria-hidden="true">↘</span></Link>)}
+      </nav>
+      <div className="chapters">
+        {divisions.map(item => <section key={item.icon} className="frame chapter" id={item.icon}>
+          <div>
+            <p className="eyebrow"><span/>Knoxpo {item.name}</p>
+            <h2>{item.label}</h2>
+            <p className="lede">{item.description}</p>
+            <Link className="text-link" to={item.path}>{item.cta} <Arrow /></Link>
+          </div>
+          <Explorer base={base} kind={item.icon} />
+        </section>)}
+      </div>
       <section className="feature">
         <div className="frame feature-inner">
           <div>
             <p className="eyebrow"><span />Knoxpo Research</p>
-            <h2>Research in the open.</h2>
-            <p className="lede">Find design decisions, experiments, and the evidence behind our work.</p>
+            <h2>What counts as a passing test?</h2>
+            <p className="lede">A test can pass in an emulator and still fail on a board. Our technical notes explain what we tested, where it ran and what we learned.</p>
             <Link to="/publications/" className="text-link">Browse publications <Arrow /></Link>
           </div>
           <Link to={feature.path} className="feature-story">
@@ -149,7 +164,7 @@ function Home({ base }: { base: string }) {
           </Link>
         </div>
       </section>
-      <Callout base={base} title="Working on something complex?" to="/contact/#engineering" label="Discuss a project" />
+      <Callout base={base} title="What would you like to build?" to="/contact/#engineering" label="Discuss a project" />
     </>
   );
 }
@@ -169,7 +184,7 @@ function Intro({ page, base }: { page: Page; base: string }) {
   const Link = createLinks(base);
   return (
     <section className="frame intro">
-      {divisions.filter(item => item.path === page.path).map(item => <Study key={item.icon} kind={item.icon} />)}
+      <div>
       <p className="eyebrow">
         <span />
         {article
@@ -182,6 +197,10 @@ function Intro({ page, base }: { page: Page; base: string }) {
         {article.author} <span aria-hidden="true">·</span> <time dateTime={article.date}>{dateFormat.format(new Date(article.date))}</time>
         {'version' in article && <> <span aria-hidden="true">·</span> Version {article.version}</>}
       </p>}
+      </div>
+      {(page.id === 'about' || page.id === 'careers' || page.id === 'partnerships' || page.id === 'open-source') &&
+        <Guide id={page.id} base={base}/>}
+      {divisions.filter(item => item.path === page.path).map(item => <Explorer key={item.icon} base={base} kind={item.icon} />)}
     </section>
   );
 }
@@ -229,6 +248,26 @@ function Article({ page, base }: { page: Page; base: string }) {
   return <div className="frame article-wrap"><article className="prose" dangerouslySetInnerHTML={{ __html: html }} /></div>;
 }
 
+function ContactAddress({ email, subject }: {email:string; subject:string}) {
+  const [message, show] = useState('Copy address');
+  useEffect(() => {
+    if (message === 'Copy address') return;
+    const timer = setTimeout(() => show('Copy address'), 3000);
+    return () => clearTimeout(timer);
+  }, [message]);
+  return <div className="actions">
+    <a className="text-link" href={'mailto:' + email + '?subject=' + encodeURIComponent(subject)}>{email} <Arrow external /></a>
+    <button type="button" className="copy" aria-live="polite" onClick={async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        show('Copied');
+      } catch {
+        show('Select the address to copy');
+      }
+    }}>{message}</button>
+  </div>;
+}
+
 function SectionContent({ page, base }: { page: Page; base: string }) {
   const Link = createLinks(base);
   switch (page.id) {
@@ -255,32 +294,39 @@ function SectionContent({ page, base }: { page: Page; base: string }) {
         <Callout base={base} title="Talk through your project with us." to="/contact/#engineering" label="Discuss a project" />
       </>;
     case 'ventures':
-      return <Rows title="Portfolio"><Item tag="A Knoxpo venture" title="Bidancer"
-        description="A B2B commerce platform for verified businesses. Bidancer helps buyers and suppliers discover products and services, publish inquiries and tenders, and engage through a verified business network.">
+      return <><Rows title="Portfolio"><Item tag="A Knoxpo venture" title="Bidancer"
+        description="A business looking for a supplier needs more than a directory. Bidancer brings company verification, enquiries and tenders into one place so buyers and suppliers can start with a clear requirement.">
         <Link className="text-link" to="https://bidancer.com/">Explore Bidancer <Arrow external /></Link>
-      </Item></Rows>;
+      </Item></Rows>
+      <Rows title="How businesses use Bidancer">
+        <Item title="For buyers" description="Describe a purchase, publish an enquiry or tender and find suppliers that offer the right products or services." />
+        <Item title="For suppliers" description="Present your offering to verified businesses and respond to buying requests that fit what you provide." />
+      </Rows>
+      <Callout base={base} title="Work with our ventures team." to="/partnerships/" label="Explore partnerships" /></>;
     case 'publications':
       return <PublicationList base={base} />;
     case 'open-source':
       return <Rows title="Projects and repositories">
         {projects.map((project) => <Item key={project.name} title={project.name} tag="By Knoxpo Research" description={project.description}>
           <div className="actions">
-            {'repository' in project && <Link className="text-link" to={project.repository}>Repository and licensing <Arrow external /></Link>}
+            {'repository' in project && <Link className="text-link" to={project.repository}>Browse source <Arrow external /></Link>}
+            {'repository' in project && <Link className="text-link" to={project.repository+'/issues'}>View issues <Arrow external /></Link>}
             <Link className="text-link" to={project.url}>Project site <Arrow external /></Link>
           </div>
         </Item>)}
       </Rows>;
     case 'insights':
-      return <Rows title="Latest updates">
+      return <><Rows title="Latest updates">
         <Item title={launchArticle.title} tag={launchArticle.type + ' / ' + dateFormat.format(new Date(launchArticle.date))} description={launchArticle.description}>
           <Link className="text-link" to={launchArticle.path}>Read the announcement <Arrow /></Link>
         </Item>
-      </Rows>;
+      </Rows>
+      <Callout base={base} title="Looking for technical notes?" to="/publications/" label="Browse publications" /></>;
     case 'about':
       return <>
         <Rows title="Our direction">
-          <Item title="From software engineering to original technology" description="Knoxpo grew through software and product engineering. Today that experience informs our research into foundational technology, our client work, and the commercial products we build." />
-          <Item title="How we choose what to build" description="We value efficient systems, interoperability, accessibility, and trust. We publish technical evidence where we can and describe the limits of what the evidence supports." />
+          <Item title="From software engineering to original technology" description="Building applications brought us close to the same questions across projects. What happens when a device fails? Which work should an application repeat when data changes? Those questions now have a home in Knoxpo Research." />
+          <Item title="How we choose what to build" description="For a client, we start with the job the software needs to do. For a research project, we start with a question we can test. For a venture, we look for a recurring problem that several businesses share." />
         </Rows>
         <Rows title="How Knoxpo works">
           {divisions.map((division) => <Item key={division.name} title={division.name} tag={division.label} description={division.description}>
@@ -291,7 +337,7 @@ function SectionContent({ page, base }: { page: Page; base: string }) {
     case 'careers':
       return <>
         <Rows title="Working at Knoxpo">
-          <Item title="Research, engineering, and product" description="Our teams work on foundational technologies, client software, and commercial products. We value careful technical decisions and clear communication across these disciplines." />
+          <Item title="Research, engineering, and product" description="A research engineer might reproduce a device failure. A product engineer might work out how a buyer compares suppliers. Both need to explain what they tried, what changed and how they know it worked." />
           <Item title="Open roles" description="We have no openings listed on this site. For general career inquiries, tell us what you’ve worked on and where you’d like to contribute.">
             <Link className="text-link" to="/contact/#careers">Contact us about careers <Arrow /></Link>
           </Item>
@@ -299,17 +345,20 @@ function SectionContent({ page, base }: { page: Page; base: string }) {
       </>;
     case 'partnerships':
       return <Rows title="Ways to work together">
-        <Item title="Research collaboration" description="Discuss a scoped research problem, shared validation work, or open-source collaboration with Knoxpo Research.">
+        <Item title="Research collaboration" description="Have a board, workload or test environment that could put one of our projects through its paces? Send us the question, the setup you can provide and what you hope to measure.">
           <Link className="text-link" to="/contact/#research">Contact Research <Arrow /></Link>
         </Item>
-        <Item title="Technology and commercial partnerships" description="Explore engineering collaboration, integrations, or partnerships connected to Knoxpo’s commercial products.">
+        <Item title="Technology and commercial partnerships" description="Tell us which systems need to work together, who uses them today and what a successful pilot would look like.">
           <Link className="text-link" to="/contact/#partnerships">Contact us about partnerships <Arrow /></Link>
         </Item>
       </Rows>;
     case 'contact':
       return <Rows title="Find the right team">
+        <nav className="jump" aria-label="Inquiry topics">
+          {contacts.map(contact => <a key={contact.id} href={'#'+contact.id}>{contact.title} ↓</a>)}
+        </nav>
         {contacts.map((contact) => <Item key={contact.id} title={contact.title} description={contact.description} id={contact.id}>
-          <Link className="text-link" to={'mailto:' + contact.email + '?subject=' + encodeURIComponent(contact.subject)}>{contact.email} <Arrow external /></Link>
+          <ContactAddress email={contact.email} subject={contact.subject}/>
         </Item>)}
         <Item title="Product support" description="Use the product’s official site to find its support and documentation.">
           <div className="actions">

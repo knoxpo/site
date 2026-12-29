@@ -6,7 +6,7 @@ export const projects = [
     name: 'Auris Micro OS',
     domain: 'Embedded systems',
     description: 'A small real-time operating system in Rust for resource-constrained embedded systems.',
-    evidence: 'The public repository documents the kernel, first supported chip, test runs, and current roadmap.',
+    evidence: 'Start with the ESP32 examples to see how the kernel schedules work and how a device can return to a previous firmware image.',
     url: 'https://auris.knoxpo.com/',
     repository: 'https://github.com/knoxpo/auris-micro-os',
   },
@@ -14,7 +14,7 @@ export const projects = [
     name: 'JoinBud',
     domain: 'Developer infrastructure',
     description: 'A TypeScript toolchain and React-based framework for building web and native applications.',
-    evidence: 'The project publishes package documentation, examples, and its development roadmap.',
+    evidence: 'Follow a route from a URL to a rendered screen, or inspect how Delta tracks the values a component reads.',
     url: 'https://joinbud.knoxpo.com/',
     repository: 'https://github.com/knoxpo/joinbud',
   },
@@ -22,15 +22,15 @@ export const projects = [
     name: 'Unified DB',
     domain: 'Data interoperability',
     description: 'Research into planning and managing schemas across database systems.',
-    evidence: 'The project site introduces the approach and the problems it is designed to address.',
+    evidence: 'The project explores how teams can compare a proposed schema with an existing database before applying changes.',
     url: 'https://unified-orm.knoxpo.com/',
   },
 ] as const;
 
 export const divisions = [
-  { name: 'Research', path: '/research/', label: 'Technology creation', description: 'Foundational work across embedded systems, developer infrastructure, and data.', cta: 'Explore research', icon: 'research' },
-  { name: 'Engineering', path: '/engineering/', label: 'Technology application', description: 'Software and architecture for real products and complex systems.', cta: 'Explore capabilities', icon: 'engineering' },
-  { name: 'Ventures', path: '/ventures/', label: 'Commercial products', description: 'Independent products built around specific market needs.', cta: 'Explore ventures', icon: 'ventures' },
+  { name: 'Research', path: '/research/', label: 'Start with a question.', description: 'What makes a system dependable? We investigate that question at three scales, from a single board to an application runtime to a database.', cta: 'Explore research', icon: 'research' },
+  { name: 'Engineering', path: '/engineering/', label: 'Build the software.', description: 'Your team may need a first release, a clearer architecture or a way to connect tools that grew apart. We work with you from the first design decision through delivery.', cta: 'Explore capabilities', icon: 'engineering' },
+  { name: 'Ventures', path: '/ventures/', label: 'Bring a product to market.', description: 'How does a buyer find a supplier they can trust? That question led us to Bidancer, a platform where verified businesses can find each other and discuss a specific need.', cta: 'Explore ventures', icon: 'ventures' },
 ] as const;
 
 export const publications = [
