@@ -1,3 +1,4 @@
+import { Assembly, Study } from './assembly';
 import { signal } from '@joinbud/delta';
 import { useDeltaValue } from '@joinbud/delta-react';
 import { marked } from 'marked';
@@ -93,21 +94,6 @@ function Footer({ base }: { base: string }) {
   );
 }
 
-function HeroArtwork({ base }: { base: string }) {
-  const large = href(base, '/art/planes-1440.webp');
-  const small = href(base, '/art/planes-768.webp');
-  return (
-    <div className="hero-art" aria-hidden="true">
-      <img src={large} alt="" width="1440" height="960" fetchPriority="high"
-        srcSet={small + ' 768w, ' + large + ' 1440w'}
-        sizes="(max-width: 720px) 100vw, (max-width: 1320px) 52vw, 670px" />
-      <div className="hero-half upper" />
-      <div className="hero-half lower" />
-      <div className="hero-seam" />
-    </div>
-  );
-}
-
 function Home({ base }: { base: string }) {
   const Link = createLinks(base);
   const feature = publications[0];
@@ -118,19 +104,30 @@ function Home({ base }: { base: string }) {
         <div className="hero-copy">
           <p className="eyebrow"><span />A research-driven technology company</p>
           <h1 id="home-title">Knowledge<br />into power<span className="hero-period">.</span></h1>
-          <p className="lede">We develop foundational technologies, engineer software and systems, and build commercial products.</p>
+          <p className="lede">Knoxpo researches computing systems, builds software with clients, and brings its own products to market.</p>
           <div className="actions">
             <Link to="#work" className="button">Explore our work <Arrow /></Link>
-            <Link to="/contact/#engineering" className="text-link">Discuss a project <Arrow /></Link>
+            <Link to="/contact/#engineering" className="secondary">Discuss a project <Arrow /></Link>
           </div>
         </div>
-        <HeroArtwork base={base} />
+        <div className="scene"><Assembly /></div>
+        <button type="button" className="replay" aria-label="Replay opening animation" title="Replay opening animation"
+          onClick={() => {
+            const root = document.documentElement;
+            root.classList.remove('hero-assemble');
+            void root.offsetWidth;
+            root.classList.add('hero-assemble');
+          }}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+            <path d="M3 4v6h6M3.5 10a9 9 0 1 1 1 7" />
+          </svg>
+        </button>
       </section>
+      <div className="frame work-heading"><h2>Our work</h2></div>
       <section className="frame divisions" id="work" aria-label="What we do">
         {divisions.map((division) => (
           <article className="division" key={division.name}>
-            <span className={'division-icon ' + division.icon} aria-hidden="true" />
-            <p className="eyebrow">{division.label}</p>
+            <Study kind={division.icon} />
             <h2><Link to={division.path}>{division.name}</Link></h2>
             <p>{division.description}</p>
             <Link to={division.path} className="text-link">{division.cta} <Arrow /></Link>
@@ -172,6 +169,7 @@ function Intro({ page, base }: { page: Page; base: string }) {
   const Link = createLinks(base);
   return (
     <section className="frame intro">
+      {divisions.filter(item => item.path === page.path).map(item => <Study key={item.icon} kind={item.icon} />)}
       <p className="eyebrow">
         <span />
         {article

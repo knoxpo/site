@@ -5,8 +5,8 @@ import type { Page } from './routes';
 
 const opening = `try {
   if (matchMedia('(prefers-reduced-motion: no-preference)').matches &&
-      !sessionStorage.getItem('knoxpo-opening')) {
-    sessionStorage.setItem('knoxpo-opening', 'seen');
+      !sessionStorage.getItem('knoxpo-assembly')) {
+    sessionStorage.setItem('knoxpo-assembly', 'seen');
     document.documentElement.classList.add('hero-assemble');
   }
 } catch {}`;
