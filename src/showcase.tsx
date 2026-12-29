@@ -1,47 +1,48 @@
-import { Atom, Boxes, Braces, Cpu, Database, GitBranch, Layers, Route, Server, Wind, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Atom, Braces, Route, Server, Wind, Zap } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
 import { Study } from './assembly';
 import { divisions, projects } from './content';
 import { auris, href } from './routes';
 
 const stack = [
-  [Boxes,'JoinBud'],[Route,'JoinBud Router'],[Zap,'Delta'],[Atom,'React'],[Braces,'TypeScript'],
-  [Wind,'Tailwind CSS'],[Layers,'Vite'],[Server,'Bun'],[GitBranch,'GitHub Actions'],[Cpu,'Rust'],[Database,'Unified DB'],
+  [Route,'JoinBud Router'],[Zap,'Delta'],[Atom,'React'],[Braces,'TypeScript'],
+  [Wind,'Tailwind CSS'],[Server,'Bun'],
 ] as const;
 
 export function Stack() {
   return <div className="toolstrip">
     <div className="frame">
-      <span className="eyebrow">Technology</span>
-      <div className="window" role="region" aria-label="Technology stack" tabIndex={0}><div className="belt">
-        {[0,1].map(copy=><div key={copy} aria-hidden={!!copy}>{stack.map(([Icon,name])=>
-          <span key={name}><Icon aria-hidden size={23}/>{name}</span>)}</div>)}
-      </div></div>
+      <span className="eyebrow" id="stack-label">Behind this site</span>
+      <ul aria-labelledby="stack-label">
+        {stack.map(([Icon,name])=><li key={name}><Icon aria-hidden size={17}/>{name}</li>)}
+      </ul>
     </div>
   </div>;
 }
 
 const highlights = [
   [['Auris Micro OS',auris.path],['JoinBud',projects[1].url],['Unified DB',projects[2].url]],
-  [['Client services','/engineering/#capabilities'],['Discuss a project','/contact/#engineering']],
+  [['Services','/engineering/#capabilities'],['How we work','/engineering/#process']],
   [['Visit Bidancer','https://bidancer.com/'],['Partnerships','/partnerships/']],
 ];
 
 export function Showcase({base}:{base:string}) {
   return <section id="work" className="divisions">
-    <Tabs defaultValue="research" className="frame">
+    <Tabs defaultValue="research" className="frame stacked-tabs">
       <TabsList aria-label="Knoxpo divisions">
         {divisions.map(item=><TabsTrigger value={item.icon} key={item.icon}>
           <span>Knoxpo </span>{item.name}
         </TabsTrigger>)}
       </TabsList>
-      {divisions.map((item,i)=><TabsContent value={item.icon} key={item.icon}>
+      {divisions.map((item,i)=><TabsContent keepMounted value={item.icon} key={item.icon}>
         <div>
           <h2>Knoxpo <em>{item.name}</em></h2>
           <p>{item.description}</p>
-          <a className="button" href={href(base,item.path)}>Explore Knoxpo {item.name} →</a>
-          <div className="actions">{highlights[i].map(([label,url])=>
-            <a key={label} href={href(base,url)}>{label} {url.startsWith('/')?'→':'↗'}</a>)}</div>
+          <a className="button" href={href(base,item.path)}>{item.cta}<ArrowRight aria-hidden size={16}/></a>
+          <div className="actions">{highlights[i].map(([label,url])=>{
+            const Icon = url.startsWith('/') ? ArrowRight : ArrowUpRight;
+            return <a key={label} href={href(base,url)}>{label}<Icon size={14} aria-hidden/></a>;
+          })}</div>
         </div>
         <Study kind={item.icon} step={i}/>
       </TabsContent>)}
@@ -84,9 +85,9 @@ export function Portfolio({base}:{base:string}) {
       <p>{project.description}</p>
       <p>{project.evidence}</p>
       <div>
-        {index===0 && <a className="text-link" href={href(base,auris.path)}>Explore Auris research →</a>}
-        <a className="text-link" href={project.url}>Visit {project.name} ↗</a>
-        {index===1 && <a className="text-link" href={projects[1].repository}>View source ↗</a>}
+        {index===0 && <a className="text-link" href={href(base,auris.path)}>Explore research <ArrowRight size={15} aria-hidden/></a>}
+        <a className="text-link" href={project.url} aria-label={project.name+' project site'}>Project site <ArrowUpRight size={15} aria-hidden/></a>
+        {index===1 && <a className="text-link" href={projects[1].repository}>View source <ArrowUpRight size={15} aria-hidden/></a>}
       </div>
     </article>)}</div>
   </section>;

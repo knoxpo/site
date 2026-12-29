@@ -1,0 +1,121 @@
+/* Preserve the space for the longest topic as visitors switch between examples. */
+.topic-explorer .explanation {display:grid;min-height:0}
+.topic-explorer .explanation>div {grid-area:1 / 1}
+.topic-explorer .explanation>div[aria-hidden=true] {visibility:hidden}
+.topic-explorer .text-link,.portfolio .text-link,.venture-story .text-link {gap:7px}
+.topic-explorer .study {height:clamp(168px,21vw,270px)}
+.topic-explorer .picker {
+  position:relative;isolation:isolate;flex-wrap:nowrap;gap:0;
+  border:1px solid #ffffff12;margin-bottom:18px;
+}
+.topic-explorer .picker::before {
+  content:'';position:absolute;z-index:-1;inset:4px auto 4px 4px;
+  width:calc((100% - 8px) / 3);border-radius:22px;background:#ff8038;
+}
+.topic-explorer .picker[data-index="1"]::before {transform:translateX(100%)}
+.topic-explorer .picker[data-index="2"]::before {transform:translateX(200%)}
+.topic-explorer .picker button {flex:1 1 0;min-width:0;padding-inline:3px;min-height:44px}
+.topic-explorer .picker button[aria-pressed=true],
+.topic-explorer .picker button[aria-pressed=true]:hover {background:#ff8038;color:#171717}
+.topic-explorer .picker button:focus-visible,.auris .device-toggle:focus-visible,
+.console button:focus-visible {outline:2px solid #ff9853;outline-offset:3px}
+@media (max-width:760px) {
+  .topic-explorer .study {height:clamp(152px,46vw,212px)}
+  .auris .actions {gap:8px 14px}
+  .auris .actions a {gap:7px}
+}
+@media (max-width:370px) {
+  .topic-explorer .picker button {font-size:12px;min-height:46px}
+}
+
+/* Research and client services */
+.portfolio article>div {padding-top:8px;gap:0 16px}
+.portfolio article>div::before {content:'';flex-basis:100%;border-top:1px solid var(--line);margin-bottom:6px}
+.portfolio p:not(.eyebrow) {line-height:1.65}
+.portfolio .eyebrow {font-size:12px}
+.planner button {display:grid;grid-template-columns:auto 1fr auto;gap:12px;min-height:56px}
+.planner button[aria-pressed=true] svg {color:#ff8842}
+.scope h4 {margin-top:20px}
+.scope h3,.enquiry h3 {line-height:1.2}
+.scope li {display:flex;align-items:baseline;gap:9px;margin-top:5px}
+.scope li::before {content:none}
+.scope li svg {flex:none;color:var(--color-link);align-self:start;margin-top:3px}
+@media(max-width:760px){
+  .planner button {min-height:48px;gap:9px;padding-inline:10px}
+}
+
+/* A sample exchange between businesses, independent of the live product. */
+.venture-story {
+  display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:center;
+  padding-block:clamp(38px,5vw,72px);
+}
+.venture-story h2 {font-size:var(--section-size);margin-block:16px}
+.venture-story .lede {margin-bottom:14px}
+.enquiry {
+  padding:clamp(16px,3vw,36px);background:#f8f7f4;border:1px solid var(--line);
+  border-radius:16px;min-width:0;gap:20px;
+}
+.enquiry [data-slot=tabs-list] {
+  padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;height:auto;
+  background:none;border-radius:0;border-bottom:1px solid var(--line);
+}
+.enquiry [role=tab] {
+  display:flex;min-height:44px;cursor:pointer;font-weight:500;
+  color:var(--color-graphite);border:none;border-bottom:2px solid transparent;border-radius:0;
+}
+.enquiry [role=tab][aria-selected=true] {
+  color:var(--color-ink);box-shadow:none;background:none;border-color:var(--color-signal);
+}
+.enquiry [role=tab]:is(:hover,:focus-visible) {color:var(--color-link)}
+.enquiry :focus-visible {outline:2px solid var(--color-link);outline-offset:2px}
+.enquiry [role=tabpanel] {min-height:242px;color:var(--color-graphite);line-height:1.6}
+.enquiry .eyebrow svg {color:var(--color-link)}
+.enquiry h3 {font-size:var(--item-size);color:var(--color-ink);margin:14px 0 8px}
+.enquiry dl {margin-top:20px}
+.enquiry dl div {display:flex;justify-content:space-between;gap:10px;padding-block:8px;border-top:1px solid var(--line)}
+.enquiry dd {text-align:right;color:var(--color-ink);font-weight:500}
+@media(max-width:760px) {
+  .venture-story {grid-template-columns:minmax(0,1fr);gap:16px}
+  .enquiry [role=tab] {font-size:13px}
+}
+
+/* Firmware example */
+.auris .button,.console .button {border-radius:24px}
+.auris .assembly {max-height:440px}
+.auris .device-toggle {color:var(--color-paper);border-color:#ffffff42;background:#ffffff0d;gap:10px}
+.auris .device-toggle:hover {color:#ff995c;border-color:currentColor}
+.console {container-type:inline-size}
+.console .switch {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.console .switch button {padding-inline:2px;font-size:13px}
+.console .readout strong {font-size:14px;font-weight:400}
+.console .slots>div {min-width:0;padding:14px;gap:12px}
+.console .slots b {font-weight:500}
+.console .slots [data-restored=true] {border-color:#ff8842;background:#ff88420e}
+.console .slots [data-restored=true] span {color:#ffa063}
+.console .slots>div span {font-family:var(--font-mono)}
+.console .blocks i {max-height:16px;aspect-ratio:auto;height:3cqi}
+@container (width < 380px) {
+  .console .switch {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .console .slots>div {padding:10px}
+}
+.auris-resources {grid-template-columns:1fr 2fr;gap:6%;padding-block:clamp(36px,5vw,70px);border-top:1px solid var(--line)}
+.auris-resources a {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px 10px;font-weight:500}
+.auris-resources a:first-child {border-top:none}
+.auris-resources a::before {content:none}
+.auris-resources a svg:first-child {color:var(--color-link)}
+@media(max-width:760px){
+  .auris-resources {grid-template-columns:1fr;gap:0}
+  .auris-resources a {padding-inline:4px;gap:10px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .console .blocks i {animation:none;transition:background-color .2s}
+  .topic-explorer .picker button[aria-pressed=true],
+  .topic-explorer .picker button[aria-pressed=true]:hover {background:transparent}
+  .topic-explorer .picker::before {transition:transform .3s cubic-bezier(.21,.8,.24,1)}
+  .topic-explorer .explanation>div {animation:none;transition:opacity .2s}
+  .topic-explorer .explanation>div[aria-hidden=true] {opacity:0}
+  .topic-explorer .drawing,.enquiry [role=tabpanel]:not([inert]) {animation:topic-in .22s ease-out}
+  @keyframes topic-in {from {opacity:.35;translate:0 4px}}
+  .planner button svg:last-child,.portfolio .text-link svg {transition:transform .18s ease-out}
+  .planner button:hover svg:last-child,.portfolio .text-link:hover svg {transform:translateX(3px)}
+}

@@ -1,9 +1,12 @@
 import { Textarea } from './components/ui/textarea';
 import { Button } from './components/ui/button';
-import { Minus, Plus } from 'lucide-react';
+import {
+  ArrowRight, ArrowUpRight, BookOpen, ChevronDown, CodeXml, Cpu, Database, FileText,
+  List, Minus, Plus, Search as SearchIcon, X,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { pages, href } from './routes';
-import { contacts, projects, publications, services } from './content';
+import { contacts, launchArticle, projects, publications, services } from './content';
 
 const destinations = [
   ...pages.map(p=>({title:p.id==='home'?'Home':p.path.split('/').length>3?p.title:p.label==='Knoxpo'?p.title:p.label, text:p.title+' '+p.description,path:p.path})),
@@ -29,18 +32,36 @@ export function Search({base}:{base:string}) {
     document.addEventListener('keydown',shortcut);
     return ()=>document.removeEventListener('keydown',shortcut);
   },[]);
+  function navigate(event:React.KeyboardEvent<HTMLDivElement>) {
+    if (event.altKey || event.metaKey || event.ctrlKey || !['ArrowDown','ArrowUp'].includes(event.key)) return;
+    const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('input, nav a'));
+    const index = items.indexOf(event.target as HTMLElement);
+    if(index < 0 || items.length < 2) return;
+    event.preventDefault();
+    const step = event.key==='ArrowDown' ? 1 : -1;
+    items[(index + step + items.length) % items.length].focus();
+  }
+
   return <>
     <button className="find" aria-label="Search Knoxpo" title="Search Knoxpo (Ctrl or Command + K)" onClick={()=>dialog.current?.showModal()}>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+      <SearchIcon size={19} strokeWidth={1.8} aria-hidden/>
     </button>
     <dialog ref={dialog} aria-label="Search Knoxpo" onClose={()=>setQuery('')} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
-      <div className="search-box">
-        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="Search pages and projects" placeholder="Search pages and projects" value={query} onChange={e=>setQuery(e.target.value)}
-          onKeyDown={e=>{if(e.key==='Enter' && hits[0])location.assign(href(base,hits[0].path))}}/>
-          <button onClick={()=>dialog.current?.close()} aria-label="Close search">×</button></div>
-        <p className="eyebrow">{query.trim()?'Results':'Suggested'}</p>
-        <nav aria-label="Search results">{hits.map(d=><a key={d.path} href={href(base,d.path)}>{['Research','Engineering','Ventures'].includes(d.title)?'Knoxpo ':''}{d.title}<span aria-hidden="true">{d.path.startsWith('/')?'→':'↗'}</span></a>)}
-        {!hits.length && <p role="status">No matches. Try a project or team name.</p>}</nav>
+      <div className="search-box" onKeyDown={navigate}>
+        <div>
+          <SearchIcon size={18} aria-hidden/>
+          <input type="search" aria-label="Search pages and projects" placeholder="Search Knoxpo" value={query} onChange={e=>setQuery(e.target.value)}
+            onKeyDown={e=>{if(e.key==='Enter' && hits[0] && !e.nativeEvent.isComposing) location.assign(href(base,hits[0].path))}}/>
+          <button onClick={()=>dialog.current?.close()} aria-label="Close search"><X size={18} aria-hidden/></button>
+        </div>
+        <p className="eyebrow" role="status">{term ? hits.length+' '+(hits.length===1?'result':'results') : 'Suggested'}</p>
+        <nav aria-label="Search results">
+          {hits.map(d=><a key={d.path} href={href(base,d.path)}>
+            {['Research','Engineering','Ventures'].includes(d.title)?'Knoxpo ':''}{d.title}
+            {d.path.startsWith('/')?<ArrowRight size={16} aria-hidden/>:<ArrowUpRight size={16} aria-hidden/>}
+          </a>)}
+          {!hits.length && <p>No matches. Try a project or team name.</p>}
+        </nav>
       </div>
     </dialog>
   </>;
@@ -69,39 +90,152 @@ export function Brief() {
     setDrafts(previous=>({...previous,[contact.id]:value}));
   }
   return <div className="brief">
-    <label>Inquiry topic<select value={index} onChange={event=>select(Number(event.target.value))}>
+    {contacts.map(item=><span className="topic-anchor" key={item.id} id={item.id} aria-hidden/>)}
+    <label>Inquiry topic<select value={index} onChange={event=>{
+      const next = Number(event.target.value);
+      history.replaceState(history.state,'','#'+contacts[next].id);
+      select(next);
+    }}>
       {contacts.map((item,i)=><option value={i} key={item.id}>{item.title}</option>)}
     </select></label>
     <label>Message <span className="counter">{message.length} / 700</span><Textarea value={message} maxLength={700} onChange={event=>write(event.target.value)} placeholder={contact.description}/></label>
-    <div className="actions"><a className="button" href={'mailto:'+contact.email+'?subject='+encodeURIComponent(contact.subject)+'&body='+encodeURIComponent(message)}>Open email draft ↗</a>
+    <div className="actions"><a className="button" href={'mailto:'+contact.email+'?subject='+encodeURIComponent(contact.subject)+'&body='+encodeURIComponent(message)}>Open email draft <ArrowUpRight size={16} aria-hidden/></a>
     <span>{contact.email}</span></div>
   </div>;
+}
+
+export const topicNames = ['All', 'Systems', 'Developer tools'] as const;
+
+export function PublicationList({base, topic}:{base:string; topic:number}) {
+  const records = publications.filter(item=>topic===0 || item.category===topicNames[topic]);
+  return <section className="frame library" id="records">
+    <h2>Browse publications</h2>
+    <div aria-live="polite">
+      {records.map(item=>{
+        const external = item.path.startsWith('https:');
+        return <a className="library-entry" key={item.path} href={href(base,item.path)}>
+          <div>
+            <p className="eyebrow">{item.category}</p>
+            <h3>{item.title}</h3>
+          </div>
+          <p>{item.description}</p>
+          <span className="library-action">
+            {external?'View':'Read'} {item.type.toLowerCase()}
+            {external?<ArrowUpRight size={16} aria-hidden/>:<ArrowRight size={16} aria-hidden/>}
+          </span>
+        </a>;
+      })}
+    </div>
+  </section>;
+}
+
+export function Repositories() {
+  return <section className="frame library">
+    <h2>Projects and repositories</h2>
+    <div className="repositories">
+      {projects.map((project,i)=>{
+        const Icon = [Cpu, CodeXml, Database][i];
+        return <article key={project.name}>
+          <div className="repository-label"><Icon size={18} aria-hidden/>{project.domain}</div>
+          <h3>{project.name}</h3>
+          <p>{project.description}</p>
+          <div className="repository-links">
+            {'repository' in project && <>
+              <a href={project.repository}>Browse source<ArrowUpRight aria-hidden size={15}/></a>
+              <a href={project.repository+'/issues'}>View issues<ArrowUpRight aria-hidden size={15}/></a>
+            </>}
+            <a href={project.url}>Project site<ArrowUpRight aria-hidden size={15}/></a>
+          </div>
+        </article>;
+      })}
+    </div>
+  </section>;
+}
+
+export function Updates({base}:{base:string}) {
+  const date = new Intl.DateTimeFormat('en', {dateStyle:'long',timeZone:'UTC'}).format(new Date(launchArticle.date));
+  return <section className="frame library">
+    <h2>Latest updates</h2>
+    <a className="library-entry" href={href(base,launchArticle.path)}>
+      <div>
+        <p className="eyebrow">{launchArticle.type} <time dateTime={launchArticle.date}>{date}</time></p>
+        <h3>{launchArticle.title}</h3>
+      </div>
+      <p>{launchArticle.description}</p>
+      <span className="library-action">Read the announcement<ArrowRight size={16} aria-hidden/></span>
+    </a>
+    <a className="library-more" href={href(base,'/publications/')}>
+      <BookOpen aria-hidden size={18}/> Browse research publications <ArrowRight size={16} aria-hidden/>
+    </a>
+  </section>;
+}
+
+// The terms document uses ordered clauses instead of section headings.
+const clauseLabels = [
+  'Availability and warranties', 'Content and copyright', 'Device liability',
+  'Use of materials', 'External sites', 'Prohibited content', 'Revisions',
+];
+
+function indexDocument(html:string) {
+  const sections:string[] = [];
+  const content = html.includes('<h2>') ?
+    html.replace(/<h2>(.*?)<\/h2>/g,(_,title:string)=>{
+      sections.push(title.replaceAll('&amp;', '&'));
+      return '<h2 id="part-'+sections.length+'">'+title+'</h2>';
+    }) :
+    html.replace(/<li>/g,()=>{
+      sections.push(clauseLabels[sections.length] ?? 'Clause '+(sections.length+1));
+      return '<li id="part-'+sections.length+'">';
+    });
+  return {sections, content};
 }
 
 export function Reading({html}:{html:string}) {
   const [size,resize] = useState(14);
   const [active,setActive] = useState(-1);
   const prose = useRef<HTMLElement>(null);
+  const {sections, content} = indexDocument(html);
   useEffect(()=>{
-    const sections = [...prose.current!.querySelectorAll('h2')];
-    const sync = ()=>setActive(sections.findLastIndex(node=>node.getBoundingClientRect().top<=145));
+    const targets = [...prose.current!.querySelectorAll('[id^="part-"]')];
+    const sync = ()=>{
+      // At the bottom, short final sections cannot scroll up to the sticky header.
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const anchor = atEnd ? targets.findIndex(node=>'#'+node.id===location.hash && node.getBoundingClientRect().top>=64) : -1;
+      const latest = targets.findLastIndex(node=>node.getBoundingClientRect().top<=135);
+      setActive(atEnd ? (anchor>=0 ? anchor : targets.length-1) : latest);
+    };
     sync();
     window.addEventListener('scroll',sync,{passive:true});
-    return ()=>window.removeEventListener('scroll',sync);
-  },[size]);
-  const headings:string[] = [];
-  const content=html.replace(/<h2>(.*?)<\/h2>/g,(_,title:string)=>{
-    headings.push(title);
-    return '<h2 id="part-'+headings.length+'">'+title+'</h2>';
-  });
+    window.addEventListener('resize',sync);
+    window.addEventListener('hashchange',sync);
+    return ()=>{
+      window.removeEventListener('scroll',sync);
+      window.removeEventListener('resize',sync);
+      window.removeEventListener('hashchange',sync);
+    };
+  },[size,html]);
+
+  const index = sections.map((title,i)=><a key={i} aria-current={active===i?'location':undefined}
+    href={'#part-'+(i+1)} onClick={event=>{
+      const details = event.currentTarget.closest('details');
+      if (details) details.open = false;
+    }}>{title}</a>);
+
   return <div className="frame article-wrap reading">
-    <nav aria-label="On this page"><div className="type-tools">
-        <Button variant="outline" size="icon" aria-label="Decrease text size" disabled={size<=14} onClick={()=>resize(size-2)}><Minus/></Button>
+    <nav aria-label="On this page">
+      <div className="type-tools">
+        <Button variant="ghost" size="icon" aria-label="Decrease text size" disabled={size<=14} onClick={()=>resize(size-2)}><Minus/></Button>
         <output aria-label="Text size">{size} px</output>
-        <Button variant="outline" size="icon" aria-label="Increase text size" disabled={size>=22} onClick={()=>resize(size+2)}><Plus/></Button>
+        <Button variant="ghost" size="icon" aria-label="Increase text size" disabled={size>=22} onClick={()=>resize(size+2)}><Plus/></Button>
       </div>
-      {!!headings.length && <strong>On this page</strong>}
-      {headings.map((title,i)=><a key={title} aria-current={active===i?"location":undefined} href={'#part-'+(i+1)}>{title}</a>)}
+      <div className="reading-index">
+        <h2><FileText size={16} aria-hidden/>On this page</h2>
+        {index}
+      </div>
+      <details className="reading-dropdown">
+        <summary><List size={16} aria-hidden/>Contents<ChevronDown size={14} aria-hidden/></summary>
+        {index}
+      </details>
     </nav>
     <article ref={prose} style={{fontSize:size}} className="prose" dangerouslySetInnerHTML={{__html:content}}/>
   </div>;

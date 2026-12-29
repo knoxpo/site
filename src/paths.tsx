@@ -1,11 +1,9 @@
 import { useState } from 'react';
-import { Blocks, BookOpen, Boxes, BriefcaseBusiness, Building2, Cable, CircleUserRound, CodeXml, Cpu, Database, FileCheck2, FlaskConical, GitBranch, Handshake, Landmark, Layers3, Microscope, Network, PencilRuler, Workflow } from 'lucide-react';
+import { Blocks, BookOpen, Boxes, BriefcaseBusiness, CodeXml, Cpu, Database, FileCheck2, GitBranch, Layers3, Microscope, Network } from 'lucide-react';
 import { Button } from './components/ui/button';
 
 const diagrams = {
   about: [Boxes, Microscope, CodeXml, BriefcaseBusiness],
-  careers: [CircleUserRound, FlaskConical, Workflow, PencilRuler],
-  partnerships: [Handshake, Landmark, Cable, Building2],
   'open-source': [GitBranch, Cpu, Blocks, Database],
   publications: [BookOpen, FileCheck2, Layers3, Network],
 } as const;

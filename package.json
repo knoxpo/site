@@ -19,6 +19,7 @@
     "@joinbud/router": "0.4.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "lottie-web": "^5.13.0",
     "lucide-react": "^1.96.0",
     "marked": "17.0.6",
     "react": "19.3.1",

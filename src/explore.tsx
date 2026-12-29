@@ -1,3 +1,5 @@
+import { MotionMark } from './motion-mark';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Paths } from './paths';
 import { Button } from './components/ui/button';
 import { useState } from 'react';
@@ -7,36 +9,41 @@ import { projects } from './content';
 
 const topics = {
   research: [
-    ['Auris Micro OS', 'What happens when a device loses power mid-update? Auris explores how small devices can check an image, start it safely and recover if it fails.', auris.path],
-    ['JoinBud', 'When a value changes in an application, which parts need to update? JoinBud Delta tracks the dependencies between values so developers can follow that change.', projects[1].url],
-    ['Unified DB', 'How do teams keep a schema consistent across database engines? Unified DB explores how to describe the intended structure and plan changes across systems.', projects[2].url],
+    ['Auris Micro OS', 'How can a device recover if it loses power during a firmware update?', auris.path],
+    ['JoinBud', 'When one value changes, which parts of an application need to update?', projects[1].url],
+    ['Unified DB', 'How can a team preview a schema change across different database engines?', projects[2].url],
   ],
   engineering: [
-    ['Web & mobile', 'Start with a workflow your users need. We map the screens, define the data behind them and build a working release you can test with your team.', '/engineering/#product-engineering'],
-    ['Architecture', 'When an application starts to strain, we trace requests through the system, identify the bottlenecks and plan an upgrade in steps your team can ship.', '/engineering/#architecture'],
-    ['Integration', 'Connect two systems that disagree about the same data. We map records, define an API and plan how to recover if a transfer fails halfway through.', '/engineering/#enterprise'],
+    ['Web & mobile', 'We turn a customer journey into screens, working software and a release your users can try.', '#product-engineering'],
+    ['Architecture', 'We trace dependencies and plan how to modernize a system while your team keeps shipping.', '#architecture'],
+    ['Integration', 'We connect business tools and define how to handle missing, duplicate and conflicting records.', '#enterprise'],
   ],
   ventures: [
-    ['Source', 'On Bidancer, buyers describe a requirement in an enquiry. Suppliers get a specific brief to respond to.', 'https://bidancer.com/'],
-    ['Discover', 'Buyers can explore products and services. Suppliers can make their offering visible to businesses looking for it.', 'https://bidancer.com/'],
-    ['Verify', 'Bidancer puts business verification at the start of the relationship so participants know which company is on the other side of a conversation.', 'https://bidancer.com/'],
+    ['Source', 'Buyers describe what they need, how much they want and when they need it. Suppliers can respond to a specific enquiry.', '#bidancer'],
+    ['Discover', 'Businesses can explore products and services and find suppliers whose offerings match a purchase.', '#bidancer'],
+    ['Verify', 'Business verification helps both sides know which company they are speaking to before discussing terms.', '#bidancer'],
   ],
 } as const;
 
 export function Explorer({ kind, base }: { kind: keyof typeof topics; base: string }) {
   const [index, select] = useState(0);
-  const [name, detail, url] = topics[kind][index];
-  const action = url === auris.path ? 'Explore Auris research' : kind === 'research' ? 'Visit ' + name : kind === 'ventures' ? 'Explore Bidancer' : 'View capability';
-  return <div className={'explorer ' + kind}>
+  return <div className={'explorer topic-explorer ' + kind}>
     <Study kind={kind} step={index}/>
-    <div className="picker" role="group" aria-label={'Explore ' + kind}>
+    <div className="picker" role="group" aria-label={'Explore ' + kind} data-index={index}>
       {topics[kind].map(([label],i) => <Button variant="ghost" type="button" key={label} aria-pressed={i===index}
         onClick={() => select(i)}>{label}</Button>)}
     </div>
-    <div className="explanation" aria-live="polite"><div key={index}>
-      <p>{detail}</p>
-      <a className="text-link" href={href(base,url)}>{action} <span aria-hidden="true">{url.startsWith('/')?'→':'↗'}</span></a>
-    </div></div>
+    <div className="explanation" aria-live="polite">
+      {topics[kind].map(([name, detail, url],i)=>{
+        const action = kind === 'ventures' ? 'See a sample enquiry' : kind === 'engineering' ? 'View example project'
+          : url === auris.path ? 'Explore Auris research' : 'Visit ' + name;
+        const Icon = url.startsWith('#') ? ArrowDown : url.startsWith('/') ? ArrowRight : ArrowUpRight;
+        return <div key={name} aria-hidden={i!==index}>
+          <p>{detail}</p>
+          <a className="text-link" href={href(base,url)}>{action}<Icon size={16} aria-hidden/></a>
+        </div>;
+      })}
+    </div>
   </div>;
 }
 
@@ -65,19 +72,25 @@ const guides = {
 
 export function Guide({ id, base }: { id: keyof typeof guides; base: string }) {
   const [index, select] = useState(0);
-  const [,title,detail,url] = guides[id][index];
-  const kind = ['research','engineering','ventures'][index];
-  return <div className="explorer guide">
-    <Paths kind={id} active={index} select={select} labels={guides[id].map(([label])=>label)}/>
+  const symbols = ['research','engineering','ventures'] as const;
+  const diagram = id==='about' || id==='open-source';
+  return <div className={'explorer guide'+(diagram?'':' prompt-guide')}>
+    {diagram ? <Paths kind={id} active={index} select={select} labels={guides[id].map(([label])=>label)}/> :
+      <p className="eyebrow">{id==='careers'?'Portfolio ideas':'Choose your team'}</p>}
     <div className="picker" role="group" aria-label="Explore topics">
       {guides[id].map(([label],i)=><Button variant="ghost" key={label} type="button" aria-pressed={i===index}
         onClick={()=>select(i)}>{label}</Button>)}
     </div>
-    <div className="explanation" aria-live="polite"><div key={index}>
-      <h2>{title}</h2><p>{detail}</p>
-      <a className="text-link" href={href(base,url)}>
-        {id==='about' ? 'Explore '+kind : id==='open-source' ? 'Open project' : 'Get in touch'} <span aria-hidden="true">↗</span>
-      </a>
-    </div></div>
+    <div className="explanation" aria-live="polite">
+      {guides[id].map(([label,title,detail,url],i)=>
+        <div key={label} aria-hidden={index!==i}>
+          {!diagram && index===i && <MotionMark name={symbols[i]}/>}
+          <h2>{title}</h2><p>{detail}</p>
+          <a className="text-link" href={href(base,url)}>
+            {id==='about' ? 'Explore '+symbols[i] : id==='open-source' ? 'Open project' : 'Get in touch'}
+            {url.startsWith('/')?<ArrowRight size={16} aria-hidden/>:<ArrowUpRight size={16} aria-hidden/>}
+          </a>
+        </div>)}
+    </div>
   </div>;
 }

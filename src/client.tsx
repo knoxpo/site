@@ -2,6 +2,9 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Site } from './site';
 import { findPage } from './routes';
 import './styles.css';
+import './home.css';
+import './reading.css';
+import './verticals.css';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing root element');

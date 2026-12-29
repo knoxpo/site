@@ -1,12 +1,14 @@
-import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react';
+import { MotionMark } from './motion-mark';
+import { Home } from './home';
+import { ArrowRight, ArrowDown, ArrowUp, ArrowUpRight, Mail, Check, Copy, BriefcaseBusiness, MessagesSquare } from 'lucide-react';
 import { DesktopNav } from './navigation';
 import { Button } from './components/ui/button';
 import { Paths } from './paths';
-import { Portfolio, Showcase, Stack } from './showcase';
-import { Auris, ProjectPlanner } from './labs';
-import { Search, Brief, Reading } from './discovery';
+import { Portfolio } from './showcase';
+import { Auris, ProjectPlanner, VentureStory } from './labs';
+import { Search, Brief, Reading, PublicationList, Repositories, Updates, topicNames } from './discovery';
 import { Explorer, Guide } from './explore';
-import { Assembly, InsideMark, Opening } from './assembly';
+import { InsideMark } from './assembly';
 import { signal } from '@joinbud/delta';
 import { useDeltaValue } from '@joinbud/delta-react';
 import { marked } from 'marked';
@@ -21,7 +23,6 @@ import type { Page } from './routes';
 type LinkProps = { to: string; children: ReactNode; className?: string };
 type SiteProps = { base: string; page?: Page };
 
-const topicNames = ['All', 'Systems', 'Developer tools'] as const;
 const homePath = '/';
 const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -32,7 +33,8 @@ function createLinks(base: string) {
 }
 
 function Arrow({ external = false }: { external?: boolean }) {
-  return <span aria-hidden="true">{external ? '↗' : '→'}</span>;
+  const Icon = external ? ArrowUpRight : ArrowRight;
+  return <Icon size={16} aria-hidden/>;
 }
 
 function Wordmark({ base }: { base: string }) {
@@ -63,14 +65,17 @@ function Navigation({ base, page }: SiteProps) {
         if (event instanceof KeyboardEvent) {
           if (event.key !== 'Escape') continue;
           panel.querySelector('summary')?.focus();
-        } else if (panel.contains(event.target as Node)) continue;
+        } else if (event.target instanceof Node && panel.contains(event.target)) continue;
         panel.open = false;
       }
     };
+    const desktop = matchMedia('(min-width: 1001px)');
+    desktop.addEventListener('change',close);
     document.addEventListener('keydown',close);
     document.addEventListener('pointerdown',close);
     document.addEventListener('focusin',close);
     return () => {
+      desktop.removeEventListener('change',close);
       document.removeEventListener('keydown',close);
       document.removeEventListener('pointerdown',close);
       document.removeEventListener('focusin',close);
@@ -94,10 +99,18 @@ function Navigation({ base, page }: SiteProps) {
       <details className="mobile-nav" onToggle={event => isOpen.set(event.currentTarget.open)}>
         <summary aria-label={open?'Close menu':'Open menu'}><span /></summary>
         <nav aria-label="Mobile main" onClick={e=>{if ((e.target as Element).closest("a")) e.currentTarget.closest("details")!.open=false;}}>
-          {division && <section>{local[division.icon].map(([name,url])=><a key={name} href={href(base,url)}>{name}</a>)}</section>}
-          <div className="menu-divisions">{divisions.map(item=><a key={item.icon} href={href(base,item.path)}>Knoxpo {item.name}<Arrow/></a>)}</div>
-          <div>{[...company,...library].filter(item=>!division || !local[division.icon].some(([,url])=>url===item.path)).map(link)}</div>
-          <a className="text-link" href={href(base,contact)}>Contact <Arrow /></a>
+          {division && <div className="local-menu">
+            {local[division.icon].map(([name,url])=><a key={name} href={href(base,url)}>{name}</a>)}
+          </div>}
+          <div className="menu-divisions">
+            {divisions.map(item=><a key={item.icon} href={href(base,item.path)}
+              aria-current={division===item?'page':undefined}>
+              <MotionMark name={item.icon}/>Knoxpo {item.name}<Arrow/>
+            </a>)}
+          </div>
+          <div className="menu-more">
+            {[...company,...library].filter(item=>!division || !local[division.icon].some(([,url])=>url===item.path)).map(link)}
+          </div>
         </nav>
       </details>
     </div>
@@ -150,56 +163,6 @@ function Footer({ base }: { base: string }) {
   );
 }
 
-function Home({ base }: { base: string }) {
-  const Link = createLinks(base);
-  const feature = publications[0];
-
-  return (
-    <>
-      <Opening />
-      <section className="frame home-hero" aria-labelledby="home-title">
-        <div className="hero-copy">
-          <p className="eyebrow"><span />A research-driven technology company</p>
-          <h1 id="home-title">Knowledge<br />into power<span className="hero-period">.</span></h1>
-          <p className="lede">We research computing systems, build software for clients and develop our own products, starting with Bidancer.</p>
-          <div className="actions">
-            <Link to="#work" className="button">Explore our divisions <span aria-hidden="true">↓</span></Link>
-            <Link to="/contact/" className="text-link">Discuss a project <Arrow /></Link>
-          </div>
-        </div>
-        <Assembly />
-      </section>
-      <Showcase base={base}/>
-      <Stack/>
-      <section className="feature">
-        <div className="frame feature-inner">
-          <div>
-            <p className="eyebrow"><span />Knoxpo Research</p>
-            <h2>How do we test Auris?</h2>
-            <p className="lede">An emulator can tell us whether firmware starts. To understand what happens when a device loses power during an update, we also need to test the board itself.</p>
-            <Link to="/publications/" className="text-link">Explore publications <Arrow /></Link>
-          </div>
-          <Link to={feature.path} className="feature-story">
-            <span className="eyebrow">{feature.type} <span aria-hidden="true">↗</span></span>
-            <strong>{feature.title}</strong>
-            <span>{feature.description}</span>
-          </Link>
-        </div>
-      </section>
-      <section className="contact-band">
-        <div className="frame">
-          <h2>What would you like to build?</h2>
-          <p>Tell us what’s getting in the way, who it affects and what you’ve tried.</p>
-          <div className="actions">
-            <Link className="button" to="/contact/">Discuss a project <Arrow/></Link>
-            <Link className="button" to="/partnerships/">Partner with us <Arrow/></Link>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
 function Callout({ base, title, to, label }: { base: string; title: string; to: string; label: string }) {
   const Link = createLinks(base);
   return (
@@ -227,8 +190,11 @@ function Intro({ page, base,topic,choose }: { page: Page; base: string; topic:nu
       <h1>{division ? <>Knoxpo <em>{division.name}</em></> : page.title}</h1>
       {page.label !== 'Knoxpo' && <p className="lede">{division?.purpose ?? page.description}</p>}
       {division && <Link className="button" to={division.icon==='research'?'#projects':division.icon==='engineering'?'/contact/':'https://bidancer.com/'}>
-        {division.icon==='research'?'Research projects ↓':division.icon==='engineering'?'Discuss a project →':'Visit Bidancer ↗'}
+        {division.icon==='research'?<>Research projects <ArrowDown size={16} aria-hidden/></>:
+          division.icon==='engineering'?<>Discuss a project <Arrow/></>:<>Visit Bidancer <Arrow external/></>}
       </Link>}
+      {page.id === 'about' && <Link className="text-link" to={launchArticle.path}>Read our story <Arrow/></Link>}
+      {page.id === 'careers' && <Link className="text-link" to="#roles">Open roles <ArrowDown size={16} aria-hidden/></Link>}
       {article && <p className="article-meta">
         {article.author} <span aria-hidden="true">·</span> <time dateTime={article.date}>{dateFormat.format(new Date(article.date))}</time>
         {'version' in article && <> <span aria-hidden="true">·</span> Version {article.version}</>}
@@ -243,37 +209,10 @@ function Intro({ page, base,topic,choose }: { page: Page; base: string; topic:nu
         <div className="picker" role="group" aria-label="Publication topics">
           {topicNames.map((name,i)=><Button key={name} variant="ghost" aria-pressed={i===topic} onClick={()=>choose(i)}>{name}</Button>)}
         </div>
-        <a className="text-link" href="#records">View {count} matching {count===1?'record':'records'} ↓</a>
+        <a className="text-link" href="#records">View {count} matching {count===1?'record':'records'} <ArrowDown size={16} aria-hidden/></a>
       </div>}
-      {divisions.filter(item => item.path === page.path).map(item => <Explorer key={item.icon} base={base} kind={item.icon} />)}
+      {division && <Explorer base={base} kind={division.icon} />}
     </section>
-  );
-}
-
-function Rows({ title, children, id }: { title: string; children: ReactNode; id?: string }) {
-  return <section className="frame rows" id={id}><h2>{title}</h2><div>{children}</div></section>;
-}
-
-function Item({ title, tag, description, children, id }: { title: string; tag?: string; description: string; children?: ReactNode; id?: string }) {
-  return (
-    <article className="row" id={id}>
-      <div>{tag && <p className="eyebrow">{tag}</p>}<h3>{title}</h3></div>
-      <div><p>{description}</p>{children}</div>
-    </article>
-  );
-}
-
-function PublicationList({ base,topic }: { base: string; topic:number }) {
-  const selected = topicNames[topic];
-  const Link = createLinks(base);
-  return (
-    <Rows title="Browse publications" id="records">
-      {publications.filter((item) => selected === 'All' || selected === item.category).map((item) => (
-        <Item key={item.path} tag={item.type + ' / ' + item.category} title={item.title} description={item.description}>
-          <Link className="text-link" to={item.path}>Read {item.type.toLowerCase()} <Arrow external={item.path.startsWith('https:')} /></Link>
-        </Item>
-      ))}
-    </Rows>
   );
 }
 
@@ -295,14 +234,15 @@ function ContactAddress({ email, subject }: {email:string; subject:string}) {
   }, [message]);
   return <div className="actions">
     <a className="text-link" href={'mailto:' + email + '?subject=' + encodeURIComponent(subject)}>{email} <Arrow external /></a>
-    <Button variant="outline" className="copy" aria-live="polite" onClick={async () => {
+    <Button variant="outline" className="copy" aria-label={message+' '+email} title={message} onClick={async () => {
       try {
         await navigator.clipboard.writeText(email);
         show('Copied');
       } catch {
         show('Select the address to copy');
       }
-    }}>{message}</Button>
+    }}>{message==='Copied'?<Check aria-hidden/>:<Copy aria-hidden/>}</Button>
+    <span role="status">{message==='Copy address'?'':message}</span>
   </div>;
 }
 
@@ -319,89 +259,87 @@ function SectionContent({ page, base,topic }: { page: Page; base: string; topic:
     case 'engineering':
       return <>
         <ProjectPlanner base={base}/>
-        <Rows title="How we work" id="process">
-          <Item title="Walk through the current process" description="Show us how a customer or teammate handles the task today. Together we identify the slowest step, the exceptions and a way to measure improvement." />
-          <Item title="Choose a first release" description="We agree on one complete workflow to build first. You see what fits in the release, which decisions are still open and what can wait." />
-          <Item title="Test with the people doing the work" description="Your team tries the software with real scenarios. We use that feedback to refine the release and walk your engineers through testing, deployment and support." />
-        </Rows>
+        <section className="frame company process" id="process">
+          <h2>How we work</h2>
+          <ol>
+            <li><h3>Map the workflow</h3><p>Show us how a customer or teammate handles the task today. We identify the slowest step, the exceptions and a way to measure improvement.</p></li>
+            <li><h3>Choose a first release</h3><p>We agree on one complete workflow to build first. You see what fits in the release, which decisions are open and what can wait.</p></li>
+            <li><h3>Test and hand over</h3><p>Your team tries the software with real scenarios. We use that feedback to refine the release and walk your engineers through testing, deployment and support.</p></li>
+          </ol>
+        </section>
         <Callout base={base} title="Talk through your project with us." to="/contact/" label="Discuss a project" />
       </>;
     case 'ventures':
-      return <><Rows title="Our product" id="bidancer"><Item tag="A Knoxpo venture" title="Bidancer"
-        description="A list of suppliers rarely tells a buyer who can meet a particular requirement. Bidancer pairs business profiles with specific enquiries so both parties can decide whether to start a conversation.">
-        <Link className="text-link" to="https://bidancer.com/">Explore Bidancer <Arrow external /></Link>
-      </Item></Rows>
-      <Rows title="From a requirement to a reply">
-        <Item tag="Buyer" title="Describe the purchase" description="Imagine a retailer looking for packaging. The buyer can specify the box dimensions, order quantity and delivery date so suppliers know what to quote." />
-        <Item tag="Supplier" title="Show what you can deliver" description="A packaging supplier can present its products, check the enquiry against its production capacity and reply with available sizes, pricing and lead times." />
-        <Item tag="Both businesses" title="Check the details together" description="With company identities established, the two businesses can focus on outstanding questions. Does the price include printing? Can the supplier send a sample before production?" />
-      </Rows>
+      return <><VentureStory/>
       <Callout base={base} title="Work with our ventures team." to="/partnerships/" label="Explore partnerships" /></>;
     case 'publications':
       return <PublicationList base={base} topic={topic} />;
     case 'open-source':
-      return <Rows title="Projects and repositories">
-        {projects.map((project) => <Item key={project.name} title={project.name} tag="By Knoxpo Research" description={project.description}>
-          <div className="actions">
-            {'repository' in project && <Link className="text-link" to={project.repository}>Browse source <Arrow external /></Link>}
-            {'repository' in project && <Link className="text-link" to={project.repository+'/issues'}>View issues <Arrow external /></Link>}
-            <Link className="text-link" to={project.url}>Project site <Arrow external /></Link>
-          </div>
-        </Item>)}
-      </Rows>;
+      return <Repositories/>;
     case 'insights':
-      return <><Rows title="Latest updates">
-        <Item title={launchArticle.title} tag={launchArticle.type + ' / ' + dateFormat.format(new Date(launchArticle.date))} description={launchArticle.description}>
-          <Link className="text-link" to={launchArticle.path}>Read the announcement <Arrow /></Link>
-        </Item>
-      </Rows>
-      <Callout base={base} title="Looking for technical notes?" to="/publications/" label="Browse publications" /></>;
+      return <Updates base={base}/>;
     case 'about':
-      return <>
-        <Rows title="Our direction">
-          <Item title="From software engineering to original technology" description="Building applications brought us close to the same questions across projects. What happens when a device fails? Which work should an application repeat when data changes? Those questions now have a home in Knoxpo Research." />
-          <Item title="How we choose what to build" description="For a client, we start with the job the software needs to do. For a research project, we start with a question we can test. For a venture, we look for a recurring problem that several businesses share." />
-        </Rows>
-        <Rows title="How Knoxpo works">
-          {divisions.map((division) => <Item key={division.name} title={division.name} tag={division.label} description={division.description}>
-            <Link className="text-link" to={division.path}>{division.cta} <Arrow /></Link>
-          </Item>)}
-        </Rows>
-      </>;
+      return <section className="frame company">
+        <h2>How Knoxpo works</h2>
+        <p>Building applications for clients led us to questions that cut across projects. What happens when a device fails? How should an application react when its data changes? We now explore these questions in our own research and build products for problems shared by many businesses.</p>
+        <div className="division-links">
+          {divisions.map(item=><Link to={item.path} key={item.name}>
+            <MotionMark name={item.icon}/>
+            <h3>Knoxpo {item.name} <Arrow/></h3>
+            <p>{item.description}</p>
+          </Link>)}
+        </div>
+      </section>;
     case 'careers':
-      return <>
-        <Rows title="Working at Knoxpo">
-          <Item title="Research, engineering, and product" description="A research engineer might reproduce a device failure. A product engineer might work out how a buyer compares suppliers. Both need to explain what they tried, what changed and how they know it worked." />
-          <Item title="Open roles" description="We have no openings listed on this site. For general career inquiries, tell us what you’ve worked on and where you’d like to contribute.">
-            <Link className="text-link" to="/contact/#careers">Contact us about careers <Arrow /></Link>
-          </Item>
-        </Rows>
-      </>;
+      return <section className="frame company split" id="roles">
+        <div>
+          <h2>Open roles</h2>
+          <p>We don’t have any openings listed right now. You can still introduce yourself to the team.</p>
+          <Link className="text-link" to="/contact/#careers">Introduce yourself <Arrow/></Link>
+        </div>
+        <div>
+          <h3>What to include</h3>
+          <ul>
+            <li><Check aria-hidden/>The kind of work you’d like to do at Knoxpo</li>
+            <li><Check aria-hidden/>One project and the part you played in it</li>
+            <li><Check aria-hidden/>A link to a portfolio, repository or write-up you can share</li>
+          </ul>
+        </div>
+      </section>;
     case 'partnerships':
-      return <Rows title="Ways to work together">
-        <Item title="Research collaboration" description="Have a board, workload or test environment that could put one of our projects through its paces? Send us the question, the setup you can provide and what you hope to measure.">
-          <Link className="text-link" to="/contact/#research">Contact Research <Arrow /></Link>
-        </Item>
-        <Item title="Technology and commercial partnerships" description="Tell us which systems need to work together, who uses them today and what a successful pilot would look like.">
-          <Link className="text-link" to="/contact/#partnerships">Contact us about partnerships <Arrow /></Link>
-        </Item>
-      </Rows>;
+      return <section className="frame company">
+        <h2>What could we try together?</h2>
+        <div className="pilots">
+          <article>
+            <MotionMark name="research"/>
+            <h3>Test a research question</h3>
+            <p>For example, a hardware lab could run the same firmware update on two boards and compare how each recovers after a power cut.</p>
+            <Link className="text-link" to="/contact/#research">Propose an experiment <Arrow/></Link>
+          </article>
+          <article>
+            <MotionMark name="ventures"/>
+            <h3>Plan a commercial pilot</h3>
+            <p>A trade association could work with us to understand which details its members need before they can reply to a buyer on Bidancer.</p>
+            <Link className="text-link" to="/contact/#partnerships">Discuss a pilot <Arrow/></Link>
+          </article>
+        </div>
+      </section>;
     case 'contact':
-      return <Rows title="Find the right team">
-        <nav className="jump" aria-label="Inquiry topics">
-          {contacts.map(contact => <a key={contact.id} href={'#'+contact.id}>{contact.title} ↓</a>)}
-        </nav>
-        {contacts.map((contact) => <Item key={contact.id} title={contact.title} description={contact.description} id={contact.id}>
-          <ContactAddress email={contact.email} subject={contact.subject}/>
-        </Item>)}
-        <Item title="Product support" description="Use the product’s official site to find its support and documentation.">
-          <div className="actions">
-            {[...projects.map(({ name, url }) => ({ name, url })), { name: 'Bidancer', url: 'https://bidancer.com/' }].map((product) => (
-              <Link key={product.name} to={product.url} className="text-link">{product.name} <Arrow external /></Link>
-            ))}
-          </div>
-        </Item>
-      </Rows>;
+      return <section className="frame company split">
+        <div>
+          <h2>Email the team directly</h2>
+          <h3><MessagesSquare aria-hidden/>Projects, research and partnerships</h3>
+          <ContactAddress email={contacts[0].email} subject="Knoxpo inquiry"/>
+          <h3><BriefcaseBusiness aria-hidden/>Careers</h3>
+          <ContactAddress email={contacts.find(c=>c.id==='careers')!.email} subject="Career inquiry"/>
+        </div>
+        <div className="product-help">
+          <h2>Product support</h2>
+          <p>Visit the project site for documentation and support.</p>
+          {[...projects, {name:'Bidancer',url:'https://bidancer.com/'}].map(({name,url})=>
+            <Link key={name} to={url}>{name} <Arrow external/></Link>)}
+        </div>
+      </section>;
     case 'embedded-validation':
     case 'one-knoxpo':
       return <Article base={base} page={page} />;
@@ -421,7 +359,7 @@ export function Site({ base, page }: SiteProps) {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Navigation base={base} page={page} />
-      <main id="main">
+      <main id="main" data-page={page?.id}>
         {page?.path === homePath ? <Home base={base} /> : page ? <>
           {page.id !== 'auris' && <Intro base={base} page={page} topic={topic} choose={index=>filter.set(index)} />}
           <SectionContent base={base} page={page} topic={topic} />
