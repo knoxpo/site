@@ -64,9 +64,9 @@
 html { scroll-padding-top: 90px; }
 main { overflow: clip; }
 body { background: #faf9f6; }
-.header { position: sticky; top:0; z-index:10; border-bottom:1px solid #201a111c; background:#faf9f6f5; backdrop-filter: blur(16px); }
+.header { position:sticky; top:0; z-index:10; border-bottom:1px solid transparent; }
 .header-inner, .desktop-nav, .desktop-nav a, .header-contact, summary { display:flex; align-items:center; }
-.header-inner { justify-content:space-between; min-height:76px; font-size:14px; font-weight:550; gap:18px; }
+.header-inner { justify-content:space-between; min-height:calc(var(--header-height) - 1px); font-size:14px; font-weight:550; gap:18px; }
 .desktop-nav a, summary { min-height:44px; }
 .desktop-nav a:hover, .header nav [aria-current], summary:hover { color:var(--color-link); }
 .desktop-nav a[aria-current] { box-shadow:inset 0 -2px var(--color-signal); }
@@ -103,7 +103,7 @@ summary::-webkit-details-marker { display:none; }
 .prose ol { list-style:decimal; padding-left:1.5em; }
 @media(max-width:1000px){
   .desktop-nav { display:none; }
-  .header-inner { min-height:65px; gap:14px; }
+  .header-inner { gap:14px; }
   .header-contact { margin-left:auto; }
   .chapter,.intro:has(.explorer) { gap:5%; }
 }
@@ -298,7 +298,7 @@ summary::-webkit-details-marker { display:none; }
   color:var(--color-paper);
 }
 .intro::before {
-  content:'';position:absolute;inset:0;z-index:-2;background:#131415;
+  content:'';position:absolute;inset:calc(-1 * var(--header-height)) 0 0;z-index:-2;background:#131415;
   box-shadow:0 0 0 100vmax #131415;clip-path:inset(0 -100vmax);
 }
 .intro::after {
@@ -366,8 +366,35 @@ button[data-slot=button]:enabled {cursor:pointer}
 @media(scripting:none){.inside-mark .scale,.inside-mark [data-slot=slider] {display:none}}
 
 /* Parent identity and division navigation */
-.header {background:#fcfcfaf7;box-shadow:0 3px 20px #10070005}
-.header-inner {min-height:70px;gap:16px}
+:root {--header-height:65px}
+@media(max-width:1000px) {:root {--header-height:61px}}
+.header[data-scrolled] {
+  background-color:rgb(252 252 250 / 80%);
+  border-bottom-color:#201a111c;
+  backdrop-filter:blur(16px);
+}
+@supports not (backdrop-filter:blur(16px)) {
+  .header[data-scrolled] {background-color:var(--color-paper)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .header {transition:background-color .25s,border-color .25s}
+}
+@media(scripting:none) {.header {position:relative}}
+
+/* Extend full-width masthead artwork behind the bar without moving the content. */
+main:has(> .project-page, > .preview-hero, > .intro) {margin-top:calc(-1 * var(--header-height))}
+.project-hero,.preview-hero,main:has(> .intro) {padding-top:var(--header-height)}
+.header:not([data-scrolled]):has(+ main > .intro):not(:has(.mobile-nav[open])) {
+  background-color:rgb(19 20 21 / 70%);
+  .wordmark img {filter:invert(1) hue-rotate(180deg)}
+  .mobile-nav summary,.nav-label:not(:has(a[aria-current])) {color:var(--color-paper)}
+  .nav-label button svg {color:currentColor}
+  .desktop-nav::before {background:#ffffff1c}
+  .nav-label a:not([aria-current]):hover {color:#ffad7e}
+  .find, .header-contact {background:var(--color-paper);color:var(--color-ink)}
+  :focus-visible:not(.flyout *) {outline-color:#ffad7e}
+}
+.header-inner {gap:16px}
 .brand-lockup {display:flex;align-items:center;gap:14px;flex:none}
 .brand-lockup .wordmark img {width:128px}
 .brand-lockup>a+a {border-left:1px solid #c7c5bf;padding-left:15px;font:600 23px/1.25 var(--font-display);letter-spacing:-.055em}
@@ -391,7 +418,7 @@ button[data-slot=button]:enabled {cursor:pointer}
 @media(prefers-reduced-motion:no-preference){
 }
 @media(max-width:1000px) {
-  .header-inner {gap:8px;min-height:62px}
+  .header-inner {gap:8px}
   .brand-lockup .wordmark img {width:110px}
   .brand-lockup>a+a {font-size:19px}
 }
@@ -438,7 +465,6 @@ html {scroll-padding-top:70px}
   --lead-size:14px;
 }
 .frame {max-width:1160px}
-.header-inner {min-height:64px}
 .header .brand-lockup .wordmark img {width:118px}
 .brand-lockup>a+a {font-size:20px}
 .header-contact {min-height:40px;padding-inline:18px}
@@ -511,7 +537,6 @@ html {scroll-padding-top:64px}
   .header-contact {padding-inline:14px;gap:8px}
 }
 @media(max-width:760px){
-  .header-inner {min-height:60px}
   .header .brand-lockup .wordmark img {width:98px}
   .header .brand-lockup:has(a+a) .wordmark img {width:80px}
   .home-hero {padding-block:36px 18px;gap:10px}
@@ -558,7 +583,7 @@ html {scroll-padding-top:64px}
 
 /* The disclosure lives under the sticky bar, outside the document flow. */
 @media(max-width:1000px) {
-  .header-inner {gap:8px;min-height:60px}
+  .header-inner {gap:8px}
   .header:has(.mobile-nav[open]) {background:var(--color-paper)}
   .header-contact {gap:8px;min-height:38px;padding-inline:14px;font-weight:500}
   .header .find {border:0}

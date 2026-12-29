@@ -55,6 +55,18 @@ function Navigation({ base, page }: SiteProps) {
   const currentLink = useCurrentLink(page);
   const contact = division && division.icon !== 'engineering' ? '/contact/#'+(division.icon==='ventures'?'partnerships':division.icon) : '/contact/';
   useEffect(() => {
+    const bar = header.current!;
+    const sync = () => bar.toggleAttribute('data-scrolled', window.scrollY >= 10);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('pageshow', sync);
+    return () => {
+      window.removeEventListener('scroll', sync);
+      window.removeEventListener('pageshow', sync);
+    };
+  }, []);
+
+  useEffect(() => {
     const close = (event: Event) => {
       for (const panel of header.current?.querySelectorAll('details[open]') ?? []) {
         if (!(panel instanceof HTMLDetailsElement)) continue;
