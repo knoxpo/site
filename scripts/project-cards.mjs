@@ -1,6 +1,6 @@
 // Render from the production preview after building. Rebuild to include the new images.
 import { join } from 'node:path';
-import { projectPages, upcoming } from '../src/projects.ts';
+import { projectPages, upcoming } from '../src/data/projects.ts';
 const {chromium} = await import(process.env.PLAYWRIGHT_PATH || 'playwright-core');
 const base = process.argv[2] || 'http://localhost:4173/';
 const output = process.argv[3] || 'public/art';

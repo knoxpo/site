@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
-import { currentLinkFor, localMenus } from '../src/active-nav';
-import { bidancer, researchProjects, upcoming } from '../src/projects';
-import { articles, pages, sections } from '../src/routes';
+import { currentLinkFor, localMenus } from '../src/components/layout/active-nav';
+import { bidancer, researchProjects, upcoming } from '../src/data/projects';
+import { articles, pages, sections } from '../src/data/routes';
 
 test('project pages select exactly one local navigation item', () => {
   for (const page of [...researchProjects, ...upcoming, bidancer]) {

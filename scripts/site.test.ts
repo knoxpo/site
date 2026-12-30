@@ -1,13 +1,13 @@
 import { beforeAll, expect, test } from 'bun:test';
 import { createServer } from 'vite';
-import { pages } from '../src/routes';
-import { suite, upcoming, projectPages } from '../src/projects';
-import { industries, industryExamples, services, solutions, technologies } from '../src/engineering-catalog';
-import { catalogAnimation } from '../src/catalog-animation';
-import { industryArt } from '../src/industry-art';
-import { serviceArt } from '../src/service-art';
-import { solutionArt } from '../src/solution-art';
-import { technologyMarks } from '../src/technology-marks';
+import { pages } from '../src/data/routes';
+import { suite, upcoming, projectPages } from '../src/data/projects';
+import { industries, industryExamples, services, solutions, technologies } from '../src/data/engineering-catalog';
+import { catalogAnimation } from '../src/art/catalog-animation';
+import { industryArt } from '../src/art/industry-art';
+import { serviceArt } from '../src/art/service-art';
+import { solutionArt } from '../src/art/solution-art';
+import { technologyMarks } from '../src/art/technology-marks';
 
 const base = '/site/';
 const origin = 'https://knoxpo.github.io';
@@ -18,7 +18,7 @@ beforeAll(async () => {
     base, appType: 'custom', server: { middlewareMode: true, ws: false, watch: null },
   });
   try {
-    const { documents } = await vite.ssrLoadModule('/src/render.tsx') as typeof import('../src/render');
+    const { documents } = await vite.ssrLoadModule('/src/app/render.tsx') as typeof import('../src/app/render');
     const template = (await Bun.file('index.html').text()).replaceAll('%BASE_URL%', base);
     files = await documents(template, base, origin);
   } finally {
@@ -64,8 +64,8 @@ test('the homepage strip has one keyboard stop per project and a pause control',
   const entries = [...projectPages, ...upcoming];
   const urls = entries.map(item=>base+item.path.slice(1));
   for (const row of [main,copy]) {
-    expect([...row.matchAll(/<a href="([^"]+)"/g)].map(result=>result[1])).toEqual(urls);
-    const links = row.match(/<a href="[^"]+"[^>]*>.*?<\/a>/g) ?? [];
+    expect([...row.matchAll(/<a [^>]*?href="([^"]+)"/g)].map(result=>result[1])).toEqual(urls);
+    const links = row.match(/<a [^>]*>.*?<\/a>/g) ?? [];
     entries.forEach(({id,title},index)=>{
       expect(links[index]).toContain('src="'+base+'brands/'+id+'.svg"');
       expect(links[index]).toContain(title);
@@ -119,7 +119,7 @@ test('all pages share the opening and text-only footer while division menus stay
     expect(header.includes('aria-label="Company menu"'), path).toBe(!isDivision);
     expect(header.includes('class="local-menu"'), path).toBe(isDivision);
     expect(header.includes('class="division-switch"'), path).toBe(isDivision);
-    const logo = header.match(/<a class="wordmark".*?<\/a>/s)![0];
+    const logo = header.match(/<a [^>]*class="wordmark".*?<\/a>/s)![0];
     expect(logo.includes('class="x-mark'), path).toBe(isDivision);
     expect(logo.includes('class="x-trace"'), path).toBe(!isDivision);
     // Division dropdowns are switched off in navigation.tsx.
@@ -277,13 +277,13 @@ test('each Ventures preview demonstrates its own workflow in the static page', (
   expect(signing).toContain('Preview signature');
 });
 
-test('Contact offers an accessible topic picker and Auris opens with the scheduler', () => {
+test('Contact offers an accessible topic picker and Auris shows the build scene', () => {
   const trigger = html('/contact/').match(/<button\b[^>]*id="inquiry-topic"[^>]*>/)?.[0];
   expect(trigger).toContain('role="combobox"');
   expect(trigger).toContain('data-slot="select-trigger"');
   const auris = html('/research/auris-micro-os/');
-  expect(auris).toContain('id="scheduler"');
-  expect(auris).toContain('aria-label="Wake Pump"');
+  expect(auris).toContain('id="scene"');
+  expect(auris).toContain('aria-label="Play the scene"');
   expect(auris).not.toContain('device-toggle');
   expect(html('/research/')).not.toContain('boot-preview');
 });
@@ -318,7 +318,7 @@ test('links between static pages point to existing pages and sections', () => {
 });
 
 test('llms.txt lists every page once and the footer links to each social profile', async () => {
-  const { socials } = await import('../src/content');
+  const { socials } = await import('../src/data/content');
   const llms = files.get('llms.txt')!;
   for (const { path } of pages) {
     expect(llms.split('(' + origin + base + path.slice(1) + ')'), path).toHaveLength(2);

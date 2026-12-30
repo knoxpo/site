@@ -6,7 +6,7 @@ const template = await Bun.file('index.html').text();
 const source = template.match(/<script>([\s\S]*?)<\/script>/)![1];
 
 for (const base of ['/', '/site/']) {
-  test('the opening replays on homepage refreshes under ' + base, () => {
+  test('the opening replays on homepage and division refreshes under ' + base, () => {
     const script = new Script(source.replaceAll('%BASE_URL%', base));
     const storage = new Map<string,string>();
     function load(path: string, type: PerformanceNavigationTiming['type'], motion = true) {
@@ -27,7 +27,9 @@ for (const base of ['/', '/site/']) {
     expect(load('', 'reload')).toBe(true);
     expect(load('', 'reload')).toBe(true);
     expect(load('index.html?from=share', 'reload')).toBe(true);
-    expect(load('research/', 'reload')).toBe(false);
+    for (const path of ['research/', 'engineering/', 'ventures/index.html']) expect(load(path, 'reload'), path).toBe(true);
+    expect(load('research/joinbud/', 'reload')).toBe(false);
+    expect(load('about/', 'reload')).toBe(false);
     expect(load('', 'navigate')).toBe(false);
     expect(load('', 'back_forward')).toBe(false);
     expect(load('', 'reload', false)).toBe(false);

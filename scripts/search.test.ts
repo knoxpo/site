@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { searchSite } from '../src/search-index';
+import { searchSite } from '../src/data/search-index';
 
 function results(query: string) {
   return [...searchSite(query).groups.values()].flat();

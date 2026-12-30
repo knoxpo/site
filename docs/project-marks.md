@@ -22,4 +22,4 @@ The four Knoxpo Business Suite marks are the approved suite artwork from the pro
 
 ## Assistant logos
 
-The ChatGPT, Claude, Perplexity and Gemini buttons in the footer use the OpenAI, Claude, Perplexity and Google Gemini paths from [Simple Icons](https://simpleicons.org/) (CC0). Simple Icons has no Grok mark, so that path is from [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT). The paths are inlined in `src/content.ts`.
+The ChatGPT, Claude, Perplexity and Gemini buttons in the footer use the OpenAI, Claude, Perplexity and Google Gemini paths from [Simple Icons](https://simpleicons.org/) (CC0). Simple Icons has no Grok mark, so that path is from [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT). The paths are inlined in `src/data/content.ts`.

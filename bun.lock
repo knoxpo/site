@@ -9,9 +9,11 @@
         "@fontsource-variable/inter": "5.3.2",
         "@fontsource-variable/space-grotesk": "5.3.1",
         "@fontsource/dm-mono": "5.2.7",
-        "@joinbud/delta": "file:vendor/joinbud-delta-0.4.0.tgz",
-        "@joinbud/delta-react": "file:vendor/joinbud-delta-react-0.4.0.tgz",
-        "@joinbud/router": "0.4.0",
+        "@joinbud/delta": "0.4.1",
+        "@joinbud/delta-react": "0.4.1",
+        "@joinbud/di": "0.4.1",
+        "@joinbud/react": "0.4.1",
+        "@joinbud/router": "0.4.1",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lottie-web": "^5.13.0",
@@ -22,7 +24,7 @@
         "tailwind-merge": "^3.7.3",
       },
       "devDependencies": {
-        "@joinbud/vite": "0.4.0",
+        "@joinbud/vite": "0.4.1",
         "@tailwindcss/vite": "4.3.5",
         "@types/bun": "1.4.5",
         "@types/react": "19.3.3",
@@ -33,6 +35,9 @@
         "vite": "8.4.2",
       },
     },
+  },
+  "patchedDependencies": {
+    "@joinbud/react@0.4.1": "patches/@joinbud%2Freact@0.4.1.patch",
   },
   "packages": {
     "@babel/runtime": ["@babel/runtime@8.1.8", "", {}, "sha512-Ic76uDp4SBqEaSlti7RZxkC7ncrBzYlSVU3ZuSvvDqk2VKMjYBvFPuAYVLC8gXcky9Y4EBK6bLye4chPwLIyWQ=="],
@@ -55,19 +60,31 @@
 
     "@fontsource/dm-mono": ["@fontsource/dm-mono@5.2.7", "", {}, "sha512-Ma1az2atTVgQWuOWwjuxx26p/6A6CU9HBNKq1CFV6YKpKhpswnf9ry9Ql4+T6bTZzkdtSfS6tjJvqZOljVzIFQ=="],
 
-    "@joinbud/compiler": ["@joinbud/compiler@0.4.0", "", {}, "sha512-sRsJPa9BPj7QXD8LGQXvWJocOxdTT1i4RYFsAOTpR7/LOg/JQDlNBkdAgdsQ2IO3ewRo2WFgpa9p09l8qBMVaA=="],
+    "@joinbud/compiler": ["@joinbud/compiler@0.4.1", "", {}, "sha512-umTpqHS0roYJhVsExJ0/XuBA8sm+4Rl8LCU1AtOJ4BGHbXwiqdJU2OH5E/tURIB7Fz5+pSbTmfmjSZzvfLd2Sg=="],
 
-    "@joinbud/delta": ["@joinbud/delta@vendor/joinbud-delta-0.4.0.tgz", {}, "sha512-LcuUSfXr5iOgTfsgHn0th8Q5l/NKviczotPhQhaU3sF6/Nfgb2IBfKsygMzxBXl70VTso84dKHkvmrIAliO31g=="],
+    "@joinbud/decorators": ["@joinbud/decorators@0.4.1", "", { "optionalDependencies": { "@joinbud/decorators-darwin-arm64": "0.4.1", "@joinbud/decorators-darwin-x64": "0.4.1", "@joinbud/decorators-linux-arm64-gnu": "0.4.1", "@joinbud/decorators-linux-x64-gnu": "0.4.1", "@joinbud/decorators-win32-x64": "0.4.1" }, "bin": { "joinbud-decorators": "dist/cli.js" } }, "sha512-+TlKIlNYvLKzIdzLyBDnKVgfotTC8K5Bpt4WrxIn4vZn/pGZWPtwlbQsBFdKd6rB3Qc05c8XMJFkgIBHaVYRQQ=="],
 
-    "@joinbud/delta-react": ["@joinbud/delta-react@vendor/joinbud-delta-react-0.4.0.tgz", { "peerDependencies": { "@joinbud/delta": "0.4.0", "react": "19.3.1" } }, "sha512-wSC3VyI06pNsYg76OLh1+MQ9ITpUP3LuQawM5cISfL1tWrptAKUGSTkf2gsisQi4wQosKhyJrYMwyXIgZTbq2g=="],
+    "@joinbud/decorators-darwin-arm64": ["@joinbud/decorators-darwin-arm64@0.4.1", "", { "os": "darwin", "cpu": "arm64" }, "sha512-gj0e95B6I+HW/KmN4zuPGk1Oofkzp5GA52IZw757iAA1z0Vz5gH8If8lKov4soMmIrotEFncVcmR5YHR1VPI8Q=="],
 
-    "@joinbud/di": ["@joinbud/di@0.4.0", "", { "dependencies": { "@joinbud/signals": "0.4.0" } }, "sha512-OEccAOlL5evEPBS88EOaZqwVL4SBgTYin3U65QsyWuH5BoLXonLzxfXcuN16JvQL0qh0B5mJBInDIPK5ylZUUw=="],
+    "@joinbud/decorators-darwin-x64": ["@joinbud/decorators-darwin-x64@0.4.1", "", { "os": "darwin", "cpu": "x64" }, "sha512-q45vdEeRth0qekdDpqNySiM9FsRyJGDvhi1VQm8Dmw/qYT1OlbyVdsYljxF4PzpE7gLcO7phiZwOPOQz5o8mIg=="],
 
-    "@joinbud/router": ["@joinbud/router@0.4.0", "", { "dependencies": { "@joinbud/di": "0.4.0" } }, "sha512-+TK/WIdOyeDzhI2wlpbg3QkrrABxrovXNeH9ED2D480MTP/vjw5vU9+6JzMcCVtSTfzcGRsE4GtGtGjAA9g3Uw=="],
+    "@joinbud/decorators-linux-arm64-gnu": ["@joinbud/decorators-linux-arm64-gnu@0.4.1", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-PkeE7C0c2Q9hYjjvNQ9P6h5I+ZjIA1cOJCPms+Tom6X2iDX+lLqXj212WrehJh9zbPnMFtYb6mQgPrYZgqA7LA=="],
 
-    "@joinbud/signals": ["@joinbud/signals@0.4.0", "", {}, "sha512-/sJgk5waIH1Y+PqEqZsVq0+Itd1j3c31TrrlRNWgPy/OaGjxL3Il90XE1349wadKNsev9lViWbtVNcadLjXXzw=="],
+    "@joinbud/decorators-linux-x64-gnu": ["@joinbud/decorators-linux-x64-gnu@0.4.1", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-MmJ/Lsya0U9Qcf9xGdt8eDQzBTXZo6ehLd92n1CwkeiOJDHqS2tgGHigdW1zv3BFfjXqogwXcbZDeezhuTDRRw=="],
 
-    "@joinbud/vite": ["@joinbud/vite@0.4.0", "", { "dependencies": { "@joinbud/compiler": "0.4.0", "magic-string": "1.4.5" }, "peerDependencies": { "vite": "8.4.2" } }, "sha512-cLAvy8rOGBFtb7ikTugzXna6ndm+nIAYYxyyXIt46a6gSEzXsy6DS9AbikNYMAVl3vUNo0d3eT7C/jQ4/wu1HA=="],
+    "@joinbud/decorators-win32-x64": ["@joinbud/decorators-win32-x64@0.4.1", "", { "os": "win32", "cpu": "x64" }, "sha512-SFi97Z883ev96CterXZnWx+a5Jzc83LNHOFSK90hEfnLrQo+tImHLJWOPYMrbOkWuokifRpI861MduwL4tNMAQ=="],
+
+    "@joinbud/delta": ["@joinbud/delta@0.4.1", "", {}, "sha512-4MI4muHkTPaG61e3APP/z6YgdmDiepA3xjHTdDRq0S1G9WjMsQercXaPzP0o2Lsa160BTYYdSJPN1IUaKZW+tA=="],
+
+    "@joinbud/delta-react": ["@joinbud/delta-react@0.4.1", "", { "peerDependencies": { "@joinbud/delta": "0.4.1", "react": "19.3.1" } }, "sha512-P+smNbPSyiYhkSdUqQehqZnn+rt7XD4gQ8ATdIAzalgCE0DCBQzuk59wpB8hssR/9+L4aGD/qfQ7Rqs3r4fmBw=="],
+
+    "@joinbud/di": ["@joinbud/di@0.4.1", "", { "dependencies": { "@joinbud/decorators": "0.4.1", "@joinbud/delta": "0.4.1" } }, "sha512-yQ4D/+wq2anPS6D+qifnGeuiZUE3cjCq5yJelBg/F8c4sEuKxMGwgCcNE2U6XNvy7Lu8tnktI3qcWk1w4m2fcA=="],
+
+    "@joinbud/react": ["@joinbud/react@0.4.1", "", { "dependencies": { "@joinbud/delta": "0.4.1", "@joinbud/di": "0.4.1" }, "peerDependencies": { "@joinbud/router": "0.4.1", "react": "19.3.1" }, "optionalPeers": ["@joinbud/router"] }, "sha512-WauBxq3aBO1UMjPCnZ+9jUnzzLEHNq8eMPC7I0BF8MXdT9AvpSd0CjAZAy8WSsuwF1V03fxG2uwD5Zm6SXVFog=="],
+
+    "@joinbud/router": ["@joinbud/router@0.4.1", "", { "dependencies": { "@joinbud/decorators": "0.4.1", "@joinbud/di": "0.4.1" } }, "sha512-OhbfxFz5bs/FpoiSkUStoUmj21zJ23Wl24MTd1GBQZQzt3S+2x+EiaeWd2knvIw7dnRFTQRjZY2Xl7jrGoaYGQ=="],
+
+    "@joinbud/vite": ["@joinbud/vite@0.4.1", "", { "dependencies": { "@joinbud/compiler": "0.4.1", "@joinbud/decorators": "0.4.1", "magic-string": "1.4.5" }, "peerDependencies": { "vite": "8.4.2" } }, "sha512-JY/Y9YphQxIlvDZ48H/JhrufKj0icCxdg1xV7wrhAiTeM0+ZnUKrRPf/nKu0e555oGo06w7y7Va4L+V0NtIUdg=="],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 

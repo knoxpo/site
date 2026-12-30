@@ -11,9 +11,9 @@
     function shouldPlayOpening() {
       const base = '%BASE_URL%';
       const navigation = performance.getEntriesByType('navigation')[0];
-      // A deliberate homepage refresh should replay the X, even in a returning tab.
+      // A deliberate refresh of the homepage or a division page replays its X, even in a returning tab.
       if (navigation?.type === 'reload') {
-        return location.pathname === base || location.pathname === base + 'index.html';
+        return /^((research|engineering|ventures)\/)?(index\.html)?$/.test(location.pathname.slice(base.length));
       }
 
       // Mark the first page even if reduced motion or a section link skips the intro.
@@ -70,6 +70,6 @@
 </head>
 <body>
   <div id="root"></div>
-  <script type="module" src="/src/client.tsx"></script>
+  <script type="module" src="/src/app/client.tsx"></script>
 </body>
 </html>
