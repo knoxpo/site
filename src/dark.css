@@ -19,7 +19,7 @@
 [data-theme=dark] .header[data-scrolled] {background-color:#0f1012e6}
 [data-theme=dark] .directory {background:radial-gradient(ellipse at 54% 115%,#3a2214,transparent 66%),#16171a;box-shadow:inset 0 1px #ffffff14}
 [data-theme=dark] :is(.preview-hero,.project-hero) {background:radial-gradient(ellipse 48% 80% at 75% 55%,color-mix(in srgb,var(--light,var(--tint,#ff6b1e)) 22%,transparent),transparent),#0f1012}
-[data-theme=dark] .opening-active .opening {background:#0f1012}
+[data-theme=dark].opening-active .opening {background:#0f1012}
 [data-theme=dark] :is(.button,.header-contact,.contact-band) {color:#111213}
 [data-theme=dark] .theme-switch button[aria-pressed=true] {color:#111213}
 [data-theme=dark] .header-contact:hover {background:white}
@@ -49,7 +49,7 @@
 [data-theme=dark] .contact-band .button:hover {color:#111213}
 /* Product accents are picked for light paper. On the dark page, text takes the light tint. */
 [data-theme=dark] :is(.venture-copy,.preview-copy,.product-details,.product-steps) {--shade:var(--light)}
-[data-theme=dark] .directory .ask-ai a {background:transparent}
+[data-theme=dark] .directory .icon-row a {background:transparent}
 
 /* From the dark-mode contrast audit of every page. */
 [data-theme=dark] .directory {color:#a9aaad}

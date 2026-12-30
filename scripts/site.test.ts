@@ -119,7 +119,9 @@ test('all pages share the opening and text-only footer while division menus stay
     expect(header.includes('aria-label="Company menu"'), path).toBe(!isDivision);
     expect(header.includes('class="local-menu"'), path).toBe(isDivision);
     expect(header.includes('class="division-switch"'), path).toBe(isDivision);
-    expect(header.includes('class="wordmark-art"'), path).toBe(isDivision);
+    const logo = header.match(/<a class="wordmark".*?<\/a>/s)![0];
+    expect(logo.includes('class="x-mark'), path).toBe(isDivision);
+    expect(logo.includes('class="x-trace"'), path).toBe(!isDivision);
     // Division dropdowns are switched off in navigation.tsx.
     expect(header, path).not.toContain('aria-label="Research menu"');
     expect(footer, path).not.toContain('project-mark');
