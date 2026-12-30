@@ -15,7 +15,7 @@ const vite = await createServer({
 });
 
 try {
-  const { documents } = await vite.ssrLoadModule('/src/render.tsx') as typeof import('../src/render');
+  const { documents } = await vite.ssrLoadModule('/src/app/render.tsx') as typeof import('../src/app/render');
   const files = await documents(template, base, origin);
   await Promise.all([...files].map(async ([path, html]) => {
     const target = join('dist', path);

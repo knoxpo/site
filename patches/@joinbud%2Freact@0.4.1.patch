@@ -1,0 +1,24 @@
+diff --git a/dist/index.js b/dist/index.js
+index 8aefc7569c18ce0986cbd6c0aa320b71688742e6..5260054cba0b870bc9c1d0564c09ce8d2af98290 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -1,7 +1,9 @@
+ import { jsx as _jsx } from "react/jsx-runtime";
+ import { captureReads, createReactiveScope, effect, signal, } from '@joinbud/delta';
+ import { createInjector } from '@joinbud/di';
+-import { captureOwnerStack, createContext, createElement, useContext, useEffect, useMemo, useState, useSyncExternalStore, } from 'react';
++// captureOwnerStack exists only in development React; a named import fails in production.
++import * as React from 'react';
++import { createContext, createElement, useContext, useEffect, useMemo, useState, useSyncExternalStore, } from 'react';
+ const Context = createContext(null);
+ /**
+  * Creates a scoped injector or exposes an explicitly owned application or request injector.
+@@ -91,7 +93,7 @@ export function rootInjector() {
+ function withRequester(error) {
+     if (!(error instanceof Error) || !error.message.startsWith('Missing provider'))
+         return error;
+-    const stack = typeof captureOwnerStack === 'function' ? captureOwnerStack() : null;
++    const stack = typeof React.captureOwnerStack === 'function' ? React.captureOwnerStack() : null;
+     const name = stack && /at (\w[\w$.]*)/.exec(stack)?.[1];
+     if (name)
+         error.message = error.message.replace('. To fix it,', `, requested by <${name}>. To fix it,`);

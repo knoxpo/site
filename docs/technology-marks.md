@@ -1,6 +1,6 @@
 # Technology marks
 
-The Engineering page uses local SVGs from [public/technologies](../public/technologies/). [technology-marks.ts](../src/technology-marks.ts) maps each catalogue label to its filename.
+The Engineering page uses local SVGs from [public/technologies](../public/technologies/). [technology-marks.ts](../src/art/technology-marks.ts) maps each catalogue label to its filename.
 
 ## Sources
 

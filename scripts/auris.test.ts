@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { canAdvance, initialQueue, schedule } from '../src/auris-queue';
+import { canAdvance, initialQueue, schedule } from '../src/demos/auris-queue';
 
 test('Auris rotates equal priorities and preserves their order across preemption', () => {
   expect(canAdvance(initialQueue)).toBe(true);
