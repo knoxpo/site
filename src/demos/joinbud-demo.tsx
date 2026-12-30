@@ -1,8 +1,7 @@
 import { batch, signal } from '@joinbud/delta';
 import { collection } from '@joinbud/delta/collections';
-import { useDeltaRow, useDeltaScope, useDeltaValue } from '@joinbud/delta-react';
+import { useDeltaRow, useDeltaScope, useDeltaSignal, useDeltaValue } from '@joinbud/delta-react';
 import { Minus, Plus } from 'lucide-react';
-import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { href } from '@/data/routes';
 
@@ -93,7 +92,10 @@ function Total({ invoice }: { invoice: Invoice }) {
 
 export function JoinBudDemo({ base = import.meta.env.BASE_URL }: { base?: string } = {}) {
   const scope = useDeltaScope();
-  const [invoice] = useState(() => scope.run(createInvoice));
+  const held = useDeltaSignal<Invoice | undefined>(undefined);
+  // Built once, on the first render. Nothing subscribes to this signal, so filling it here is safe.
+  if (!held.peek()) held.set(scope.run(createInvoice));
+  const invoice = held.peek()!;
   return <div className="jb-invoice">
     <div className="jb-invoice-head">
       <h3>Sample invoice</h3>
