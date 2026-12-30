@@ -2,7 +2,7 @@ import type { CSSProperties, PointerEvent } from 'react';
 
 const range = (count: number) => Array.from({ length: count }, (_, i) => i);
 // Use the same asymmetric strokes for the opening and every slice of the sculpture.
-const cross = 'M17 18H60L92 54Q110 31 127 8L169 0Q134 36 109 73L165 135H121L93 104Q80 128 72 154L1 171L71 79Z';
+export const cross = 'M17 18H60L92 54Q110 31 127 8L169 0Q134 36 109 73L165 135H121L93 104Q80 128 72 154L1 171L71 79Z';
 
 export function Opening() {
   return <div aria-hidden="true" className="opening">

@@ -1,6 +1,6 @@
-import { MotionMark } from './motion-mark';
+import { MotionMark, XMark } from './motion-mark';
 import { Home } from './home';
-import { ArrowRight, ArrowDown, ArrowUp, ArrowUpRight, Mail, Monitor, Moon, Sun } from 'lucide-react';
+import { ArrowRight, ArrowDown, ArrowUp, ArrowUpRight, ChevronDown, Mail, Monitor, Moon, Sun } from 'lucide-react';
 import { DesktopNav } from './navigation';
 import { localMenus, useCurrentLink } from './active-nav';
 import './active-nav.css';
@@ -35,10 +35,12 @@ function Arrow() {
   return <ArrowRight size={16} aria-hidden/>;
 }
 
-function Wordmark({ base, home }: { base: string; home?: boolean }) {
+// Inside a division, the logo's X gives way to that division's mark.
+function Wordmark({ base, home, mark }: { base: string; home?: boolean; mark?: 'research' | 'engineering' | 'ventures' }) {
+  const logo = <img src={href(base, '/knoxpo.png')} width="764" height="190" alt="" />;
   return (
     <a className="wordmark" href={base} aria-label="Knoxpo home" aria-current={home ? 'page' : undefined}>
-      <img src={href(base, '/knoxpo.png')} width="764" height="190" alt="" />
+      {mark ? <span className="wordmark-art">{logo}<XMark name={mark} color="#ff6b1e"/></span> : logo}
     </a>
   );
 }
@@ -98,8 +100,16 @@ function Navigation({ base, page }: SiteProps) {
   return <header className="header" ref={header}>
     <div className="frame header-inner">
       <div className="brand-lockup">
-        <Wordmark base={base} home={page?.id==='home'}/>
-        {division && <a href={href(base,division.path)} aria-current={currentLink(division.path)}>{division.name}</a>}
+        <Wordmark base={base} home={page?.id==='home'} mark={division?.icon}/>
+        {division && <details className="division-switch">
+          <summary aria-label={division.name+', switch division'}>{division.name}<ChevronDown size={14} aria-hidden/></summary>
+          <nav aria-label="Divisions">
+            {divisions.map(item=><a key={item.icon} href={href(base,item.path)}
+              aria-current={item===division ? (page!.id===item.icon?'page':'location') : undefined}>
+              <MotionMark name={item.icon}/>Knoxpo {item.name}
+            </a>)}
+          </nav>
+        </details>}
       </div>
       <DesktopNav base={base} local={local} currentLink={currentLink}/>
       <Search base={base}/>
@@ -126,7 +136,7 @@ declare function setTheme(choice: string): void;
 declare function storedTheme(): string;
 
 function ThemeSwitch() {
-  const [choice, choose] = useState('system');
+  const [choice, choose] = useState('light');
   useEffect(() => choose(storedTheme()), []);
   return <div className="theme-switch" role="group" aria-label="Colour theme">
     {([['light',Sun],['dark',Moon],['system',Monitor]] as const).map(([name,Icon])=>

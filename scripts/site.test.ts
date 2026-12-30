@@ -118,6 +118,10 @@ test('all pages share the opening and text-only footer while division menus stay
     expect(header, path).not.toContain('All Knoxpo');
     expect(header.includes('aria-label="Company menu"'), path).toBe(!isDivision);
     expect(header.includes('class="local-menu"'), path).toBe(isDivision);
+    expect(header.includes('class="division-switch"'), path).toBe(isDivision);
+    expect(header.includes('class="wordmark-art"'), path).toBe(isDivision);
+    // Division dropdowns are switched off in navigation.tsx.
+    expect(header, path).not.toContain('aria-label="Research menu"');
     expect(footer, path).not.toContain('project-mark');
     expect(footer, path).not.toContain('aria-current');
     if (path.startsWith('/ventures/')) {
