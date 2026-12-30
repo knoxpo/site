@@ -235,8 +235,8 @@ function Keycaps() {
 const examples = [
   {
     icon: Cpu, title: 'Scheduling work on a device',
-    copy: 'A pump needs to start while a device is updating its screen. See how the Auris Micro OS scheduler decides which task gets the processor.',
-    action: 'Try the scheduler', url: auris.path + '#scheduler',
+    copy: 'Watch an Auris Micro OS project go from its first command to a board that answers a button.',
+    action: 'Watch it run', url: auris.path + '#scene',
   },
   {
     icon: GitBranch, title: 'Following a change through an app',

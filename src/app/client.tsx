@@ -19,7 +19,6 @@ import '@/styles/contact.css';
 import '@/styles/city-art.css';
 import '@/styles/projects.css';
 import '@/styles/processor.css';
-import '@/styles/auris-demo.css';
 import '@/styles/joinbud-demo.css';
 import '@/styles/unified-demo.css';
 import '@/styles/bidancer-demo.css';

@@ -3,7 +3,7 @@ import { BidancerWordmark, ProjectMark } from '@/components/brand';
 import { projectPages, type Project, type ProjectId } from '@/data/projects';
 import { externalLink, href, linkProps } from '@/data/routes';
 import { Processor } from '@/demos/processor';
-import { AurisDemo } from '@/demos/auris-demo';
+import { AurisCli } from '@/demos/auris-cli';
 import { JoinBudDemo } from '@/demos/joinbud-demo';
 import { UnifiedDemo } from '@/demos/unified-demo';
 import { BidancerDemo } from '@/demos/bidancer-demo';
@@ -29,9 +29,9 @@ const details:Record<ProjectId,Detail> = {
     heading: 'A real-time operating system for small devices.',
     introduction: 'Auris uses Rust to bring scheduling, startup and firmware updates to microcontrollers such as the ESP32. Its kernel gives urgent work priority, even when the device is busy.',
     demo: {
-      id:'scheduler', action:'Try the scheduler', title:'Which task runs next?',
-      detail:'Wake the pump and watch it take over immediately. Put it back to sleep, then advance the clock by 10 ms. The sensor and screen take turns because they have the same priority.',
-      link:['How Auris schedules threads','docs/kernel/threads/#which-thread-runs'],
+      id:'scene', action:'Watch it run', title:'From an idea to a running device',
+      detail:'One project, from its first command to its first signal. Add a button and a lamp, write the program, build it, flash it and watch the board answer. The drivers pass their tests with simulated parts, and not with real ones yet.',
+      link:['Try it on your board','docs/quick-start/'],
     },
     features:'Inside Auris Micro OS',
     topics:[
@@ -170,12 +170,95 @@ function BidancerStory() {
   </>;
 }
 
+// Why each research project exists and where it is heading. "Now" holds only what works today.
+type Story = {
+  name?:readonly string[];
+  why:readonly [title:string, ...paragraphs:string[]];
+  vision:string;
+  mission:string;
+  path:readonly (readonly [stage:string, title:string, text:string])[];
+  outcomes:readonly string[];
+};
+
+const stories:Partial<Record<ProjectId,Story>> = {
+  auris: {
+    name:['Adaptive','Unified','Runtime for','Integrated','Systems'],
+    why:['Why we are building an operating system',
+      'The code of a product is often small. The work below it is not: reacting in time, updating safely and saying what went wrong. Every team builds that again.',
+      'Auris is our embedded operating system. We start with microcontrollers (MCUs) because that is the smaller, quicker goal, and carry what we learn and measure there towards microprocessors (MPUs).'],
+    vision:'A reliable operating system inside every smart device, from a water pump to a home appliance.',
+    mission:'We build the basic software every device needs, so product teams can focus on their product.',
+    path:[
+      ['Now','Auris Micro OS','Our own microcontroller kernel and bootloader, written in Rust. It runs on the ESP32, with the auris command to build, flash and monitor.'],
+      ['Next','Boards and ecosystem','More chips, starting with RISC-V, then drivers and packages that others can build on and share.'],
+      ['Ahead','Auris for microprocessors','Our own MPU kernel, leading to a full Auris operating system. For its interfaces we intend to use JoinBud to write native applications.'],
+    ],
+    outcomes:['Devices that react in time and recover from a bad update','Product teams that spend their time on the product, not the layer below it','One family of kernels, from small microcontrollers to microprocessors'],
+  },
+  joinbud: {
+    why:['Why we are building JoinBud',
+      'Large applications need an architecture for state, services, forms and routing, and teams often assemble it from parts that do not know about each other.',
+      'Web developers also face a second language and a rewrite when they want a native application. JoinBud Native starts from the React components they already know.'],
+    vision:'If you can build a web app, you can build a native app.',
+    mission:'Give web developers one set of tools to build for the web, the desktop and devices.',
+    path:[
+      ['Now','Web framework and desktop preview','Signals, dependency injection, forms, routing and server rendering, with a Rust compiler and command line. A preview renders React components in a native GPUI window.'],
+      ['Next','Bring existing React projects','Move an existing React application to a native one by changing how it is compiled, with as little rewriting as we can manage.'],
+      ['Ahead','Native UI for Auris','Use JoinBud as the main language for applications on Auris microprocessor devices.'],
+    ],
+    outcomes:['One codebase and one set of skills for web and native','Rust performance without asking every team to write Rust','An application layer for the Auris ecosystem'],
+  },
+  'unified-db': {
+    why:['Why we are building Unified DB',
+      'ORMs differ in how they manage a database from code. The harder problem starts when an application uses several data sources and has to relate and coordinate the data between them.',
+      'Versions are the other critical part: the schema changes, and so does the database server underneath. Unified DB is inspired by Prisma ORM and takes those problems into one schema.'],
+    vision:'One place to manage all your databases.',
+    mission:'Let you write your data models and business rules once, and keep using them as your databases grow and upgrade.',
+    path:[
+      ['Now','One schema for PostgreSQL and Redis','Models, access rules, triggers and functions in .udb files; diff, push and migrations; typed clients for TypeScript, Go and Rust. Experimental.'],
+      ['Next','Prove it on a real product','Move an existing Prisma application, Knoxpo Planner, onto the generated clients. Importing and adopting its database already works.'],
+      ['Ahead','Carry logic across upgrades','Let the same source be compiled for newer database versions, so an upgrade does not mean rewriting the logic.'],
+    ],
+    outcomes:['Important business rules in one readable place','Database changes you can see before they are applied','Less glue code between data sources'],
+  },
+};
+
+function ProjectStory({title,story}:{title:string; story:Story}) {
+  const {name,why:[heading,...paragraphs],vision,mission,path,outcomes}=story;
+  return <>
+    <section className="frame division-section division-split story-why">
+      <div>
+        <p className="eyebrow"><span/>{title}</p>
+        <h2>{heading}</h2>
+        {paragraphs.map(text=><p key={text}>{text}</p>)}
+      </div>
+      <dl>
+        <div><dt>Vision</dt><dd>{vision}</dd></div>
+        <div><dt>Mission</dt><dd>{mission}</dd></div>
+      </dl>
+    </section>
+    {name && <p className="frame story-name">
+      <strong>Auris</strong> stands for {name.map(word=><span key={word}><b>{word[0]}</b>{word.slice(1)} </span>)}
+    </p>}
+    <section className="frame division-section story-path">
+      <h2>Where it is and where it is going</h2>
+      <ol>{path.map(([stage,name,text])=><li key={stage}>
+        <p className="eyebrow">{stage}</p>
+        <h3>{name}</h3>
+        <p>{text}</p>
+      </li>)}</ol>
+      <h3>What we expect to come out of it</h3>
+      <ul>{outcomes.map(text=><li key={text}><Check size={18} aria-hidden/>{text}</li>)}</ul>
+    </section>
+  </>;
+}
+
 function AurisArt() {
   return <div className="device"><Processor/></div>;
 }
 
 const artwork = {auris:AurisArt,joinbud:JoinBudArt,'unified-db':UnifiedArt,bidancer:BidancerArt};
-const examples = {auris:AurisDemo,joinbud:JoinBudDemo,'unified-db':UnifiedDemo,bidancer:BidancerDemo};
+const examples = {auris:AurisCli,joinbud:JoinBudDemo,'unified-db':UnifiedDemo,bidancer:BidancerDemo};
 
 function ProjectTitle({base,project}:Props) {
   if (project.id==='auris' || project.id==='bidancer') return <>
@@ -193,6 +276,7 @@ export function ProjectPage({base,project}:Props) {
   const {heading,introduction,demo,features,topics,resourceTitle,resources}=details[id];
   const Art=artwork[id];
   const Example=examples[id];
+  const story=stories[id];
   return <div className="project-page" data-project={id}>
     <section className="project-hero">
       <div className="frame">
@@ -209,6 +293,7 @@ export function ProjectPage({base,project}:Props) {
         <Art base={base}/>
       </div>
     </section>
+    {story && <ProjectStory title={title} story={story}/>}
     <section id={demo.id} className="feature-ink project-example">
       <div className="frame division-section division-split">
         <div>

@@ -6,7 +6,7 @@ import { sections, type Page } from '@/data/routes';
 const projects = '/research/#projects';
 
 export const localMenus = {
-  research: [['Projects',projects],['Research areas','/research/#questions'],['How we work','/research/#method'],['Publications','/publications/'],['Open source','/open-source/']],
+  research: [['Research areas','/research/#questions'],['Projects',projects],['How we work','/research/#method'],['Publications','/publications/'],['Open source','/open-source/']],
   engineering: [
     ['Solutions','/engineering/#solutions'],['Services','/engineering/#services'],
     ['Technologies','/engineering/#technologies'],['Industries','/engineering/#industries'],

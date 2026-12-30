@@ -64,22 +64,3 @@ export function Showcase({base}:{base:string}) {
     </Tabs>
   </section>;
 }
-
-export function Portfolio({base}:{base:string}) {
-  return <section className="frame portfolio" id="projects">
-    <h2>Research projects</h2>
-    <div>{researchProjects.map(project=><article key={project.id} data-project={project.id}>
-      <Link className="project-cover" href={href(base,project.path)} aria-label={'Explore '+project.title}>
-        <ProjectMark base={base} id={project.id}/>
-      </Link>
-      <p className="eyebrow">{project.domain}</p>
-      <h3>{project.title}</h3>
-      <p>{project.description}</p>
-      <p>{project.example}</p>
-      <div>
-        <Link className="text-link" href={href(base,project.path)} aria-label={project.title+' overview'}>Overview <ArrowRight size={15} aria-hidden/></Link>
-        <a className="text-link" href={project.url} {...externalLink} aria-label={project.title+' project site'}>Project site <ArrowUpRight size={15} aria-hidden/></a>
-      </div>
-    </article>)}</div>
-  </section>;
-}

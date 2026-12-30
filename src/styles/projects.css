@@ -38,7 +38,7 @@
 .project-others {margin-bottom:24px}
 .project-others h2 {align-self:center;font-size:22px;line-height:1.2}
 
-/* Project colors are confined to the portfolio and the four project pages. */
+/* Project colors are confined to the Research page and the four project pages. */
 [data-project=auris] {--accent:#5151a8;--tint:#e3e4ff;--bright:#b5b4ff;--glow:#35347950}
 [data-project=joinbud] {--accent:#096355;--tint:#cdeee6;--bright:#69dfbe;--glow:#17675b50}
 [data-project=unified-db] {--accent:#a84020;--tint:#f9dfcb;--bright:#ffaf87;--glow:#9845293a}
@@ -59,7 +59,6 @@
 }
 .project-cover .project-mark {width:24%;height:auto;filter:drop-shadow(0 8px 10px var(--glow))}
 .project-cover:focus-visible {outline-color:var(--accent)}
-.portfolio [data-project] .text-link {color:var(--accent)}
 .project-hero {
   position:relative;isolation:isolate;
   background:radial-gradient(ellipse 46% 75% at 72% 53%,var(--tint),transparent),#fcfbf9

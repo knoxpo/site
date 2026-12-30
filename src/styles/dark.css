@@ -33,7 +33,7 @@
   .preview-window,.inquiry-topics,
   .brief,.enquiry,.scope,.solution-focus,.technology-controls button,.picker,.partner-example,.engineering-industries,.solution-drawing,.inline-scene,
   .product-tile,.suite-flow a,.repositories article,.reading .type-tools,.reading nav a[aria-current],
-  .auris-scheduler,.auris-result,.bd-enquiry,.jb-invoice,.jb-stepper,.udb-demo,.menu-divisions .motion-mark,.division-switch .motion-mark
+  .bd-enquiry,.jb-invoice,.jb-stepper,.udb-demo,.menu-divisions .motion-mark,.division-switch .motion-mark
 ) {
   color-scheme:light;
   --color-ink:#111213;--color-paper:#fcfcfa;--color-chalk:#f6f4ef;
@@ -59,7 +59,7 @@
 [data-theme=dark] .contact-band .button+.button,[data-theme=dark] .contact-band .button:hover {color:#111213}
 [data-theme=dark] .planner button[aria-pressed=true] {color:var(--color-paper)}
 /* Project accents are chosen for light paper. On the dark page, links take each project's bright tint. */
-[data-theme=dark] .project-page>:not(.project-example),[data-theme=dark] .portfolio [data-project] {--accent:var(--bright)}
+[data-theme=dark] .project-page>:not(.project-example),[data-theme=dark] :is(.lab-index a,.lab-row) {--accent:var(--bright)}
 [data-theme=dark] .project-hero .button {color:#111213}
 /* Several technology logos are black. A light chip keeps every one visible without recolouring third-party marks. */
 [data-theme=dark] .technology-category img {background:#f4f3ef;border-radius:7px;padding:3px}

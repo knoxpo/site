@@ -3,7 +3,9 @@ import { EngineeringCatalog } from '@/pages/engineering';
 import { UpcomingProducts } from '@/components/upcoming';
 import { DivisionArt } from '@/art/division-art';
 import { ProjectPlanner, VentureStory } from '@/demos/labs';
-import { Portfolio } from '@/components/showcase';
+import { AurisCli } from '@/demos/auris-cli';
+import { JoinBudDemo } from '@/demos/joinbud-demo';
+import { UdbSource } from '@/demos/udb-source';
 import { auris, bidancer, joinbud, unified } from '@/data/projects';
 import { ProjectMark } from '@/components/brand';
 import { externalLink, href, linkProps } from '@/data/routes';
@@ -38,7 +40,7 @@ type Props = {base:string};
 
 function Hero({base,kind}:Props & {kind:keyof typeof heroes}) {
   const {name,heading,lead,primary,secondary}=heroes[kind];
-  return <section className="frame division-hero">
+  return <section className={'frame division-hero '+kind+'-hero'}>
     <div>
       <p className="eyebrow"><span/>{name}</p>
       <h1>{heading}<span className="hero-period">.</span></h1>
@@ -94,10 +96,44 @@ export function Engineering({base}:Props) {
 }
 
 const questions = [
-  [auris,'How does a small device decide what runs next?','A pump that must start now cannot wait behind a sensor reading. Auris Micro OS explores scheduling on devices with very little memory, and tests each claim on real boards as well as in emulators.'],
-  [joinbud,'What should change when one value changes?','Edit one line of an invoice and only the total needs to update. JoinBud’s Delta tracks which parts of an app depend on a value, so the rest stays untouched.'],
-  [unified,'How do you change a database without fear?','Adding a field to live data is easy to get wrong. Unified DB describes PostgreSQL and Redis in one schema and shows the exact change before it is applied.'],
+  [auris,AurisCli,'How does a small device decide what runs next?','Auris stands for Adaptive Unified Runtime for Integrated Systems. A pump that must start now cannot wait behind a sensor reading. Auris Micro OS explores scheduling on devices with very little memory, and tests each claim on real boards as well as in emulators.',
+    'Watch one command line take a project from new to running. Pick a step to stay on it.'],
+  [joinbud,JoinBudDemo,'What should change when one value changes?','Edit one line of an invoice and only the total needs to update. JoinBud’s Delta tracks which parts of an app depend on a value, so the rest stays untouched.',
+    joinbud.example],
+  [unified,UdbSource,'How do you change a database without fear?','Adding a field to live data is easy to get wrong. Unified DB describes PostgreSQL and Redis in one schema and shows the exact change before it is applied. One schema can name several databases, and each model says which one holds it.',
+    'Open the three files: two PostgreSQL databases and a Redis, the models in each, and logic that works across them.'],
 ] as const;
+
+// The three questions up front, then each one answered beside a working example.
+function Lab({base}:Props) {
+  return <>
+    <nav className="frame lab-index" id="questions" aria-label="Research areas">
+      {questions.map(([project,,title],i)=><a key={project.id} href={'#lab-'+project.id} data-project={project.id}>
+        <span className="eyebrow">0{i+1} · {project.domain}</span>
+        <ProjectMark base={base} id={project.id}/>
+        <strong>{title}</strong>
+        <ArrowDown size={18} aria-hidden/>
+      </a>)}
+    </nav>
+    <section id="projects" aria-label="Research projects">
+      {questions.map(([project,Demo,title,text,tryIt])=><article key={project.id} id={'lab-'+project.id} className="lab-row" data-project={project.id}>
+        <div className="frame">
+          <div className="lab-story">
+            <p className="eyebrow"><span/>{project.title}</p>
+            <h2>{title}</h2>
+            <p>{text}</p>
+            <p><b>Try it:</b> {tryIt}</p>
+            <div className="actions">
+              <Link className="button" href={href(base,project.path)}>Explore {project.title}<ArrowRight size={16} aria-hidden/></Link>
+              <a className="text-link" href={project.url} {...externalLink}>Project site<ArrowUpRight size={15} aria-hidden/></a>
+            </div>
+          </div>
+          <div className="lab-stage project-example feature-ink"><Demo base={base}/></div>
+        </div>
+      </article>)}
+    </section>
+  </>;
+}
 
 const practice = [
   ['Say what was tested', 'A kernel test answers a narrower question than a hardware compatibility claim. We record checks for the kernel, chip, board and drivers separately, so each result supports only what it measured.'],
@@ -109,16 +145,7 @@ const practice = [
 export function Research({base}:Props) {
   return <>
     <Hero base={base} kind="research"/>
-    <Portfolio base={base}/>
-    <section className="frame division-section market-tools" id="questions">
-      <p className="eyebrow"><span/>Research areas</p>
-      <h2>Three questions we keep coming back to</h2>
-      <div>{questions.map(([project,title,text])=><article key={project.id}>
-        <ProjectMark base={base} id={project.id}/>
-        <h3>{title}</h3><p>{text}</p>
-        <Link className="text-link" href={href(base,project.path)}>{project.title}<ArrowRight size={15} aria-hidden/></Link>
-      </article>)}</div>
-    </section>
+    <Lab base={base}/>
     <section className="feature-ink research-notes">
       <div className="frame division-section division-split">
         <div>

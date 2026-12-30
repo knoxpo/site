@@ -277,13 +277,13 @@ test('each Ventures preview demonstrates its own workflow in the static page', (
   expect(signing).toContain('Preview signature');
 });
 
-test('Contact offers an accessible topic picker and Auris opens with the scheduler', () => {
+test('Contact offers an accessible topic picker and Auris shows the build scene', () => {
   const trigger = html('/contact/').match(/<button\b[^>]*id="inquiry-topic"[^>]*>/)?.[0];
   expect(trigger).toContain('role="combobox"');
   expect(trigger).toContain('data-slot="select-trigger"');
   const auris = html('/research/auris-micro-os/');
-  expect(auris).toContain('id="scheduler"');
-  expect(auris).toContain('aria-label="Wake Pump"');
+  expect(auris).toContain('id="scene"');
+  expect(auris).toContain('aria-label="Play the scene"');
   expect(auris).not.toContain('device-toggle');
   expect(html('/research/')).not.toContain('boot-preview');
 });
