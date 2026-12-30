@@ -5,7 +5,7 @@
 
 :root[data-theme=dark] {
   color-scheme:dark;
-  --color-ink:#f1f0ec;--color-paper:#131416;--color-chalk:#1b1c1f;
+  --color-ink:#f1f0ec;--color-paper:#0f1012;--color-chalk:#1c1e22;
   --color-graphite:#b5b6b3;--color-link:#ff9d65;--line:#34363b;--edge:#ffffff1f;
 }
 /* ponytail: black artwork is inverted rather than shipped twice. hue-rotate puts the orange back. Swap in the dark assets from the suite repo if the colour drifts. */
@@ -15,11 +15,11 @@
 [data-theme=dark] :is(.feature-ink,.divisions,.intro,.careers-work,.project-example,.prompt-guide) {--color-paper:#fcfcfa}
 
 /* Page chrome goes dark. */
-[data-theme=dark] body {background:#131416}
-[data-theme=dark] .header[data-scrolled] {background-color:#131416e6}
-[data-theme=dark] .directory {background:radial-gradient(ellipse at 54% 115%,#3a2214,transparent 66%),#17181b}
-[data-theme=dark] :is(.preview-hero,.project-hero) {background:radial-gradient(ellipse 48% 80% at 75% 55%,color-mix(in srgb,var(--light,var(--tint,#ff6b1e)) 22%,transparent),transparent),#131416}
-[data-theme=dark] .opening-active .opening {background:#131416}
+[data-theme=dark] body {background:#0f1012}
+[data-theme=dark] .header[data-scrolled] {background-color:#0f1012e6}
+[data-theme=dark] .directory {background:radial-gradient(ellipse at 54% 115%,#3a2214,transparent 66%),#16171a;box-shadow:inset 0 1px #ffffff14}
+[data-theme=dark] :is(.preview-hero,.project-hero) {background:radial-gradient(ellipse 48% 80% at 75% 55%,color-mix(in srgb,var(--light,var(--tint,#ff6b1e)) 22%,transparent),transparent),#0f1012}
+[data-theme=dark].opening-active .opening {background:#0f1012}
 [data-theme=dark] :is(.button,.header-contact,.contact-band) {color:#111213}
 [data-theme=dark] .theme-switch button[aria-pressed=true] {color:#111213}
 [data-theme=dark] .header-contact:hover {background:white}
@@ -33,7 +33,7 @@
   .preview-window,.inquiry-topics,
   .brief,.enquiry,.scope,.solution-focus,.technology-controls button,.picker,.partner-example,.engineering-industries,.solution-drawing,.inline-scene,
   .product-tile,.suite-flow a,.repositories article,.reading .type-tools,.reading nav a[aria-current],
-  .auris-scheduler,.auris-result,.bd-enquiry,.jb-invoice,.jb-stepper,.udb-demo,.menu-divisions .motion-mark
+  .auris-scheduler,.auris-result,.bd-enquiry,.jb-invoice,.jb-stepper,.udb-demo,.menu-divisions .motion-mark,.division-switch .motion-mark
 ) {
   color-scheme:light;
   --color-ink:#111213;--color-paper:#fcfcfa;--color-chalk:#f6f4ef;
@@ -49,7 +49,7 @@
 [data-theme=dark] .contact-band .button:hover {color:#111213}
 /* Product accents are picked for light paper. On the dark page, text takes the light tint. */
 [data-theme=dark] :is(.venture-copy,.preview-copy,.product-details,.product-steps) {--shade:var(--light)}
-[data-theme=dark] .directory .ask-ai a {background:transparent}
+[data-theme=dark] .directory .icon-row a {background:transparent}
 
 /* From the dark-mode contrast audit of every page. */
 [data-theme=dark] .directory {color:#a9aaad}
@@ -68,13 +68,14 @@
 [data-theme=dark] .desktop-nav::before {background:#26282c}
 [data-theme=dark] .nav-label button svg {color:#a9aaad}
 [data-theme=dark] .nav-group[data-open=true] .nav-label button svg {color:#ff9d65}
-[data-theme=dark] .flyout {background:#1b1c1f;border-color:#34363b;box-shadow:0 14px 40px #000a}
+[data-theme=dark] :is(.flyout,.division-switch nav) {background:#1b1c1f;border-color:#34363b;box-shadow:0 14px 40px #000a}
 [data-theme=dark] .menu-items a>svg:first-child {background:#3a2416;color:#ff9d65}
 [data-theme=dark] .menu-items a:is(:hover,:focus-visible)>svg:first-child {background:#ff7228;color:#191919}
 [data-theme=dark] .menu-items small {color:#a9aaad}
 [data-theme=dark] .menu-items::before {background:#26282c}
 [data-theme=dark] .desktop-nav .nav-overview {background:#17181b;border-top-color:#34363b}
-[data-theme=dark] .desktop-nav .nav-overview:hover,[data-theme=dark] .header .flyout a[aria-current] {background:#3a2416}
+[data-theme=dark] .division-switch nav a:hover {background:#26282c}
+[data-theme=dark] .desktop-nav .nav-overview:hover,[data-theme=dark] .header :is(.flyout,.division-switch) a[aria-current] {background:#3a2416}
 [data-theme=dark] .search-dialog {background:#1b1c1f;color:var(--color-ink);box-shadow:0 28px 88px #000c}
 [data-theme=dark] .search-bar {border-bottom-color:#34363b}
 [data-theme=dark] .search-bar input::placeholder,[data-theme=dark] :is(.search-group,.search-context,.search-empty) {color:#a9aaad}
@@ -86,3 +87,13 @@
 /* Auris ships its own logo for dark backgrounds. */
 .auris-wordmark.on-dark,[data-theme=dark] .auris-wordmark:not(.on-dark) {display:none}
 [data-theme=dark] .auris-wordmark.on-dark {display:block}
+
+/* Tone. Light mode alternates paper with ink bands; dark mode keeps that rhythm with a deep page (#0f1012)
+   and raised, slightly warm bands where the ink bands sit. */
+[data-theme=dark] :is(.divisions,.feature-ink,.careers-work) {
+  background:radial-gradient(ellipse 60% 110% at 86% 0%,#ff6b1e17,transparent 70%),#1b1d21;
+  box-shadow:inset 0 1px #ffffff17,inset 0 -1px #ffffff0d;
+}
+[data-theme=dark] .project-example {background:radial-gradient(ellipse at 76% 50%,var(--glow),transparent 65%),#1b1d21;box-shadow:inset 0 1px #ffffff17,inset 0 -1px #ffffff0d}
+/* The masthead bleeds to the viewport edges through its shadow, so the shadow carries the tone too. */
+[data-theme=dark] .intro::before {background:#1b1d21;box-shadow:0 0 0 100vmax #1b1d21}

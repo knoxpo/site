@@ -35,6 +35,9 @@ const resources:Group = {label:'Resources',path:'/publications/',items:[
   [GitBranch,'Open source','Browse projects and contribution guides.','/open-source/'],
 ]};
 const corporateGroups = [research,engineering,ventures,resources,company];
+// Research, Engineering and Ventures are plain links for now. Set to true to bring their dropdowns back.
+const DIVISION_DROPDOWNS: boolean = false;
+const divisionGroups = [research,engineering,ventures];
 
 function highlight(tile:HTMLElement) {
   const menu=tile.parentElement!;
@@ -152,12 +155,13 @@ export function DesktopNav({base,local,currentLink}:DesktopNavProps) {
       onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))track(e.currentTarget)}}>{name}</a>)}
     {groups.map(({label,path,items})=>{
       const open=active===label;
+      const dropdown=DIVISION_DROPDOWNS || !divisionGroups.some(group=>group.label===label);
       const selected=currentLink(path) ?? (items.some(([, , , url])=>currentLink(url)) ? 'location' : undefined);
       return <div className="nav-group" key={label} data-open={open}
-        onPointerEnter={e=>{if(e.pointerType==='mouse'){track(e.currentTarget);if(!open)show(label,true)}}}
+        onPointerEnter={e=>{if(e.pointerType==='mouse'){if(!open)show(dropdown?label:'',true);track(e.currentTarget)}}}
         onFocus={e=>{if(active && !open)show('');track(e.currentTarget)}}
         onKeyDown={e=>{
-          if(e.key==='ArrowDown' || e.key==='ArrowUp'){
+          if(dropdown && (e.key==='ArrowDown' || e.key==='ArrowUp')){
             e.preventDefault();
             show(label);
             const selector=e.key==='ArrowDown'?'a':'.nav-overview';
@@ -166,8 +170,8 @@ export function DesktopNav({base,local,currentLink}:DesktopNavProps) {
         }}>
         <div className="nav-label">
           <a href={href(base,path)} aria-current={selected}>{label}</a>
-          <button aria-label={label+' menu'} aria-expanded={open} aria-controls="nav-panel"
-            onClick={()=>show(open && !hoverOnly.current?'':label)}><ChevronDown size={14}/></button>
+          {dropdown && <button aria-label={label+' menu'} aria-expanded={open} aria-controls="nav-panel"
+            onClick={()=>show(open && !hoverOnly.current?'':label)}><ChevronDown size={14}/></button>}
         </div>
       </div>;
     })}

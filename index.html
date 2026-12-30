@@ -56,15 +56,13 @@
   <script>
     // Light, dark or system. Runs before first paint so the page never flashes the wrong theme.
     function setTheme(choice) {
-      const dark = choice === 'dark' || (choice !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      const dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      try {
-        if (choice === 'light' || choice === 'dark') localStorage.setItem('knoxpo:theme', choice);
-        else localStorage.removeItem('knoxpo:theme');
-      } catch {}
+      try { localStorage.setItem('knoxpo:theme', choice); } catch {}
     }
+    // Light until the visitor picks dark or system in the footer.
     function storedTheme() {
-      try { return localStorage.getItem('knoxpo:theme') ?? 'system'; } catch { return 'system'; }
+      try { return localStorage.getItem('knoxpo:theme') ?? 'light'; } catch { return 'light'; }
     }
     setTheme(storedTheme());
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => setTheme(storedTheme()));

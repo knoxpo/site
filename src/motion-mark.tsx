@@ -1,31 +1,17 @@
 import { useEffect, useRef } from 'react';
 import type { AnimationItem } from 'lottie-web';
 import { observeAfterOpening } from './opening';
+import { cross } from './assembly';
 
-type SymbolName = 'research' | 'engineering' | 'ventures' | 'spark';
+type DivisionName = 'research' | 'engineering' | 'ventures';
+type SymbolName = DivisionName | 'spark';
 type Point = [number, number];
 
-// One set of paths for the static artwork and the Lottie shape layers.
-const marks: Record<SymbolName, Point[][]> = {
-  research: [0,60,120].map(angle => Array.from({length:33}, (_,i) => {
-    const x = Math.cos(i*Math.PI/16)*15;
-    const y = Math.sin(i*Math.PI/16)*6;
-    const a = angle*Math.PI/180;
-    return [x*Math.cos(a)-y*Math.sin(a), x*Math.sin(a)+y*Math.cos(a)] as Point;
-  })),
-  engineering: [
-    [[-15,-7],[0,-15],[15,-7],[0,1],[-15,-7]],
-    [[-15,0],[0,8],[15,0]],
-    [[-15,7],[0,15],[15,7]],
-  ],
-  ventures: [
-    [[-12,13],[-12,6]], [[-4,13],[-4,-1]], [[4,13],[4,-8]], [[12,13],[12,-15]],
-  ],
-  spark: Array.from({length:8},(_,i) => {
-    const a=i*Math.PI/4;
-    return [5,15].map(r=>[r*Math.cos(a),r*Math.sin(a)] as Point);
-  }),
-};
+// One set of paths for the static spark and its Lottie shape layers.
+const spark: Point[][] = Array.from({length:8},(_,i) => {
+  const a=i*Math.PI/4;
+  return [5,15].map(r=>[r*Math.cos(a),r*Math.sin(a)] as Point);
+});
 
 const fixed = (k:number|number[]) => ({a:0,k});
 function bounce(start:number, peak:number, delay:number) {
@@ -34,27 +20,61 @@ function bounce(start:number, peak:number, delay:number) {
   }))};
 }
 
-function animation(name:SymbolName) {
+function animation() {
   return {
     v:'5.13.0',fr:36,ip:0,op:40,w:40,h:40,assets:[],
-    layers:marks[name].map((points,index)=>{
+    layers:spark.map((points,index)=>{
       // Lottie converts relative tangents to absolute coordinates in place.
       const tangents=()=>points.map(()=>[0,0]);
-      const turn=name==='research'||name==='spark';
       return {
         ty:4,ind:index+1,ip:0,op:40,st:0,sr:1,
-        ks:{
-          o:fixed(100),a:fixed([0,0,0]),s:fixed([100,100,100]),
-          r:turn?bounce(0, name==='spark'?32:52,index):fixed(0),
-          p:turn?fixed([20,20,0]):{s:true,x:fixed(20),y:bounce(20,16,index*3)},
-        },
+        ks:{o:fixed(100),a:fixed([0,0,0]),s:fixed([100,100,100]),r:bounce(0,32,index),p:fixed([20,20,0])},
         shapes:[
           {ty:'sh',ks:{a:0,k:{i:tangents(),o:tangents(),v:points,c:false}}},
-          {ty:'st',c:fixed([1,.418,.115,1]),o:fixed(100),w:fixed(name==='spark'||name==='ventures'?4:2.6),lc:2,lj:2},
+          {ty:'st',c:fixed([1,.418,.115,1]),o:fixed(100),w:fixed(4),lc:2,lj:2},
         ],
       };
     }),
   };
+}
+
+// The division marks are the logo X at three stages: Research experiments with it in a flask,
+// Engineering fits it together from two strokes and Ventures launches it as an arrow.
+// Motion lives in styles.css under .x-mark.
+// A flask with the logo X cut out of it.
+const flask = 'M64 6H116V62L172 156Q182 176 160 176H20Q-2 176 8 156L64 62ZM55 94.5H75.2L90.2 111.4Q98.7 100.6 106.7 89.8L126.4 86Q110 102.9 98.2 120.3L124.5 149.4H103.9L90.7 134.9Q84.6 146.2 80.8 158.4L47.5 166.4L80.4 123.1Z';
+const swoosh = 'M127 8L169 0Q134 36 109 73Q100 88 93 104Q80 128 72 154L1 171L71 79L92 54Q110 31 127 8Z';
+
+export function XMark({name,color,size}:{name:DivisionName;color:string;size?:number}) {
+  return <svg className={'x-mark x-'+name} width={size} height={size} viewBox="-18 -26 216 216" fill={color} aria-hidden>
+    {name==='research' && <>
+      <g className="x-flask">
+        <path fillRule="evenodd" d={flask}/>
+        <rect x="50" y="-8" width="80" height="20" rx="10"/>
+      </g>
+      <circle className="x-bubble" cx="76" cy="-16" r="9"/>
+      <circle className="x-bubble" cx="104" cy="-14" r="6" style={{animationDelay:'.15s'}}/>
+    </>}
+    {/* The other stroke stops short on both sides, so the swoosh reads as passing through it. */}
+    {name==='engineering' && <>
+      <path className="x-upper" d="M17 18H60L85 46L64 72Z" fill="currentColor"/>
+      <path className="x-lower" d="M116 81L165 135H121L100 112Z" fill="currentColor"/>
+      <path d={swoosh}/>
+    </>}
+    {/* Two strokes, so the arrow can shoot up through the first one. */}
+    {name==='ventures' && <>
+      <path className="x-line" d="M17 18H60L165 135H121Z"/>
+      <g className="x-launch">
+        <path d={swoosh}/>
+        <path d="M184 -26L112 -10L142 12L162 46Z" stroke={color} strokeWidth="4" strokeLinejoin="round"/>
+      </g>
+    </>}
+  </svg>;
+}
+
+// The same mark as a one-colour icon that sits alongside Lucide icons.
+export function DivisionGlyph({name,size=24}:{name:DivisionName;size?:number}) {
+  return <XMark name={name} size={size} color="currentColor"/>;
 }
 
 export function useMotionArt<T>(source:T, build:(value:T)=>object) {
@@ -106,13 +126,16 @@ export function useMotionArt<T>(source:T, build:(value:T)=>object) {
   return host;
 }
 
-export function MotionMark({name='spark'}:{name?:SymbolName}) {
-  const host = useMotionArt(name,animation);
+function Spark() {
+  const host = useMotionArt('spark',animation);
   return <span className="motion-mark" aria-hidden>
-    <svg viewBox="-20 -20 40 40" fill="none" stroke="#ff6b1e" strokeLinecap="round" strokeLinejoin="round"
-      strokeWidth={name==='spark'||name==='ventures'?4:2.6}>
-      {marks[name].map((points,i)=><polyline key={i} points={points.join(' ')}/>)}
+    <svg viewBox="-20 -20 40 40" fill="none" stroke="#ff6b1e" strokeLinecap="round" strokeWidth="4">
+      {spark.map((points,i)=><polyline key={i} points={points.join(' ')}/>)}
     </svg>
     <span ref={host}/>
   </span>;
+}
+
+export function MotionMark({name='spark'}:{name?:SymbolName}) {
+  return name==='spark' ? <Spark/> : <span className="motion-mark" aria-hidden><XMark name={name} color="#ff6b1e"/></span>;
 }

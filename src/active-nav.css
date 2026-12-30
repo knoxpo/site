@@ -13,7 +13,6 @@
 .header .flyout a[aria-current] {
   color:var(--color-link);background:#fff3eb;
 }
-.header .brand-lockup>a+a[aria-current] {color:var(--color-link)}
 .header .header-contact[aria-current] {background:var(--color-link)}
 .header .header-contact[aria-current] svg {color:white}
 .header .mobile-nav nav a[aria-current] {color:var(--color-link);font-weight:600}

@@ -1,6 +1,6 @@
-import { MotionMark } from './motion-mark';
+import { MotionMark, XMark } from './motion-mark';
 import { Home } from './home';
-import { ArrowRight, ArrowDown, ArrowUp, ArrowUpRight, Mail, Monitor, Moon, Sun } from 'lucide-react';
+import { ArrowRight, ArrowDown, ArrowUp, ChevronDown, Mail, Monitor, Moon, Sun } from 'lucide-react';
 import { DesktopNav } from './navigation';
 import { localMenus, useCurrentLink } from './active-nav';
 import './active-nav.css';
@@ -8,7 +8,7 @@ import { Button } from './components/ui/button';
 import { Paths } from './paths';
 import { Search, Reading, PublicationList, Repositories, Updates, topicNames } from './discovery';
 import { Guide } from './explore';
-import { Opening } from './assembly';
+import { cross, Opening } from './assembly';
 import { signal } from '@joinbud/delta';
 import { useDeltaValue } from '@joinbud/delta-react';
 import { useEffect, useRef, useState } from 'react';
@@ -35,10 +35,15 @@ function Arrow() {
   return <ArrowRight size={16} aria-hidden/>;
 }
 
-function Wordmark({ base, home }: { base: string; home?: boolean }) {
+// Inside a division, the logo's X gives way to that division's mark.
+// Elsewhere the header redraws the X itself: traced, then filled, like the home opening.
+function Wordmark({ base, home, mark, trace }: { base: string; home?: boolean; mark?: 'research' | 'engineering' | 'ventures'; trace?: boolean }) {
+  const logo = <img src={href(base, '/knoxpo.png')} width="764" height="190" alt="" />;
   return (
     <a className="wordmark" href={base} aria-label="Knoxpo home" aria-current={home ? 'page' : undefined}>
-      <img src={href(base, '/knoxpo.png')} width="764" height="190" alt="" />
+      {mark ? <span className="wordmark-art">{logo}<XMark name={mark} color="#ff6b1e"/></span>
+        : trace ? <span className="wordmark-art">{logo}<svg className="x-trace" viewBox="-359.5 -7 764 190" aria-hidden="true"><path d={cross} pathLength="1" fill="#ff6b1e" stroke="#ff6b1e" strokeWidth="0"/></svg></span>
+        : logo}
     </a>
   );
 }
@@ -98,8 +103,16 @@ function Navigation({ base, page }: SiteProps) {
   return <header className="header" ref={header}>
     <div className="frame header-inner">
       <div className="brand-lockup">
-        <Wordmark base={base} home={page?.id==='home'}/>
-        {division && <a href={href(base,division.path)} aria-current={currentLink(division.path)}>{division.name}</a>}
+        <Wordmark base={base} home={page?.id==='home'} mark={division?.icon} trace/>
+        {division && <details className="division-switch">
+          <summary aria-label={division.name+', switch division'}>{division.name}<ChevronDown size={14} aria-hidden/></summary>
+          <nav aria-label="Divisions">
+            {divisions.map(item=><a key={item.icon} href={href(base,item.path)}
+              aria-current={item===division ? (page!.id===item.icon?'page':'location') : undefined}>
+              <MotionMark name={item.icon}/>Knoxpo {item.name}
+            </a>)}
+          </nav>
+        </details>}
       </div>
       <DesktopNav base={base} local={local} currentLink={currentLink}/>
       <Search base={base}/>
@@ -126,7 +139,7 @@ declare function setTheme(choice: string): void;
 declare function storedTheme(): string;
 
 function ThemeSwitch() {
-  const [choice, choose] = useState('system');
+  const [choice, choose] = useState('light');
   useEffect(() => choose(storedTheme()), []);
   return <div className="theme-switch" role="group" aria-label="Colour theme">
     {([['light',Sun],['dark',Moon],['system',Monitor]] as const).map(([name,Icon])=>
@@ -148,9 +161,14 @@ function Footer({ base }: SiteProps) {
           <a href={'mailto:'+contacts[0].email}><Mail size={16} aria-hidden/>{contacts[0].email}</a>
           <div className="footer-tools">
             <p>Ask AI about Knoxpo</p>
-            <div className="ask-ai">{askAi(base).map(([name,url,logo])=>
+            <div className="icon-row">{askAi(base).map(([name,url,logo])=>
               <a key={name} {...linkProps(base,url)} aria-label={'Ask '+name+' about Knoxpo'} title={'Ask '+name}>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden><path d={logo}/></svg>
+              </a>)}</div>
+            <p>Follow</p>
+            <div className="icon-row">{socials.map(([name,url,logo])=>
+              <a key={name} {...linkProps(base,url)} aria-label={'Knoxpo on '+name} title={name}>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden><path d={logo}/></svg>
               </a>)}</div>
             <p>Appearance</p>
             <ThemeSwitch/>
@@ -174,10 +192,6 @@ function Footer({ base }: SiteProps) {
             {ids.map(id=>sections.find(item=>item.id===id)!).map(item=>
               <Link key={item.id} to={item.path}>{item.label}</Link>)}
           </div>)}
-          <div>
-            <h2>Follow</h2>
-            {socials.map(([name,url])=><Link key={name} to={url}>{name}<ArrowUpRight aria-hidden size={14}/></Link>)}
-          </div>
         </nav>
       </div>
       <div className="frame footer-bottom">

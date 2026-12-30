@@ -1,16 +1,21 @@
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ComponentType, type KeyboardEvent } from 'react';
 import {
-  ArrowRight, ArrowUpRight, BookOpen, Building2, CodeXml, FileText, FlaskConical,
-  Layers, Search as SearchIcon, type LucideIcon,
+  ArrowRight, ArrowUpRight, BookOpen, Building2, CodeXml, FileText,
+  Layers, Search as SearchIcon,
 } from 'lucide-react';
 import { ProjectMark } from './brand';
+import { DivisionGlyph } from './motion-mark';
 import { linkProps } from './routes';
 import { askAi } from './content';
 import { searchSite } from './search-index';
 import './search.css';
 
-const icons: Record<string, LucideIcon> = {
-  '/research/': FlaskConical, '/engineering/': CodeXml, '/ventures/': Layers,
+type Icon = ComponentType<{ size?: number; strokeWidth?: number }>;
+const research: Icon = ({ size }) => <DivisionGlyph name="research" size={size}/>;
+const engineering: Icon = ({ size }) => <DivisionGlyph name="engineering" size={size}/>;
+const ventures: Icon = ({ size }) => <DivisionGlyph name="ventures" size={size}/>;
+const icons: Record<string, Icon> = {
+  '/research/': research, '/engineering/': engineering, '/ventures/': ventures,
   Divisions: Layers, Projects: FileText, 'Product previews': Layers,
   Company: Building2, Engineering: CodeXml, Resources: BookOpen,
 };
@@ -129,7 +134,7 @@ export function Search({ base }: { base: string }) {
                     onMouseDown={e => { if (e.button === 0) e.preventDefault(); }}
                     onClick={() => dialog.current?.close()}>
                     <span className="search-symbol">
-                      {brand ? <ProjectMark base={base} id={brand}/> : <Icon size={18} strokeWidth={1.7} aria-hidden/>}
+                      {brand ? <ProjectMark base={base} id={brand}/> : <Icon size={18} strokeWidth={1.7}/>}
                     </span>
                     <span className="search-label">
                       <span>{highlight(title, match)}</span>
