@@ -387,8 +387,10 @@ main:has(> .project-page, > .preview-hero, > .intro) {margin-top:calc(-1 * var(-
 .brand-lockup .wordmark img {width:128px}
 /* The clip hides the X drawn into knoxpo.png; the mark sits on the same spot. Numbers are pixels of that 764 x 190 file. */
 .wordmark-art {display:block;position:relative;color:var(--color-ink)}
-.wordmark-art img {display:block;clip-path:polygon(0 0,49.1% 0,49.1% 85%,47% 85%,47% 100%,70% 100%,70% 0,100% 0,100% 100%,0 100%)}
+.wordmark-art img {display:block;clip-path:polygon(0 0,49.1% 0,49.1% 76%,46.5% 76%,46.5% 100%,70% 100%,70% 0,100% 0,100% 100%,0 100%)}
 .wordmark-art .x-mark {position:absolute;left:44.7%;top:-10%;width:28.27%;height:auto;aspect-ratio:1;overflow:visible}
+/* The X dips below the baseline by design; a flask reads as a letter only when it stands on it. */
+.wordmark-art .x-mark.x-research {left:46%;top:-20.5%;width:25.4%;translate:.8% .6%}
 .brand-lockup>.division-switch {position:relative;border-left:1px solid #c7c5bf;padding-left:15px;font:600 23px/1.25 var(--font-display);letter-spacing:-.055em}
 .division-switch summary {min-height:32px;gap:6px}
 .division-switch summary svg {flex:none}
@@ -586,12 +588,14 @@ html {scroll-padding-top:64px}
   :is(a,button,article):is(:hover,:focus-visible) .x-bubble {animation:x-bubble .8s ease-out}
   :is(a,button,article):is(:hover,:focus-visible) .x-upper {animation:x-upper .7s cubic-bezier(.5,0,.2,1)}
   :is(a,button,article):is(:hover,:focus-visible) .x-lower {animation:x-lower .7s cubic-bezier(.5,0,.2,1)}
-  :is(a,button,article):is(:hover,:focus-visible) .x-launch {animation:x-launch .7s cubic-bezier(.4,0,.2,1)}
+  :is(a,button,article):is(:hover,:focus-visible) .x-line {animation:x-line .35s cubic-bezier(.2,.8,.2,1)}
+  :is(a,button,article):is(:hover,:focus-visible) .x-launch {animation:x-launch .5s cubic-bezier(.3,.7,.3,1) .3s backwards}
   @keyframes x-swirl {20% {rotate:-10deg} 45% {rotate:8deg} 70% {rotate:-4deg}}
   @keyframes x-bubble {0% {opacity:0;translate:0 14px} 35% {opacity:1} 100% {opacity:0;translate:0 -10px}}
   @keyframes x-upper {45% {transform:translate(-20px,-22px)} 80% {transform:translate(3px,3px)}}
   @keyframes x-lower {45% {transform:translate(20px,22px)} 80% {transform:translate(-3px,-3px)}}
-  @keyframes x-launch {30% {transform:translate(-9px,9px)} 65% {transform:translate(14px,-14px)}}
+  @keyframes x-line {from {opacity:0;transform:translate(-50px,-56px)}}
+  @keyframes x-launch {from {opacity:0;transform:translate(-72px,74px)} 30% {opacity:1} 70% {transform:translate(12px,-12px)}}
 }
 
 /* The disclosure lives under the sticky bar, outside the document flow. */

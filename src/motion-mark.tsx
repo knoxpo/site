@@ -61,10 +61,14 @@ export function XMark({name,color,size}:{name:DivisionName;color:string;size?:nu
       <path className="x-lower" d="M116 81L165 135H121L100 112Z" fill="currentColor"/>
       <path d={swoosh}/>
     </>}
-    {name==='ventures' && <g className="x-launch">
-      <path d={cross}/>
-      <path d="M184 -26L112 -10L142 12L162 46Z" stroke={color} strokeWidth="4" strokeLinejoin="round"/>
-    </g>}
+    {/* Two strokes, so the arrow can shoot up through the first one. */}
+    {name==='ventures' && <>
+      <path className="x-line" d="M17 18H60L165 135H121Z"/>
+      <g className="x-launch">
+        <path d={swoosh}/>
+        <path d="M184 -26L112 -10L142 12L162 46Z" stroke={color} strokeWidth="4" strokeLinejoin="round"/>
+      </g>
+    </>}
   </svg>;
 }
 
