@@ -11,12 +11,17 @@ import { divisions } from '@/data/content';
 import { href, sections, type Page } from '@/data/routes';
 import '@/styles/active-nav.css';
 
-export function Header({ base, page }: { base: string; page?: Page }) {
+// The division a page belongs to, which decides the menu the header shows.
+export function divisionOf(page?: Page) {
+  const owner = page && 'division' in page ? page.division : page?.id;
+  return divisions.find(d=>owner===d.icon);
+}
+
+export function Header({ base, page, fresh }: { base: string; page?: Page; fresh: boolean }) {
   const header = useRef<HTMLElement>(null);
   const isOpen = useDeltaSignal(false);
   const open = useDeltaValue(isOpen);
-  const owner = page && 'division' in page ? page.division : page?.id;
-  const division = divisions.find(d=>owner===d.icon);
+  const division = divisionOf(page);
   const company = sections.filter(item=>['about','insights','careers','partnerships'].includes(item.id));
   const library = sections.filter(item=>['publications','open-source'].includes(item.id));
   const local = division ? localMenus[division.icon] : [];
@@ -63,7 +68,7 @@ export function Header({ base, page }: { base: string; page?: Page }) {
       aria-current={currentLink(item.path)}>{item.label}</Link>;
   }
 
-  return <header className="header" ref={header}>
+  return <header className="header" ref={header} data-fresh={fresh || undefined}>
     <div className="frame header-inner">
       <div className="brand-lockup">
         <Wordmark base={base} home={page?.id==='home'} mark={division?.icon} trace/>

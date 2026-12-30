@@ -1,13 +1,18 @@
 import type { CSSProperties, PointerEvent } from 'react';
+import { XMark } from '@/components/motion-mark';
+import { taglines } from '@/data/content';
 
 const range = (count: number) => Array.from({ length: count }, (_, i) => i);
 // Use the same asymmetric strokes for the opening and every slice of the sculpture.
 export const cross = 'M17 18H60L92 54Q110 31 127 8L169 0Q134 36 109 73L165 135H121L93 104Q80 128 72 154L1 171L71 79Z';
 
-export function Opening() {
+export function Opening({ page }: { page?: string }) {
+  // A division's own page opens with its mark and line; everywhere else uses the company's.
+  const division = page === 'research' || page === 'engineering' || page === 'ventures' ? page : undefined;
   return <div aria-hidden="true" className="opening">
-    <svg viewBox="-3 -3 178 178"><path d={cross} pathLength="1" /></svg>
-    <strong>Knowledge <span>into power<span className="hero-period">.</span></span></strong>
+    {division ? <XMark name={division} color="#ff6b1e"/> : <svg viewBox="-3 -3 178 178"><path d={cross} pathLength="1" /></svg>}
+    {division ? <strong className="opening-division"><small>Knoxpo {division}</small>{taglines[division]}<span className="hero-period">.</span></strong>
+      : <strong>Knowledge <span>into power<span className="hero-period">.</span></span></strong>}
   </div>;
 }
 

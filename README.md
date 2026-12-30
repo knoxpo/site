@@ -49,8 +49,8 @@ The project uses shadcn/ui Base Nova components in `src/components/ui` with Base
 
 The icons in `src/components/motion-mark.tsx` share paths between static SVG and Lottie. The light SVG player loads on demand when a mark comes into view and motion is enabled.
 
-- Open any page in a fresh tab with motion enabled. The X and “Knowledge into power.” should appear on arrival and replay each time you refresh the homepage. A key press, tap or scroll dismisses it. Internal links, the logo, subpage reloads, browser history and direct section links should skip the intro. Reduced motion always skips it.
-- The intro uses a per-tab session flag scoped to the site’s base path. Homepage refreshes bypass that flag. If the browser blocks storage, navigation type and referrer still distinguish refreshes from history and ordinary internal links.
+- Open any page in a fresh tab with motion enabled. The X and “Knowledge into power.” should appear on arrival; on Research, Engineering and Ventures it is that division’s mark and line. It replays each time you refresh the homepage or a division page. A key press, tap or scroll dismisses it. Internal links, the logo, other subpage reloads, browser history and direct section links should skip the intro. Reduced motion always skips it.
+- The intro uses a per-tab session flag scoped to the site’s base path. Homepage and division refreshes bypass that flag. If the browser blocks storage, navigation type and referrer still distinguish refreshes from history and ordinary internal links.
 - In the footer, verify that the CIN appears in muted 12px text below the copyright.
 - Check the header at the top, after scrolling 10px, and again at the top on a light page, a dark page and a product page. The frosted bar should appear only after scrolling. Confirm a direct link to a section opens with the bar visible.
 - Check that division and project headers show only their own navigation. Confirm the Company menu remains on corporate pages, the footer lists projects as text, and external project links open in new tabs.

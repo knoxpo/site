@@ -1,10 +1,10 @@
 import { createInjector } from '@joinbud/di';
 import { RouterOutlet, RouterProvider } from '@joinbud/react/router';
 import { createNavigation, type LocationAdapter, type NavigationSnapshot, type RouteDefinition } from '@joinbud/router';
-import { useLayoutEffect, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { Opening } from '@/art/assembly';
 import { Footer } from '@/components/layout/footer';
-import { Header } from '@/components/layout/header';
+import { divisionOf, Header } from '@/components/layout/header';
 import { createMatcher, documentTitle, pages, type Page } from '@/data/routes';
 import { Home } from '@/pages/home';
 import { NotFound } from '@/pages/not-found';
@@ -68,6 +68,12 @@ type Navigation = ReturnType<typeof createNavigation<readonly RouteDefinition[]>
 function Layout({ base, navigation }: { base: string; navigation: Navigation }) {
   const read = () => pageOf(navigation.current());
   const page = useSyncExternalStore(navigation.subscribe, read, read);
+  // Animate the menu in only when it differs from the previous page's, not on every page change.
+  const menu = divisionOf(page)?.icon ?? 'main';
+  const shown = useRef<{ page?: string; menu: string; fresh: boolean }>(undefined);
+  if (!shown.current || shown.current.page !== page?.id) {
+    shown.current = { page: page?.id, menu, fresh: shown.current?.menu !== menu };
+  }
   // Arrive on a new page at once; CSS keeps smooth scrolling for jumps within a page.
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -77,10 +83,10 @@ function Layout({ base, navigation }: { base: string; navigation: Navigation }) 
   }, [page?.id]);
   return (
     <>
-      <Opening/>
+      <Opening page={page?.id}/>
       <a className="skip" href="#main">Skip to content</a>
       {/* A new page gets a fresh header: menus close and the logo traces again. */}
-      <Header key={page?.id} base={base} page={page} />
+      <Header key={page?.id} base={base} page={page} fresh={shown.current.fresh} />
       <main id="main" data-page={page?.id}>
         <RouterOutlet/>
       </main>

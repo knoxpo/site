@@ -124,10 +124,20 @@ summary::-webkit-details-marker { display:none; }
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth; }
   .opening-active .opening { display:grid; place-items:center; position:fixed; inset:0; z-index:100; background:#faf9f6; animation:exit 2.4s both; }
-  .opening-active :is(main,header,footer) * { animation-play-state:paused!important; }
+  .opening-active :is(main,header,footer) *, .opening-active header *::before { animation-play-state:paused!important; }
   .opening svg { position:absolute; width:min(30vw,172px); animation:brand-fold 1.4s cubic-bezier(.4,0,.2,1) both; }
-  .opening path { stroke:#fa6010; stroke-width:1.8; fill:#ff6b1e; stroke-dasharray:1; animation:trace 1s ease both; }
+  .opening svg:not(.x-mark) path { stroke:#fa6010; stroke-width:1.8; fill:#ff6b1e; stroke-dasharray:1; animation:trace 1s ease both; }
   .opening strong { text-align:center; font:550 var(--hero-size)/1 var(--font-display); letter-spacing:-.04em; animation:brand-words 1.14s 1.08s both; }
+  /* A division mark makes its own move, then folds away like the company X. */
+  .opening svg.x-mark { width:min(38vw,216px); height:auto; aspect-ratio:1; overflow:visible; color:var(--color-ink); }
+  .opening-division { max-width:16ch; padding-inline:20px; text-wrap:balance; line-height:1.08; }
+  .opening-division small { display:block; margin-bottom:18px; font:500 13px/1 var(--font-sans); letter-spacing:.16em; text-transform:uppercase; color:var(--color-link); }
+  .opening .x-flask { animation:x-swirl .9s .1s ease-in-out; }
+  .opening .x-bubble { animation:x-bubble .9s .15s ease-out; }
+  .opening .x-upper { animation:x-upper .9s .1s cubic-bezier(.5,0,.2,1); }
+  .opening .x-lower { animation:x-lower .9s .1s cubic-bezier(.5,0,.2,1); }
+  .opening .x-line { animation:x-line .45s cubic-bezier(.2,.8,.2,1) both; }
+  .opening .x-launch { animation:x-launch .7s .25s cubic-bezier(.3,.7,.3,1) both; }
   .drawing { animation:appear .42s both; }
   .text-link:hover span { transform:translateX(4px); }
   @supports (animation-timeline:view()) {
@@ -139,7 +149,7 @@ summary::-webkit-details-marker { display:none; }
   @keyframes stack { from { opacity:0;transform:translate(66px,-35px); } }
   @keyframes appear { from {opacity:0;transform:translateY(16px);} }
 }
-@media(max-width:760px) { .opening strong>span {display:block;} }
+@media(max-width:760px) { .opening strong:not(.opening-division)>span {display:block;} }
 .guide h2 { font-size:1.55rem; color:var(--color-ink); margin:18px 0 8px; letter-spacing:-.035em; }
 @media(scripting:none){.copy{display:none}}
 @media(max-width:760px){ .intro:has(.explorer) { grid-template-columns:minmax(0,1fr); } }
@@ -392,7 +402,23 @@ main:has(> .project-page, > .preview-hero, > .intro) {margin-top:calc(-1 * var(-
 .wordmark-art .x-mark {position:absolute;left:44.7%;top:-10%;width:28.27%;height:auto;aspect-ratio:1;overflow:visible}
 /* The X dips below the baseline by design; a flask reads as a letter only when it stands on it. */
 .wordmark-art .x-mark.x-research {left:46%;top:-20.5%;width:25.4%;translate:.8% .6%}
-.brand-lockup>.division-switch {position:relative;border-left:1px solid #c7c5bf;padding-left:15px;font:600 23px/1.25 var(--font-display);letter-spacing:-.055em}
+.brand-lockup>.division-switch {position:relative;padding-left:16px;font:600 23px/1.25 var(--font-display);letter-spacing:-.055em}
+/* Half-transparent grey stays quiet on light, dark and the see-through header alike. */
+.brand-lockup>.division-switch::before {content:'';position:absolute;left:0;top:6px;bottom:6px;width:1px;background:rgb(128 128 128 / 30%)}
+@media(prefers-reduced-motion:no-preference) {
+  .header[data-fresh] .brand-lockup>.division-switch::before {animation:divider-draw .45s .15s cubic-bezier(.2,.7,.2,1) backwards}
+  .header[data-fresh] .division-switch summary {animation:division-enter .55s .3s cubic-bezier(.2,.7,.2,1) backwards}
+  @keyframes divider-draw {from {transform:scaleY(0)}}
+  @keyframes division-enter {from {opacity:0;translate:-10px 0}}
+  /* A new set of menu items arrives one after another. */
+  .header[data-fresh] .desktop-nav>:is(.local-link,.nav-group) {animation:menu-enter .45s cubic-bezier(.2,.7,.2,1) backwards}
+  .header[data-fresh] .desktop-nav>:nth-child(1) {animation-delay:.2s}
+  .header[data-fresh] .desktop-nav>:nth-child(2) {animation-delay:.26s}
+  .header[data-fresh] .desktop-nav>:nth-child(3) {animation-delay:.32s}
+  .header[data-fresh] .desktop-nav>:nth-child(4) {animation-delay:.38s}
+  .header[data-fresh] .desktop-nav>:nth-child(n+5) {animation-delay:.44s}
+  @keyframes menu-enter {from {opacity:0;translate:0 8px}}
+}
 .division-switch summary {min-height:32px;gap:6px}
 .division-switch summary svg {flex:none}
 .division-switch[open] summary svg {rotate:180deg}
@@ -645,7 +671,8 @@ html {scroll-padding-top:64px}
   .header-contact {padding-inline:12px}
   .brand-lockup:has(.division-switch) {display:grid;gap:0}
   .brand-lockup:has(.division-switch) .wordmark {min-height:24px}
-  .brand-lockup>.division-switch {font:500 13px/1.25 var(--font-sans);letter-spacing:-.015em;padding-left:1px;border:0}
+  .brand-lockup>.division-switch {font:500 13px/1.25 var(--font-sans);letter-spacing:-.015em;padding-left:1px}
+  .brand-lockup>.division-switch::before {display:none}
   .division-switch summary {min-height:24px}
 }
 @media(max-width:355px){

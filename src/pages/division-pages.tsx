@@ -7,27 +7,27 @@ import { Portfolio } from '@/components/showcase';
 import { auris, bidancer, joinbud, unified } from '@/data/projects';
 import { ProjectMark } from '@/components/brand';
 import { externalLink, href, linkProps } from '@/data/routes';
-import { publications } from '@/data/content';
+import { publications, taglines } from '@/data/content';
 import { Link } from '@/components/link';
 
 const heroes = {
   engineering: {
     name: 'Knoxpo Engineering',
-    heading: 'From first sketch to working software',
+    heading: taglines.engineering,
     lead: 'We build applications, connect devices and modernize the software your business relies on. Our engineers work with your team from the first prototype through testing and release.',
     primary: ['Discuss a project','/contact/#engineering'],
     secondary: ['Our services','#services'],
   },
   research: {
     name: 'Knoxpo Research',
-    heading: 'Inside the systems we build',
+    heading: taglines.research,
     lead: 'We study how small devices prioritize tasks, how apps respond to edits and how databases handle change. Try each project’s interactive example to see what happens step by step.',
     primary: ['Explore projects','#projects'],
     secondary: ['Publications','/publications/'],
   },
   ventures: {
     name: 'Knoxpo Ventures',
-    heading: 'Products for the way businesses work',
+    heading: taglines.ventures,
     lead: 'Knoxpo Ventures builds two things. Bidancer is a marketplace where verified buyers and suppliers find each other. The Knoxpo Business Suite is four tools that take a job from contract to signature, delivery and the books.',
     primary: ['Meet Bidancer',bidancer.path],
     secondary: ['Explore the Business Suite','#business-suite'],

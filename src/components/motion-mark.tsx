@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { AnimationItem } from 'lottie-web';
 import { observeAfterOpening } from '@/app/opening';
-import { cross } from '@/art/assembly';
 
 type DivisionName = 'research' | 'engineering' | 'ventures';
 type SymbolName = DivisionName | 'spark';

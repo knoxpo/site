@@ -7,6 +7,13 @@ export const divisions = [
   { name: 'Ventures', path: '/ventures/', description: 'We run Bidancer, a marketplace for buyers and suppliers. We’re also building the Knoxpo Business Suite: Finopser for the books, Planner for projects, eContract for agreements and eSign for signatures.', cta: 'Explore ventures', icon: 'ventures' },
 ] as const;
 
+// Each division's line, used on its page and on its opening screen.
+export const taglines = {
+  research: 'Inside the systems we build',
+  engineering: 'From first sketch to working software',
+  ventures: 'Products for the way businesses work',
+} as const;
+
 export const publications = [
   {
     path: '/publications/validating-embedded-systems/',
