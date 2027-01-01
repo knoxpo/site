@@ -1,0 +1,45 @@
+/* AI pages under Engineering. Layouts come from verticals.css and product-preview.css. */
+#ai .division-head {margin-top:12px}
+.ai-hero .solution-drawing {border-radius:18px;min-height:340px}
+.ai-hero .solution-drawing .catalog-art {width:min(100%,400px)}
+.ai-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px 28px;margin-top:32px}
+.ai-cards a {border-top:1px solid var(--line);padding-top:20px}
+.ai-cards .catalog-art {width:134px;margin:0 0 14px -7px}
+.ai-cards h3 {display:flex;justify-content:space-between;align-items:start;gap:10px;font:550 19px/1.3 var(--font-display);letter-spacing:-.035em}
+.ai-cards h3 svg {flex:none;margin-top:4px;color:var(--color-link)}
+.ai-cards p {margin-top:8px;font-size:15px;line-height:1.65;color:var(--color-graphite);text-wrap:pretty}
+.ai-cards a:is(:hover,:focus-visible) h3 {color:var(--color-link)}
+.ai-shift {display:grid;gap:16px;font-size:17px;line-height:1.7;color:#dddcd8;text-wrap:pretty}
+.ai-note {margin-top:16px;font-size:13px}
+.ai-run [data-slot=tabs-list] {grid-template-columns:repeat(4,minmax(0,1fr))}
+.ai-run dt {flex:none}
+.ai-builds {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6%;align-items:start}
+.ai-builds dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;margin-top:28px}
+.ai-builds dt {font:550 18px/1.3 var(--font-display);letter-spacing:-.03em;margin-bottom:6px}
+.ai-builds dd {font-size:15px;line-height:1.65;color:var(--color-graphite);text-wrap:pretty}
+.ai-builds .partner-example h3 {margin-top:0}
+.ai-builds li {display:flex;gap:12px;padding-block:12px;border-top:1px solid var(--line);line-height:1.5}
+.ai-builds li svg {flex:none;margin-top:3px;color:var(--color-link)}
+/* The Engineering menu has six links. Tighten them before they wrap. */
+.desktop-nav .local-link {white-space:nowrap}
+@media(min-width:1001px) and (max-width:1400px) {
+  .desktop-nav:has(.local-link:nth-child(6)) .local-link {padding-inline:clamp(5px,1.6vw - 11px,11px)}
+}
+.division-section.ai-steps h2 {font-size:clamp(26px,2.45vw,34px)}
+.ai-steps {--light:#ff9d65;--shade:var(--color-link)}
+@media(prefers-reduced-motion:no-preference) {
+  .ai-cards h3 svg {transition:transform .2s ease-out}
+  .ai-cards a:is(:hover,:focus-visible) h3 svg {transform:translateX(4px)}
+}
+@media(max-width:900px) {
+  .ai-builds {grid-template-columns:minmax(0,1fr);gap:32px}
+}
+@media(max-width:640px) {
+  .ai-hero .solution-drawing {min-height:0;margin-top:16px}
+  .ai-builds dl {grid-template-columns:minmax(0,1fr);gap:20px}
+  .ai-cards {gap:0}
+  .ai-cards a {display:grid;grid-template-columns:min(26%,100px) minmax(0,1fr);gap:0 16px;padding-block:20px}
+  .ai-cards .catalog-art {grid-row:1/3;width:100%;margin:0}
+}
+/* Dark connector lines need a light backing on the dark page. */
+[data-theme=dark] .ai-cards .catalog-art {background:#fff2df;border-radius:12px;margin-left:0}

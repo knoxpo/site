@@ -19,6 +19,11 @@ async function pageContent(base: string, page?: Page) {
     return <ProductPreview product={page} base={base}/>;
   }
 
+  if ('parent' in page) {
+    const { AiOverview, AiServicePage } = await import('@/pages/ai');
+    return 'run' in page ? <AiServicePage base={base} service={page}/> : <AiOverview base={base}/>;
+  }
+
   switch (page.id) {
     case 'home':
       return <Home base={base}/>;

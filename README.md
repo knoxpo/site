@@ -26,6 +26,8 @@ Project names, parent divisions, URLs and summaries live in `src/data/projects.t
 
 The Engineering catalogue in `src/data/engineering-catalog.ts` supplies both the Engineering page and site search. Each solution, service and industry has a drawing in `src/art/solution-art.ts`, `src/art/service-art.ts` or `src/art/industry-art.ts`. The same shapes render as static SVG and Lottie animations. See [technology logo sources and licences](docs/technology-marks.md) when updating the marquee.
 
+The AI overview and its five service pages share `src/pages/ai.tsx`. Edit their copy, sample runs and contact briefs in `src/data/ai-services.ts` and their drawings in `src/art/ai-art.ts`. The sample runs use invented data.
+
 The four upcoming products in `src/data/projects.ts` have internal Ventures pages. The artwork in `src/components/upcoming.tsx` and sample interfaces in `src/demos/finopser-preview.tsx`, `src/demos/planner-preview.tsx` and `src/demos/document-previews.tsx` are illustrative concepts. They use fictional data and run entirely in the browser.
 
 ## GitHub Pages

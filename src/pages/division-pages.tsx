@@ -16,7 +16,7 @@ const heroes = {
   engineering: {
     name: 'Knoxpo Engineering',
     heading: taglines.engineering,
-    lead: 'We build applications, connect devices and modernize the software your business relies on. Our engineers work with your team from the first prototype through testing and release.',
+    lead: 'We build applications, set up AI agents and modernize the software your business relies on. Our engineers work with your team from the first prototype through testing and release.',
     primary: ['Discuss a project','/contact/#engineering'],
     secondary: ['Our services','#services'],
   },

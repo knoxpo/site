@@ -13,7 +13,7 @@ import '@/styles/active-nav.css';
 
 // The division a page belongs to, which decides the menu the header shows.
 export function divisionOf(page?: Page) {
-  const owner = page && 'division' in page ? page.division : page?.id;
+  const owner = page && 'division' in page ? page.division : page && 'parent' in page ? 'engineering' : page?.id;
   return divisions.find(d=>owner===d.icon);
 }
 

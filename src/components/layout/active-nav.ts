@@ -1,5 +1,6 @@
 import { useDeltaSignal, useDeltaValue } from '@joinbud/delta-react';
 import { useEffect } from 'react';
+import { aiOverview } from '@/data/ai-services';
 import { bidancer, suite, upcoming } from '@/data/projects';
 import { sections, type Page } from '@/data/routes';
 
@@ -8,7 +9,7 @@ const projects = '/research/#projects';
 export const localMenus = {
   research: [['Research areas','/research/#questions'],['Projects',projects],['How we work','/research/#method'],['Publications','/publications/'],['Open source','/open-source/']],
   engineering: [
-    ['Solutions','/engineering/#solutions'],['Services','/engineering/#services'],
+    ['AI',aiOverview.path],['Solutions','/engineering/#solutions'],['Services','/engineering/#services'],
     ['Technologies','/engineering/#technologies'],['Industries','/engineering/#industries'],
     ['Project planner','/engineering/#capabilities'],
   ],
@@ -22,6 +23,7 @@ export function currentLinkFor(page?: Page, section?: string): CurrentLink {
   if (!page) return () => undefined;
   let destination: string = page.path;
   if ('division' in page) destination = page.division === 'research' ? projects : page.path;
+  else if ('parent' in page) destination = aiOverview.path;
   else if (section) destination = section;
   else {
     const parent = sections.find(item => item.id !== 'home' && page.path.startsWith(item.path));
@@ -41,6 +43,7 @@ export function useCurrentLink(page?: Page) {
       const element = document.getElementById(anchor);
       if (element) ranges.set(element, url);
     }
+    if (id === 'engineering') add('ai', aiOverview.path);
     for (const [, url] of localMenus[id]) {
       const anchor = url.split('#')[1];
       if (anchor) add(anchor, url);

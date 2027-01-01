@@ -3,6 +3,8 @@ import { createServer } from 'vite';
 import { pages } from '../src/data/routes';
 import { suite, upcoming, projectPages } from '../src/data/projects';
 import { industries, industryExamples, services, solutions, technologies } from '../src/data/engineering-catalog';
+import { aiOverview, aiPages, aiServices } from '../src/data/ai-services';
+import { aiArt } from '../src/art/ai-art';
 import { catalogAnimation } from '../src/art/catalog-animation';
 import { industryArt } from '../src/art/industry-art';
 import { serviceArt } from '../src/art/service-art';
@@ -192,15 +194,35 @@ test('each Engineering entry has an example and a distinct animated illustration
     ...industries.map(name => ({ example: industryExamples[name], scene: industryArt[name] })),
   ];
   const animations = new Set<string>();
-  for (const { example, scene } of entries) {
-    expect(engineering).toContain(example);
+  const scenes = [...entries.map(item => item.scene), ...Object.values(aiArt)];
+  for (const { example } of entries) expect(engineering).toContain(example);
+  for (const scene of scenes) {
     const data = JSON.stringify(catalogAnimation(scene));
     expect(data).toContain('"a":1');
     // JSON serializes nonfinite coordinates as null.
     expect(data).not.toContain('null');
     animations.add(data);
   }
-  expect(animations.size).toBe(entries.length);
+  expect(animations.size).toBe(scenes.length);
+});
+
+test('AI services have a sample run, a contact brief and a place under Engineering', () => {
+  const root = origin + base;
+  for (const page of aiPages) {
+    expect(html('/engineering/')).toContain('href="' + base + page.path.slice(1) + '"');
+    expect(html(aiOverview.path)).toContain('href="' + base + page.path.slice(1) + '"');
+    const data = JSON.parse(html(page.path).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
+    expect(data.mainEntity['@type']).toBe('Service');
+    expect(data.breadcrumb.itemListElement.map((item: { item: string }) => item.item)).toEqual(
+      [...new Set(['', 'engineering/', 'engineering/ai/', page.path.slice(1)])].map(path => root + path));
+  }
+  for (const { id, path, run, brief } of aiServices) {
+    const source = html(path);
+    expect(source).toContain('Illustrative example with sample data');
+    for (const step of run.steps) expect(source).toContain(step.title);
+    expect(source).toContain('href="' + base + 'contact/?service=' + id + '#engineering"');
+    expect(brief.length).toBeLessThanOrEqual(700);
+  }
 });
 
 test('the technology marquee uses local logos for every category', async () => {
