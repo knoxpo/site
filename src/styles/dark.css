@@ -52,7 +52,9 @@
 [data-theme=dark] .directory .icon-row a {background:transparent}
 
 /* From the dark-mode contrast audit of every page. */
-[data-theme=dark] .directory {color:#a9aaad}
+/* The footer sets its own light --edge, so dark mode has to set it on the footer too. */
+[data-theme=dark] .directory {color:#a9aaad;--edge:#ffffff24}
+[data-theme=dark] .footer-identity>span:has(abbr) {color:#8e8f94}
 [data-theme=dark] .find kbd {color:#111213}
 [data-theme=dark] .reading .prose {color:var(--color-graphite)}
 [data-theme=dark] .contact-band .button {color:white}

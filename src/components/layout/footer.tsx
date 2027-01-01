@@ -1,4 +1,4 @@
-import { ArrowUp, Mail } from 'lucide-react';
+import { ArrowUp, Mail, Plus } from 'lucide-react';
 import { ThemeSwitch } from '@/components/layout/theme-switch';
 import { Wordmark } from '@/components/layout/wordmark';
 import { createLinks } from '@/components/link';
@@ -8,6 +8,17 @@ import { href, linkProps, sections } from '@/data/routes';
 
 export function Footer({ base }: { base: string }) {
   const Link = createLinks(base);
+  // Shown twice: as columns on wide screens and as an accordion on phones. CSS hides one.
+  const groups: [string, { to: string; label: string }[]][] = [
+    ['Divisions', divisions.map(item => ({ to: item.path, label: 'Knoxpo ' + item.name }))],
+    ['Projects', [...projectPages, suite].map(item => ({ to: item.path, label: item.title }))],
+    ...Object.entries({
+      Resources: ['publications','open-source'],
+      Company: ['about','insights','careers','partnerships','contact'],
+    }).map(([title, ids]): (typeof groups)[number] => [title, ids.map(id => sections.find(item => item.id === id)!)
+      .map(item => ({ to: item.path, label: item.label }))]),
+  ];
+  const links = (items: (typeof groups)[number][1]) => items.map(item => <Link key={item.to} to={item.to}>{item.label}</Link>);
   return (
     <footer className="directory" id="footer">
       <div className="frame footer-main">
@@ -30,24 +41,14 @@ export function Footer({ base }: { base: string }) {
             <ThemeSwitch/>
           </div>
         </div>
-        <nav aria-label="Footer">
-          <div>
-            <h2>Divisions</h2>
-            {divisions.map(item=><Link key={item.name} to={item.path}>Knoxpo {item.name}</Link>)}
-          </div>
-          <div>
-            <h2>Projects</h2>
-            {projectPages.map(item=><Link key={item.id} to={item.path}>{item.title}</Link>)}
-            <Link to={suite.path}>{suite.title}</Link>
-          </div>
-          {Object.entries({
-            Resources: ['publications','open-source'],
-            Company: ['about','insights','careers','partnerships','contact'],
-          }).map(([title,ids])=><div key={title}>
-            <h2>{title}</h2>
-            {ids.map(id=>sections.find(item=>item.id===id)!).map(item=>
-              <Link key={item.id} to={item.path}>{item.label}</Link>)}
-          </div>)}
+        <nav aria-label="Footer" className="footer-columns">
+          {groups.map(([title, items]) => <div key={title}><h2>{title}</h2>{links(items)}</div>)}
+        </nav>
+        <nav aria-label="Footer" className="footer-accordion">
+          {groups.map(([title, items]) => <details key={title}>
+            <summary>{title}<Plus size={16} aria-hidden/></summary>
+            <div>{links(items)}</div>
+          </details>)}
         </nav>
       </div>
       <div className="frame footer-bottom">

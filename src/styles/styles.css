@@ -251,11 +251,12 @@ summary::-webkit-details-marker { display:none; }
   color:#60616a;font:400 14px/1.5 var(--font-sans);border-top:1px solid var(--edge);
 }
 .directory>.frame {border-inline:1px solid var(--edge);padding-inline:clamp(20px,3vw,42px)}
-.footer-main,.footer-main nav {display:grid;gap:28px}
+.footer-main,.footer-columns {display:grid;gap:28px}
 .footer-main {grid-template-columns:1fr 2.4fr;padding-block:clamp(42px,5vw,68px) 48px}
-.footer-main nav {grid-template-columns:1.35fr 1.15fr .95fr .9fr}
+.footer-columns {grid-template-columns:1.35fr 1.15fr .95fr .9fr}
+.footer-accordion {display:none}
 .footer-brand p {margin:16px 0 14px}
-.footer-tools {display:grid;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--edge);max-width:300px}
+.footer-tools {display:grid;gap:6px;margin-top:18px;max-width:300px}
 .footer-brand .footer-tools p {margin:0;font-size:13px;line-height:1.4;max-width:none;color:var(--color-ink);font-weight:550}
 .footer-tools .icon-row {margin-bottom:6px}
 .icon-row {display:flex;gap:8px}
@@ -264,6 +265,13 @@ summary::-webkit-details-marker { display:none; }
 .footer-main .wordmark img {width:132px}
 .directory a {display:inline-flex;align-items:center;gap:6px;min-height:34px;width:fit-content;transition:color .18s}
 .footer-main nav a {display:flex}
+.footer-accordion {border:1px solid var(--edge);border-radius:10px}
+.footer-accordion details+details {border-top:1px solid var(--edge)}
+.footer-accordion summary {display:flex;justify-content:space-between;align-items:center;min-height:48px;padding-inline:16px;list-style:none;cursor:pointer;color:var(--color-ink);font-weight:550;font-size:14px}
+.footer-accordion summary::-webkit-details-marker {display:none}
+.footer-accordion details[open] summary svg {transform:rotate(45deg)}
+.footer-accordion details>div {padding:0 16px 10px}
+.directory .footer-accordion a {min-height:40px}
 .footer-brand p {max-width:34ch;margin:10px 0 6px;line-height:1.6}
 .footer-brand a[href^=mailto] {gap:9px}
 .footer-main h2 {color:var(--color-ink);font:550 14px/1.5 var(--font-sans);letter-spacing:0;margin:7px 0 12px}
@@ -287,7 +295,8 @@ summary::-webkit-details-marker { display:none; }
 }
 @media(max-width:760px){
   .directory>.frame {border-inline:none;padding-inline:0}
-  .footer-main nav {grid-template-columns:1.2fr 1fr;gap:24px 12px}
+  .footer-columns {display:none}
+  .footer-accordion {display:block}
   .footer-main {padding-block:32px}
   .footer-bottom {flex-direction:column-reverse;align-items:start}
   .footer-bottom .actions {width:100%;gap:6px 12px}
