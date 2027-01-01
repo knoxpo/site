@@ -23,6 +23,10 @@ const destinations: Destination[] = [
           ...(preview ? [page.summary,'Upcoming products'] : []), description, label],
       };
     }
+    if ('parent' in page) {
+      return { title, path, group: 'Engineering', details: [description,
+        ...('run' in page ? page.builds.map(([name, text]) => name + ' · ' + text) : ['Artificial intelligence and AI agents'])] };
+    }
     if (['research', 'engineering', 'ventures'].includes(id)) {
       return { title, path, group: 'Divisions', details: [description] };
     }
@@ -55,7 +59,7 @@ const index = destinations.map(item => ({
   text: [item.title, item.group, ...item.details].join(' ').toLowerCase(),
 }));
 
-function excerpt({ details, group }: Destination, terms: RegExp[]) {
+function excerpt({ details, group, path }: Destination, terms: RegExp[]) {
   for (const detail of details) {
     const hit = terms.find(term => term.test(detail));
     if (!hit) continue;
@@ -64,7 +68,7 @@ function excerpt({ details, group }: Destination, terms: RegExp[]) {
     const start = detail.lastIndexOf(' ', position - 10) + 1;
     return start ? '…' + detail.slice(start) : detail;
   }
-  return group === 'Engineering'
+  return group === 'Engineering' && path.includes('#')
     ? details.map(detail => detail.split(' · ')[0]).join(', ')
     : details[0];
 }

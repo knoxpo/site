@@ -1,7 +1,10 @@
 import { useId } from 'react';
+import { useMotion } from '@/art/use-motion';
 
 type Kind = 'engineering' | 'research' | 'ventures';
-type Paint = { id: string; fill: (name: string) => string };
+export type Paint = { id: string; fill: (name: string) => string };
+// Parts that scale or turn do so around their own middle.
+const centred = {transformBox:'fill-box',transformOrigin:'center'} as const;
 const sequence = (count: number) => Array.from({ length: count }, (_, i) => i);
 
 // All three plates use the same light and material palette.
@@ -14,7 +17,7 @@ const finishes = {
   copper: ['#ffcc8f','#ff7627','#ad3104','#ffb26e','#ff8735'],
 };
 
-function Background({ id, fill }: Paint) {
+export function Background({ id, fill }: Paint) {
   return <>
     <defs>
       {Object.entries(finishes).map(([name, colors])=>
@@ -41,23 +44,32 @@ function Background({ id, fill }: Paint) {
   </>;
 }
 
+function Code({part}:{part:string}) {
+  return <g strokeLinecap="round" strokeWidth="4">{sequence(5).map(i=><g key={i} transform={`translate(${i%3*15} ${i*13})`}>
+    <path data-part={part} pathLength="1" d="M0 0h25" stroke={i%2 ? '#ff9045' : '#dbdcdf'}/>
+    <path data-part={part} pathLength="1" d={`M36 0h${[38,62,22,38,49][i]}`} stroke="#84878c"/>
+  </g>)}</g>;
+}
+
+// The picture on both previews. The sun sets behind the hills while a page reloads.
+function Scene({id,fill,part}:Paint & {part:string}) {
+  return <g clipPath={fill('frame')}>
+    <rect width="220" height="124" fill="#ffe4ca"/>
+    <ellipse data-part={part} cx="149" cy="42" rx="24" ry="32" fill={fill('fire')}/>
+    <use href={'#'+id+'hills'}/>
+  </g>;
+}
+
 // Three projections of one project, from editor to desktop and handheld preview.
 function Engineering({ id, fill }: Paint) {
   return <>
     <defs>
-      <g id={id+'scene'}>
-        <rect width="220" height="124" rx="6" fill="#ffe4ca"/>
-        <ellipse cx="149" cy="42" rx="24" ry="32" fill={fill('fire')}/>
+      <clipPath id={id+'frame'}><rect width="220" height="124" rx="6"/></clipPath>
+      <g id={id+'hills'}>
         <path d="M0 72l55 -40 54 48 22 -24 22 25 33 -38 34 28v45H0Z" fill="#ffa053"/>
         <path d="M0 95l55 -50 59 47 51 -30 55 28v29H0Z" fill={fill('fire')}/>
         <path d="M0 86l30 -18 53 34 69 -24 28 9 40 -32v63q0 6 -6 6H6q-6 0 -6 -6Z" fill="#602d1f"/>
         <path d="M0 94l58 16 54 -15 23 4 85 -26v45q0 6 -6 6H6q-6 0 -6 -6Z" fill={fill('ink')}/>
-      </g>
-      <g id={id+'code'} strokeLinecap="round" strokeWidth="4">
-        {sequence(5).map(i=><g key={i} transform={`translate(${i%3*15} ${i*13})`}>
-          <path d="M0 0h25" stroke={i%2 ? '#ff9045' : '#dbdcdf'}/>
-          <path d={`M36 0h${[38,62,22,38,49][i]}`} stroke="#84878c"/>
-        </g>)}
       </g>
     </defs>
     <ellipse cx="215" cy="357" rx="215" ry="42" fill={fill('shadow')} transform="rotate(-23 215 357)"/>
@@ -79,28 +91,29 @@ function Engineering({ id, fill }: Paint) {
         <circle cx="23" cy="218" r="7"/><circle cx="23" cy="218" r="1.5"/>
       </g>
       <g transform="translate(68 51)">
-        {sequence(13).map(i=><path key={i} d={`M0 ${i*14}h6`} stroke="#81858a" strokeWidth="2"/>)}
-        <path d="M25 35l-20 16 20 16M77 35l20 16 -20 16M62 21L40 82" transform="translate(23 -6) scale(.91)"
-          fill="none" stroke={fill('fire')} strokeWidth="10" strokeLinejoin="round"/>
-        <use href={'#'+id+'code'} x="26" y="104"/>
-        <use href={'#'+id+'code'} x="153" y="7" opacity=".6"/>
+        {sequence(13).map(i=><path key={i} data-part="gutter" d={`M0 ${i*14}h6`} stroke="#81858a" strokeWidth="2"/>)}
+        <g transform="translate(23 -6) scale(.91)"><path data-part="mark" style={centred} d="M25 35l-20 16 20 16M77 35l20 16 -20 16M62 21L40 82"
+          fill="none" stroke={fill('fire')} strokeWidth="10" strokeLinejoin="round"/></g>
+        <g transform="translate(26 104)"><Code part="code"/></g>
+        <g transform="translate(153 7)" opacity=".6"><Code part="call"/></g>
       </g>
     </g>
     <g className="division-art__lift">
-      <g transform="matrix(.94 -.4 0 1 202 237)">
+      <g transform="matrix(.94 -.4 0 1 202 237)"><g data-part="desktop">
         {[-7,-4].map(x=><rect key={x} x={x} y={x*.78} width="286" height="201" rx="13"
           fill={fill('steel')} stroke="#86878b"/>)}
         <rect width="286" height="201" rx="13" fill={fill('porcelain')} stroke="white" strokeWidth="2"/>
         <path d="M0 28H286" stroke="#b7b7b7"/>
+        <path data-part="load" d="M1 28H285" stroke="#ff6b1e" strokeWidth="3.4" pathLength="1" opacity="0"/>
         {[0,1,2].map(i=><circle key={i} cx={14+i*11} cy="14" r="3" fill={i===0 ? '#ff6b1e' : '#97989b'}/>)}
         <rect x="77" y="9" width="128" height="10" rx="5" fill="#dbdcde"/>
         <path d="M16 45h49" stroke="#24262a" strokeWidth="7" strokeLinecap="round"/>
         <path d="M158 45h24m13 0h24m13 0h24" stroke="#a7a9ac" strokeWidth="4" strokeLinecap="round"/>
-        <use href={'#'+id+'scene'} transform="translate(14 58) scale(1.17 .85)"/>
+        <g transform="translate(14 58) scale(1.17 .85)"><Scene id={id} fill={fill} part="sun"/></g>
         <path d="M16 180h53m15 0h26m15 0h33" stroke="#8c8e90" strokeWidth="5" strokeLinecap="round"/>
-      </g>
+      </g></g>
       <g className="division-art__lead">
-        <g transform="matrix(.94 -.4 0 1 425 223)">
+        <g transform="matrix(.94 -.4 0 1 425 223)"><g data-part="phone">
           {[-10,-7,-3,0].map(x=><rect key={x} x={x} y={x*.8} width="135" height="238" rx="25"
             fill={fill(x===-7?'steel':'carbon')} stroke={x===0?'#a7a9ac':'#202124'} strokeWidth="1.4"/>)}
           <path d="M-10 44l5 4v21l-5 -4zM-10 73l5 4v21l-5 -4z" fill="#494d51" stroke="#bfc2c9"/>
@@ -109,13 +122,15 @@ function Engineering({ id, fill }: Paint) {
           <rect x="46" y="13" width="43" height="9" rx="5" fill="#111214"/>
           <path d="M19 39h47" stroke="#191b1e" strokeWidth="6" strokeLinecap="round"/>
           <path d="M101 35h15m-15 4h15m-15 4h15" stroke="#191b1e" strokeWidth="1.7"/>
-          <use href={'#'+id+'scene'} transform="translate(16 53) scale(.47 .58)"/>
-          <path d="M19 140h62" stroke="#18191b" strokeWidth="6" strokeLinecap="round"/>
-          <path d="M19 154h95M19 163h69" stroke="#a3a4a6" strokeWidth="4" strokeLinecap="round"/>
-          <rect x="16" y="182" width="103" height="26" rx="13" fill={fill('fire')}/>
-          <path d="M56 195h23m-6 -6 6 6 -6 6" stroke="#18191b" fill="none" strokeWidth="2.3"/>
+          <path data-part="phone-load" d="M19 47.5h97" stroke="#ff6b1e" strokeWidth="2.6" pathLength="1" opacity="0"/>
+          <g transform="translate(16 53) scale(.47 .58)"><Scene id={id} fill={fill} part="phone-sun"/></g>
+          <path data-part="text" pathLength="1" d="M19 140h62" stroke="#18191b" strokeWidth="6" strokeLinecap="round"/>
+          <path data-part="text" pathLength="1" d="M19 154h95" stroke="#a3a4a6" strokeWidth="4" strokeLinecap="round"/>
+          <path data-part="text" pathLength="1" d="M19 163h69" stroke="#a3a4a6" strokeWidth="4" strokeLinecap="round"/>
+          <g data-part="button" style={centred}><rect x="16" y="182" width="103" height="26" rx="13" fill={fill('fire')}/>
+          <path data-part="arrow" d="M56 195h23m-6 -6 6 6 -6 6" stroke="#18191b" fill="none" strokeWidth="2.3"/></g>
           <path d="M47 223h41" stroke="#18191b" strokeWidth="3" strokeLinecap="round"/>
-        </g>
+        </g></g>
       </g>
     </g>
   </>;
@@ -137,29 +152,35 @@ function Research({ fill }: Paint) {
     <g className="division-art__lift"><g transform="matrix(.909 -.417 0 1 130 314)">
       <rect x="-5" y="-146" width="184" height="150" rx="9" fill={fill('ink')}/>
       <rect y="-150" width="184" height="150" rx="9" fill={fill('porcelain')} stroke="#c9cccd"/>
-      <path d="M34 -118L92 -84L34 -48M92 -84L150 -118M92 -84L150 -48" fill="none" stroke="#9aa0a5" strokeWidth="3"/>
-      <path d="M92 -84L150 -48" fill="none" stroke={fill('fire')} strokeWidth="4" pathLength="1" className="division-art__check"/>
+      {['M34 -118L92 -84','M34 -48L92 -84','M92 -84L150 -118','M92 -84L150 -48'].map(d=>
+        <path key={d} data-part="edge" d={d} pathLength="1" fill="none" stroke="#9aa0a5" strokeWidth="3"/>)}
+      <path data-part="route" d="M92 -84L150 -48" fill="none" stroke={fill('fire')} strokeWidth="4" pathLength="1" className="division-art__check"/>
       {graphNodes.map(([x,y],i)=>
-        <circle key={i} cx={x} cy={y} r={i===1?15:11} fill={i===1||i===4?fill('fire'):fill('steel')} stroke="white" strokeWidth="2.5"/>)}
+        <circle key={i} data-part={['node','node hub','node','node','node end'][i]} style={centred} cx={x} cy={y} r={i===1?15:11} fill={i===1||i===4?fill('fire'):fill('steel')} stroke="white" strokeWidth="2.5"/>)}
+      <circle data-part="packet" cx="34" cy="-118" r="6.5" fill="#ff6b1e" stroke="white" strokeWidth="2.5" opacity="0"/>
       <path d="M22 -20h62M96 -20h34" stroke="#a5a8ac" strokeWidth="6" strokeLinecap="round"/>
     </g></g>
     <g className="division-art__lead">
       {[0,1,2].map(level=>{
         const y = 318-level*30;
-        return <g key={level}>
+        return <g key={level} data-part={level===2?'disk-top':'disk'}>
           <path d={`M400 ${y-24}V${y}a50 21 0 0 0 100 0V${y-24}Z`} fill={fill('steel')} stroke="#5d6166" strokeWidth=".8"/>
           <ellipse cx="450" cy={y-24} rx="50" ry="21" fill={level===2?fill('fire'):fill('porcelain')} stroke={level===2?'#ffbd83':'#a9adae'}/>
-          {level<2 && <circle cx="414" cy={y-4} r="3" fill="#ff6b1e"/>}
+          {level<2 && <circle data-part="record" cx="414" cy={y-4} r="3" fill="#ff6b1e"/>}
         </g>;
       })}
     </g>
     <g transform={'translate(0 8) '+top}><rect x="36" y="152" width="92" height="92" rx="12" fill="#0f1011"/></g>
     <g transform={top}>
-      <path d="M48 144v108M66 144v108M84 144v108M102 144v108M116 144v108M28 164h108M28 182h108M28 200h108M28 218h108M28 232h108"
-        stroke={fill('copper')} strokeWidth="5" strokeLinecap="round"/>
+      {['M48 144v108M66 144v108M84 144v108M102 144v108M116 144v108','M28 164h108M28 182h108M28 200h108M28 218h108M28 232h108'].map(d=>
+        <path key={d} data-part="trace" d={d} stroke={fill('copper')} strokeWidth="5" strokeLinecap="round"/>)}
       <rect x="36" y="152" width="92" height="92" rx="12" fill={fill('ink')} stroke="#74797d"/>
-      <rect x="56" y="172" width="52" height="52" rx="7" fill={fill('fire')} stroke="#ffbd83"/>
-      <circle cx="48" cy="164" r="3.5" fill="#cdd0d2"/>
+      <rect x="56" y="172" width="52" height="52" rx="7" fill="#0b0c0d" stroke="#74797d"/>
+      <circle data-part="pin" cx="48" cy="164" r="3.5" fill="#cdd0d2"/>
+    </g>
+    <g data-part="core">
+      {[6,3].map(y=><g key={y} transform={`translate(0 ${y-6}) `+top}><rect x="56" y="172" width="52" height="52" rx="7" fill={fill('copper')}/></g>)}
+      <g transform={'translate(0 -6) '+top}><rect x="56" y="172" width="52" height="52" rx="7" fill={fill('fire')} stroke="#ffbd83"/></g>
     </g>
   </>;
 }
@@ -182,28 +203,33 @@ function Ventures({ fill }: Paint) {
     <path d="M70 300L310 190L550 300L310 410Z" fill={fill('grain')}/>
     <path d="M70 300L310 410L550 300" fill="none" stroke={fill('fire')} strokeWidth="3"/>
     <g className="division-art__lift"><g transform="matrix(.909 -.417 0 1 115 321)">
-      {[10,150].map((x,i)=><g key={x} transform={`translate(${x} -150)`}>
+      {[10,150].map((x,i)=><g key={x} transform={`translate(${x} -150)`}><g data-part={i?'seller':'buyer'}>
         <rect x="-5" y="4" width="100" height="146" rx="8" fill={fill('ink')}/>
         <rect width="100" height="146" rx="8" fill={fill('porcelain')} stroke="#c9cccd"/>
         <circle cx="26" cy="28" r="12" fill={i ? fill('fire') : fill('steel')}/>
         <path d="M46 23h36M46 34h22" stroke="#52565a" strokeWidth="6" strokeLinecap="round"/>
-        <path d="M14 62h72M14 78h72M14 94h50" stroke="#a5a8ac" strokeWidth="6" strokeLinecap="round"/>
-        <rect x="14" y="112" width="72" height="20" rx="10" fill={i ? '#ffc397' : '#dfe1e2'}/>
-      </g>)}
-      <g transform="translate(130 -78)">
+        {['M14 62h72','M14 78h72','M14 94h50'].map(d=>
+          <path key={d} data-part={i?'reply-terms':'ask-terms'} d={d} pathLength="1" stroke="#a5a8ac" strokeWidth="6" strokeLinecap="round"/>)}
+        <rect data-part={i?'reply':'ask'} style={centred} x="14" y="112" width="72" height="20" rx="10" fill={i ? '#ffc397' : '#dfe1e2'}/>
+      </g></g>)}
+      <g data-part="offer" opacity="0">
+        <rect x="38" y="-41" width="44" height="26" rx="6" fill={fill('fire')} stroke="white" strokeWidth="2"/>
+        <path d="M47 -31h26M47 -24h16" stroke="white" strokeWidth="3.4" strokeLinecap="round"/>
+      </g>
+      <g transform="translate(130 -78)"><g data-part="coin">
         <circle r="25" cy="3" fill={fill('copper')}/>
         <circle r="25" fill={fill('fire')} stroke="#ffbd83" strokeWidth="1.8"/>
-        <path d="M-11 -6h22l-6 -6M11 7h-22l6 6" fill="none" stroke="white" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
+        <path data-part="swap" d="M-11 -6h22l-6 -6M11 7h-22l6 6" fill="none" stroke="white" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/>
+      </g></g>
     </g></g>
     <g className="division-art__lead">
       {suiteTiles.map(([colour,shade,ink,glyph],i)=>{
         const place = `translate(${72+i%2*70} ${124+Math.floor(i/2)*70})`;
-        return <g key={glyph}>
+        return <g key={glyph} data-part={i===2?'tile approval':'tile'}>
           <g transform={'translate(0 9) '+top}><rect transform={place} width="56" height="56" rx="12" fill={shade}/></g>
           <g transform={top}><g transform={place}>
             <rect width="56" height="56" rx="12" fill={colour} stroke="#ffffff66"/>
-            <path d={glyph} fill="none" stroke={ink} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+            <path data-part={i===2?'glyph approval-mark':'glyph'} pathLength="1" d={glyph} fill="none" stroke={ink} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
           </g></g>
         </g>;
       })}
@@ -212,10 +238,10 @@ function Ventures({ fill }: Paint) {
 }
 
 export function DivisionArt({kind}:{kind:Kind}) {
-  const id = useId();
+  const id = useId(), svg = useMotion(kind);
   const paint = {id, fill: (name:string)=>`url(#${id}${name})`};
   const Drawing = {engineering:Engineering,research:Research,ventures:Ventures}[kind];
-  return <svg className="division-art" viewBox="0 0 620 496" aria-hidden="true" focusable="false">
+  return <svg ref={svg} className="division-art" data-art={kind} viewBox="0 0 620 496" aria-hidden="true" focusable="false">
     <Background {...paint}/>
     <Drawing {...paint}/>
   </svg>;

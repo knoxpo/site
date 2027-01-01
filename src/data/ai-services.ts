@@ -1,0 +1,191 @@
+// The AI pages under Engineering. `parent` places them in the site. `division` is reserved for projects.
+export const aiOverview = {
+  id: 'ai-engineering', parent: 'engineering', path: '/engineering/ai/', label: 'Engineering',
+  title: 'AI engineering',
+  seoTitle: 'AI engineering services | Agents, RAG and automation | Knoxpo',
+  description: 'AI engineering from Knoxpo: agentic development, RAG, workflow automation, AI-driven business intelligence and evaluation, with your team in control.',
+} as const;
+
+const service = { parent: 'ai-engineering', label: 'Engineering' } as const;
+
+// Sample runs use invented data. Keep the sums consistent when editing them.
+export const aiServices = [
+  {
+    ...service, id: 'agentic-development', path: '/engineering/ai/agentic-development/',
+    title: 'Agentic development',
+    seoTitle: 'Agentic development services | Coding agents | Knoxpo',
+    description: 'Set up coding agents that plan, write and test changes in your codebase, with engineers directing the work and approving every release.',
+    summary: 'Coding agents plan, write and test changes. Your engineers direct the work and approve it.',
+    lead: 'A small team can now deliver what used to need a large one. Agents take on the planning, coding and testing of a change, while engineers decide what to build and what is good enough to ship.',
+    run: {
+      heading: 'From a bug report to a reviewed change',
+      intro: 'A customer reports that a discount is applied twice. Follow the work from the report to the release.',
+      steps: [
+        { label: 'Report', actor: 'Person', title: 'Support files the bug', text: 'The report describes what the customer did and what they expected. That is enough for an agent to begin.',
+          details: [['Reported', 'Discount applied twice'], ['Where', 'Checkout'], ['Assigned to', 'Coding agent']] },
+        { label: 'Plan', actor: 'Agent', title: 'The agent finds the cause', text: 'It reads the checkout code, reproduces the fault in a test and proposes a fix before changing anything.',
+          details: [['Cause', 'Discount runs again on refresh'], ['New test', 'Fails, as expected'], ['Files to change', '2']] },
+        { label: 'Change', actor: 'Agent', title: 'The fix is written and tested', text: 'The agent works on its own branch. It cannot merge code or reach the live system.',
+          details: [['New test', 'Passes'], ['Existing tests', 'Pass'], ['Access', 'Branch only']] },
+        { label: 'Review', actor: 'Person', title: 'An engineer approves it', text: 'The engineer reads the change, asks for a clearer name and approves the second version.',
+          details: [['Requested', 'Rename one function'], ['Decision', 'Approved'], ['Release', 'Started by the engineer']] },
+      ],
+    },
+    uses: [
+      ['Legacy updates', 'Move an old production-planning screen to the web, one tested piece at a time.'],
+      ['Internal tools', 'Build the small approval or lookup app that never reaches the top of the IT list.'],
+      ['Steady maintenance', 'Keep libraries current and clear small bugs while engineers work on the next release.'],
+    ],
+    builds: [
+      ['Coding agent setup', 'Connect agents to your repository, tests and issue tracker, with written guidance on how your codebase works.'],
+      ['Agents for your product', 'Build agents that use your own APIs to complete a task for a customer or a colleague.'],
+      ['Tool connections', 'Give agents narrow, documented tools, including Model Context Protocol (MCP) servers, for the systems they need.'],
+      ['Review and permissions', 'Decide which steps an agent can finish alone and which wait for a person.'],
+    ],
+    deliverables: ['A working agent on one real task', 'Permissions and review rules in writing', 'Tests and logs for every run', 'A guide for the team that takes it over'],
+    brief: 'I’d like to set up agentic development.\nWhat does our team build?\nWhich tasks take the most time?\nWhat should always need a person’s approval?',
+  },
+  {
+    ...service, id: 'rag-development', path: '/engineering/ai/rag-development/',
+    title: 'RAG development',
+    seoTitle: 'RAG development services | AI answers from your documents | Knoxpo',
+    description: 'Build retrieval-augmented generation (RAG) systems that answer from your own documents, show their sources and say when they don’t know.',
+    summary: 'Answers drawn from your own documents, with the source attached to each one.',
+    lead: 'Retrieval-augmented generation (RAG) looks up the relevant passages in your documents before an AI model writes an answer. People can ask in their own words and check the source behind what they read.',
+    run: {
+      heading: 'One question answered, one passed on',
+      intro: 'An employee asks about the travel policy. Follow how the assistant finds its answer, and what it does when there isn’t one.',
+      steps: [
+        { label: 'Ask', actor: 'Person', title: '“Can I book a hotel near a client?”', text: 'The question is in plain language. The assistant also knows which documents this employee may read.',
+          details: [['Asked by', 'Sales team member'], ['Can read', 'Staff policies'], ['Cannot read', 'Payroll files']] },
+        { label: 'Search', actor: 'System', title: 'Relevant passages are found', text: 'Search compares the meaning of the question with passages from the policies this person can open.',
+          details: [['Best match', 'Travel policy, section 4'], ['Also found', 'Expenses guide, section 2'], ['Left out', 'Older travel policy']] },
+        { label: 'Answer', actor: 'Agent', title: 'Yes, with a manager’s approval', text: 'The answer uses only the passages it was given and links to the section, so the employee can read the original.',
+          details: [['Answer', 'Allowed once approved'], ['Source', 'Travel policy, section 4'], ['Next step', 'Ask your manager']] },
+        { label: 'Hand over', actor: 'Person', title: '“Can I bring my dog?”', text: 'No policy mentions pets. The assistant says so and sends the question to HR instead of guessing.',
+          details: [['Source', 'None found'], ['Sent to', 'HR team'], ['Afterwards', 'HR adds the answer']] },
+      ],
+    },
+    uses: [
+      ['Service and maintenance', 'A technician asks for the torque setting on a pump and gets the page from its manual.'],
+      ['Quality and compliance', 'An auditor asks which procedure covers a batch and sees the version in force.'],
+      ['Sales support', 'A salesperson checks whether a product meets a customer’s specification before quoting.'],
+    ],
+    builds: [
+      ['Document search', 'Prepare PDFs, wikis, tickets and database records so the right passage can be found by meaning or exact term.'],
+      ['Assistants with sources', 'Answer staff or customer questions with a link to the passage behind each answer.'],
+      ['Access rules', 'Apply your existing permissions before the search, so nobody is shown a document they can’t open.'],
+      ['Content upkeep', 'Pick up edited documents, retire old ones and list the questions nothing answers yet.'],
+    ],
+    deliverables: ['A searchable index of agreed documents', 'An assistant inside a tool your team uses', 'A test set of real questions', 'A process for keeping content current'],
+    brief: 'I’d like to build a RAG system.\nWhich documents should it answer from?\nWho will ask the questions?\nWho is allowed to see what?',
+  },
+  {
+    ...service, id: 'workflow-automation', path: '/engineering/ai/workflow-automation/',
+    title: 'AI workflow automation',
+    seoTitle: 'AI workflow automation services | Agentic workflows | Knoxpo',
+    description: 'Automate multi-step business processes with agentic workflows that read documents, update your systems and pass exceptions to a person.',
+    summary: 'Routine steps run on their own. Exceptions reach the right person with the facts attached.',
+    lead: 'Much of a working day goes into reading, copying and checking. An agentic workflow handles the routine cases from start to finish and brings your team the ones that need judgement.',
+    run: {
+      heading: 'An invoice that doesn’t match its order',
+      intro: 'A supplier’s invoice arrives by email. Follow it through to the decision only a person should make.',
+      steps: [
+        { label: 'Receive', actor: 'System', title: 'An invoice arrives', text: 'The workflow starts when the email lands. It saves the original file before anything else happens.',
+          details: [['From', 'Packaging supplier'], ['Attachment', 'Invoice, PDF'], ['Original', 'Saved']] },
+        { label: 'Read', actor: 'Agent', title: 'The details are extracted', text: 'The agent reads the layout of this supplier’s invoice and fills in the fields accounts would type by hand.',
+          details: [['Quantity', '200 boxes'], ['Unit price', '₹92'], ['Total', '₹18,400']] },
+        { label: 'Match', actor: 'System', title: 'The price is different', text: 'Fixed rules compare the invoice with the purchase order. The sums don’t depend on an AI model.',
+          details: [['Ordered at', '₹85 each, ₹17,000'], ['Invoiced at', '₹92 each, ₹18,400'], ['Difference', '₹1,400']] },
+        { label: 'Decide', actor: 'Person', title: 'Accounts makes the call', text: 'The buyer sees both documents and a drafted email to the supplier. Nothing is paid or sent until they choose.',
+          details: [['Options', 'Approve, query or reject'], ['Chosen', 'Query the price'], ['Recorded', 'Who decided, and when']] },
+      ],
+    },
+    uses: [
+      ['Accounts payable', 'Match each supplier invoice with its order and delivery note, then pass differences to accounts.'],
+      ['Quotations', 'Turn an emailed enquiry into a draft quote using your price list and stock.'],
+      ['Delivery exceptions', 'Spot a late shipment, gather the order details and draft an update for the customer.'],
+    ],
+    builds: [
+      ['Process mapping', 'Sit with the people who do the work, then mark which steps are routine and which need judgement.'],
+      ['Document handling', 'Read invoices, forms and emails, and check what was read against your records.'],
+      ['System connections', 'Update your accounting, CRM and support tools through their APIs, with safe retries.'],
+      ['Approvals and history', 'Pause for a decision where it matters and keep a record of every step.'],
+    ],
+    deliverables: ['A map of the process today', 'One workflow running on real cases', 'An approval queue for exceptions', 'A log and a way to stop or rerun a case'],
+    brief: 'I’d like to automate a workflow.\nWhat starts the process?\nWhich tools and documents are involved?\nWhere do exceptions come up?',
+  },
+  {
+    ...service, id: 'business-intelligence', path: '/engineering/ai/business-intelligence/',
+    title: 'AI-driven business intelligence',
+    seoTitle: 'AI-driven business intelligence (BI) services | Knoxpo',
+    description: 'Let teams ask questions of business data in plain language. AI-driven BI shows the query, the figures and the checks behind each answer.',
+    summary: 'Ask about your business in plain language and see the figures behind the answer.',
+    lead: 'A dashboard answers the questions someone thought of in advance. With AI-driven BI, a manager can ask the next one in plain language and see exactly how the answer was worked out.',
+    run: {
+      heading: 'Why were sales down in March?',
+      intro: 'A retail manager asks a follow-up question. Follow it from the wording to a figure they can trust.',
+      steps: [
+        { label: 'Ask', actor: 'Person', title: '“Why were sales down in March?”', text: 'The assistant works from your agreed definition of sales, so it gives the same total as the finance report.',
+          details: [['Sales means', 'Paid orders, less returns'], ['Compared with', 'February'], ['Access', 'Read only']] },
+        { label: 'Query', actor: 'Agent', title: 'A query is written and shown', text: 'The agent groups sales by store for both months. An analyst can open the query, edit it and save it.',
+          details: [['Data', 'Orders and returns'], ['Grouped by', 'Store and month'], ['Query', 'Visible and editable']] },
+        { label: 'Result', actor: 'Agent', title: 'One store explains the fall', text: 'Total sales fell by ₹42,000. The West store fell by ₹48,000, while the other stores rose slightly.',
+          details: [['All stores', '₹4,20,000 → ₹3,78,000'], ['West store', '₹1,50,000 → ₹1,02,000'], ['Other stores', '₹2,70,000 → ₹2,76,000']] },
+        { label: 'Check', actor: 'Person', title: 'The manager confirms the reason', text: 'The store totals add up to the finance figure. The data shows where sales fell. The manager knows why: the West store was being refitted.',
+          details: [['Totals', 'Match finance'], ['Cause', 'Added by the manager'], ['Saved as', 'Monthly store report']] },
+      ],
+    },
+    uses: [
+      ['Production', 'A plant manager asks which line lost the most hours last week and sees the downtime records.'],
+      ['Purchasing', 'A buyer compares what each supplier promised with when the goods arrived.'],
+      ['Finance', 'A controller asks which customers now pay later than they did last quarter.'],
+    ],
+    builds: [
+      ['Shared definitions', 'Agree what “sales” or “active customer” means once, so every answer uses the same rule.'],
+      ['Questions in plain language', 'Turn a question into a query people can inspect, with read-only access to the data.'],
+      ['Data pipelines', 'Bring figures from separate tools together and flag missing or late data.'],
+      ['Alerts and summaries', 'Point out unusual changes and draft the weekly report for someone to review.'],
+    ],
+    deliverables: ['Written definitions for key figures', 'A connected, read-only data source', 'An assistant that shows its queries', 'Checks against reports you already trust'],
+    brief: 'I’d like AI-driven BI for our business.\nWhich questions do we ask most?\nWhere does our data live?\nWhich reports do we trust today?',
+  },
+  {
+    ...service, id: 'ai-evaluation', path: '/engineering/ai/evaluation/',
+    title: 'AI evaluation',
+    seoTitle: 'AI evaluation services | Test agents and LLM apps | Knoxpo',
+    description: 'Measure whether an AI feature or agent is good enough to release, with test sets from real work, clear scoring and monitoring after launch.',
+    summary: 'Test sets and scoring that show whether a change made your AI better or worse.',
+    lead: 'An AI feature can look right in a demo and still fail on Monday’s first customer. Evaluation (or “evals”) scores it against real examples, so you can decide to release on evidence.',
+    run: {
+      heading: 'A better score that shouldn’t ship',
+      intro: 'A team rewrites the instructions for its support assistant. Follow the change through its tests.',
+      steps: [
+        { label: 'Collect', actor: 'Person', title: 'Real questions become tests', text: 'Support picks 40 past questions and writes down what a good answer must include.',
+          details: [['Test questions', '40'], ['About refunds', '5'], ['Agreed by', 'Support lead']] },
+        { label: 'Score', actor: 'System', title: 'Both versions are tested', text: 'The old and new instructions answer the same questions. The new version gets two more right overall.',
+          details: [['Current version', '36 of 40'], ['New version', '38 of 40'], ['Fixed', '4 answers']] },
+        { label: 'Compare', actor: 'System', title: 'Refund answers got worse', text: 'The higher total hides a problem. Two refund questions that used to pass now fail.',
+          details: [['Refunds before', '5 of 5'], ['Refunds now', '3 of 5'], ['Release', 'Blocked']] },
+        { label: 'Decide', actor: 'Person', title: 'The team fixes it first', text: 'The support lead reads both failed answers. The team restores the refund rule and runs all 40 questions again.',
+          details: [['Missing', 'The 30-day refund rule'], ['Next step', 'Fix and retest'], ['Kept', 'Both results']] },
+      ],
+    },
+    uses: [
+      ['Before launch', 'Check an assistant against questions your team has already answered, including the awkward ones.'],
+      ['When a model changes', 'Run the same cases on a new model before switching, so you can see what improves and what breaks.'],
+      ['Supplier comparison', 'Score two AI products on your own documents instead of relying on their demos.'],
+    ],
+    builds: [
+      ['Test sets', 'Collect everyday, difficult and risky examples from real work, and agree what a good result looks like.'],
+      ['Scoring', 'Use exact checks where possible, AI graders where useful and people to confirm that the graders agree with them.'],
+      ['Release checks', 'Run the tests whenever a prompt, model or tool changes and stop a release that makes things worse.'],
+      ['Monitoring', 'Review a sample of live results, track cost and response time, and turn failures into new tests.'],
+    ],
+    deliverables: ['A test set your team owns', 'Scores for the system you have today', 'Automatic checks before each release', 'A short report on known weak spots'],
+    brief: 'I’d like to evaluate an AI system.\nWhat does it do today?\nWhat does a good result look like?\nWhich mistakes would matter most?',
+  },
+] as const;
+
+export type AiService = typeof aiServices[number];
+export const aiPages = [aiOverview, ...aiServices] as const;

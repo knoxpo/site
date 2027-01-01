@@ -24,6 +24,7 @@ import '@/styles/unified-demo.css';
 import '@/styles/bidancer-demo.css';
 import '@/styles/joinbud-art.css';
 import '@/styles/unified-art.css';
+import '@/styles/ai.css';
 import '@/styles/dark.css';
 
 const container = document.getElementById('root');

@@ -2,6 +2,7 @@ import { renderToString } from 'react-dom/server';
 import { openSite } from '@/app/site';
 import { documentTitle, href, legacy, pages, sections } from '@/data/routes';
 import type { Page } from '@/data/routes';
+import { aiOverview } from '@/data/ai-services';
 import type { Project, Upcoming } from '@/data/projects';
 import { contacts, socials } from '@/data/content';
 
@@ -11,10 +12,21 @@ function escapeHtml(value: string) {
   }[char] ?? char));
 }
 
+function jsonLd(data: object) {
+  return '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', ...data })
+    .replace(/</g, '\\u003c') + '</script>';
+}
+
+function breadcrumbs(trail: string[][]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+  };
+}
+
 function projectMetadata(project: Project | Upcoming, root: string, image: string) {
   const url = href(root, project.path);
-  const data = {
-    '@context': 'https://schema.org',
+  return jsonLd({
     '@type': 'WebPage',
     url, name: project.title, description: project.description, image,
     mainEntity: 'url' in project ? {
@@ -23,16 +35,42 @@ function projectMetadata(project: Project | Upcoming, root: string, image: strin
         : { '@type': 'WebSite' }),
       name: project.title, url: project.url,
     } : undefined,
-    breadcrumb: {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
+    breadcrumb: breadcrumbs([
+      ['Knoxpo', root],
+      ['Knoxpo ' + project.label, href(root, '/' + project.division + '/')],
+      [project.title, url],
+    ]),
+  });
+}
+
+// The home page names the company and its divisions; every other page says where it sits.
+function siteMetadata(page: Page, root: string) {
+  if ('parent' in page) {
+    const url = href(root, page.path);
+    return jsonLd({
+      '@type': 'WebPage', url, name: page.title, description: page.description,
+      mainEntity: {
+        '@type': 'Service', name: page.title, serviceType: page.title, description: page.description, url,
+        provider: { '@type': 'Organization', '@id': root + '#organization', name: 'Knoxpo', url: root },
+      },
+      breadcrumb: breadcrumbs([
         ['Knoxpo', root],
-        ['Knoxpo ' + project.label, href(root, '/' + project.division + '/')],
-        [project.title, url],
-      ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
-    },
-  };
-  return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
+        ['Knoxpo Engineering', href(root, '/engineering/')],
+        ...[...new Set([aiOverview, page])].map(item => [item.title, href(root, item.path)]),
+      ]),
+    });
+  }
+  if (page.id !== 'home') return jsonLd(breadcrumbs([['Knoxpo', root], [page.title, href(root, page.path)]]));
+  return [
+    jsonLd({
+      '@type': 'Organization', '@id': root + '#organization', name: 'Knoxpo',
+      legalName: 'Knoxpo Solutions Pvt. Ltd.', url: root, logo: root + 'knoxpo.png',
+      email: contacts[0].email, description: page.description, sameAs: socials.map(([, url]) => url),
+      department: sections.filter((item) => ['research', 'engineering', 'ventures'].includes(item.id))
+        .map((item) => ({ '@type': 'Organization', name: item.title, url: href(root, item.path) })),
+    }),
+    jsonLd({ '@type': 'WebSite', name: 'Knoxpo', url: root, publisher: { '@id': root + '#organization' } }),
+  ].join('\n  ');
 }
 
 function metadata(page: Page | undefined, base: string, origin: string) {
@@ -48,6 +86,7 @@ function metadata(page: Page | undefined, base: string, origin: string) {
     '<title>' + title + '</title>',
     '<meta name="description" content="' + description + '">',
     '<link rel="canonical" href="' + canonical + '">',
+    '<meta name="robots" content="index, follow, max-image-preview:large">',
     '<meta property="og:site_name" content="Knoxpo">',
     '<meta property="og:type" content="' + (page.id === 'embedded-validation' || page.id === 'one-knoxpo' ? 'article' : 'website') + '">',
     '<meta property="og:title" content="' + title + '">',
@@ -57,11 +96,7 @@ function metadata(page: Page | undefined, base: string, origin: string) {
     '<meta property="og:image:alt" content="' + escapeHtml(alt) + '">',
     '<meta name="twitter:card" content="summary_large_image">',
     ...(project ? [projectMetadata(project, origin + base, image)] : []),
-    ...(page.id === 'home' ? ['<script type="application/ld+json">' + JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'Organization', name: 'Knoxpo',
-      legalName: 'Knoxpo Solutions Pvt. Ltd.', url: origin + base, logo: origin + base + 'knoxpo.png',
-      email: contacts[0].email, description: page.description, sameAs: socials.map(([, url]) => url),
-    }) + '</script>'] : []),
+    ...(project ? [] : [siteMetadata(page, origin + base)]),
   ].join('\n  ');
 }
 
@@ -93,7 +128,7 @@ export async function documents(template: string, base: string, origin: string) 
   // Same page list as the sitemap, grouped for assistants. Policies go under Optional per llmstxt.org.
   const groups = new Map<string, string[]>();
   for (const page of pages) {
-    const group = 'division' in page || ['research', 'engineering', 'ventures'].includes(page.id)
+    const group = 'division' in page || 'parent' in page || ['research', 'engineering', 'ventures'].includes(page.id)
       ? 'Knoxpo ' + page.label : page.label === 'Knoxpo' ? 'Optional' : 'Company';
     // Section headlines are slogans. Their labels say what the page is.
     const title = sections.some(item => item.id === page.id) && !page.title.startsWith('Knoxpo ') ? page.label : page.title;
@@ -102,7 +137,7 @@ export async function documents(template: string, base: string, origin: string) 
   }
   files.set('llms.txt', [
     '# Knoxpo',
-    '> Knoxpo Solutions Pvt. Ltd. is a software company in Surat and Mumbai, India, with three divisions. Knoxpo Research studies embedded systems, reactive software and database tools. Knoxpo Engineering builds software for clients. Knoxpo Ventures runs the Bidancer B2B marketplace and is building the Knoxpo Business Suite: Finopser, Planner, eContract and eSign.',
+    '> Knoxpo Solutions Pvt. Ltd. is a software company in Surat and Mumbai, India, with three divisions. Knoxpo Research studies embedded systems, reactive software and database tools. Knoxpo Engineering builds software, AI agents and automated workflows for clients. Knoxpo Ventures runs the Bidancer B2B marketplace and is building the Knoxpo Business Suite: Finopser, Planner, eContract and eSign.',
     'Contact: ' + contacts[0].email + '. Careers: ' + contacts.find(item => item.id === 'careers')!.email + '.\n' +
       'Profiles: ' + socials.map(([, url]) => url).join(', '),
     ...[...groups].sort(([a], [b]) => +(a === 'Optional') - +(b === 'Optional'))

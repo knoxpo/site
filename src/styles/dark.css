@@ -49,10 +49,13 @@
 [data-theme=dark] .contact-band .button:hover {color:#111213}
 /* Product accents are picked for light paper. On the dark page, text takes the light tint. */
 [data-theme=dark] :is(.venture-copy,.preview-copy,.product-details,.product-steps) {--shade:var(--light)}
-[data-theme=dark] .directory .icon-row a {background:transparent}
+[data-theme=dark] :is(.directory,.menu-tools) .icon-row a {background:transparent}
+[data-theme=dark] .menu-tools {--edge:#ffffff24;border-color:#ffffff24}
 
 /* From the dark-mode contrast audit of every page. */
-[data-theme=dark] .directory {color:#a9aaad}
+/* The footer sets its own light --edge, so dark mode has to set it on the footer too. */
+[data-theme=dark] .directory {color:#a9aaad;--edge:#ffffff24}
+[data-theme=dark] .footer-identity>span:has(abbr) {color:#8e8f94}
 [data-theme=dark] .find kbd {color:#111213}
 [data-theme=dark] .reading .prose {color:var(--color-graphite)}
 [data-theme=dark] .contact-band .button {color:white}

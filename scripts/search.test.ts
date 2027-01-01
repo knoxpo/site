@@ -32,6 +32,14 @@ test('rank named destinations before mentions and return relevant engineering se
   expect(results('Auris measurement records')[0].path).toStartWith('https://github.com/');
 });
 
+test('AI searches lead to the matching service page', () => {
+  expect(results('RAG')[0].path).toBe('/engineering/ai/rag-development/');
+  expect(results('agentic')[0].path).toBe('/engineering/ai/agentic-development/');
+  expect(results('business intelligence')[0].path).toBe('/engineering/ai/business-intelligence/');
+  expect(results('evaluation')[0].path).toBe('/engineering/ai/evaluation/');
+  expect(results('BI').map(item => item.path)).toContain('/engineering/ai/business-intelligence/');
+});
+
 test('company announcements and technical publications stay in their own search groups', () => {
   expect(results('company news')[0]).toMatchObject({ group: 'Company', path: '/insights/' });
   expect(results('one knoxpo')[0]).toMatchObject({ group: 'Company', path: '/insights/one-knoxpo/' });

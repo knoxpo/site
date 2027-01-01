@@ -3,6 +3,10 @@ import { useRef } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { industries, industryExamples, services, solutions } from '@/data/engineering-catalog';
+import { AiCards } from '@/components/ai-cards';
+import { Arrow, Link } from '@/components/link';
+import { aiOverview } from '@/data/ai-services';
+import { href } from '@/data/routes';
 import { TechnologyShowcase } from '@/components/technology-showcase';
 import { CatalogIllustration } from '@/art/catalog-illustration';
 import { solutionArt } from '@/art/solution-art';
@@ -96,8 +100,20 @@ function Industries() {
   </section>;
 }
 
+function Ai({base}:{base:string}) {
+  return <section id="ai" className="frame division-section" aria-labelledby="ai-heading">
+    <p className="eyebrow"><span/>{aiOverview.title}</p>
+    <div className="division-head">
+      <h2 id="ai-heading">Put AI agents to work</h2>
+      <Link className="text-link" href={href(base,aiOverview.path)}>Explore AI engineering <Arrow/></Link>
+    </div>
+    <AiCards base={base}/>
+  </section>;
+}
+
 export function EngineeringCatalog({base}:{base:string}) {
   return <>
+    <Ai base={base}/>
     <Solutions/>
     <Services/>
     <TechnologyShowcase base={base}/>

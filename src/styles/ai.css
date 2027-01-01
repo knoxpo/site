@@ -1,0 +1,123 @@
+/* AI pages under Engineering. Layouts come from verticals.css and product-preview.css. */
+#ai .division-head {margin-top:12px}
+.ai-hero {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:540px}
+.ai-hero .ai-art {width:106%;margin-right:-6%}
+.ai-intro {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:20px 10%;align-items:start}
+.ai-intro h2 {max-width:18ch}
+.ai-intro p {font-size:17px;line-height:1.7;color:var(--color-graphite);max-width:62ch;text-wrap:pretty}
+.ai-intro p+p {margin-top:14px}
+.feature-ink .ai-intro p {color:#cfceca}
+
+.ai-table {width:100%;margin-top:44px;border-collapse:collapse;text-align:left;font-size:16px;line-height:1.55}
+.ai-table thead th {padding:0 24px 12px 0;font-size:14px;font-weight:500;color:var(--color-graphite)}
+.ai-table :is(tbody th,td) {vertical-align:top;padding:20px 24px 20px 0;border-top:1px solid var(--line)}
+.ai-table tbody th {width:13%;font:550 20px/1.3 var(--font-display);letter-spacing:-.03em}
+.ai-table td:nth-child(2) {width:27%;color:var(--color-graphite)}
+.ai-table td:nth-child(3) {width:36%}
+.ai-table td:nth-child(4) {font-weight:550;color:var(--color-link);padding-right:0}
+
+/* The system taken apart: reading a layer draws it out of the stack. */
+.ai-system .frame {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:6%;align-items:start}
+.ai-lede {margin:18px 0 28px;font-size:16px;line-height:1.7;color:#cfceca;text-wrap:pretty}
+.ai-layers {border-bottom:1px solid #ffffff30}
+.ai-layers details {border-top:1px solid #ffffff30}
+.ai-layers summary {justify-content:space-between;min-height:56px;font:550 19px/1.3 var(--font-display);letter-spacing:-.025em}
+.ai-layers summary svg {flex:none;color:#ffad7e}
+.ai-layers details[open] summary {color:#ffad7e}
+.ai-layers details[open] summary svg {transform:rotate(180deg)}
+.ai-layers p {color:#d4d3cf;line-height:1.65;padding-right:24px}
+.ai-layers .inline-example {margin:14px 0 22px;color:#fff}
+.system-art {display:block;width:100%;height:auto;max-height:680px;position:sticky;top:84px}
+.system-layer {filter:brightness(.66)}
+.system-layer[data-selected] {filter:none;transform:translate(-26px,11.9px)}
+.system-edge {fill:none;stroke:#ffffff33;stroke-width:1.4}
+.system-layer[data-selected] .system-edge {stroke:#ff6b1e;stroke-width:4}
+
+.ai-cards {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 28px;margin-top:36px}
+.ai-cards a {grid-column:span 2;display:flex;flex-direction:column;gap:20px}
+.ai-cards:not([data-related]) a:nth-child(-n+2) {grid-column:span 3}
+.ai-cards[data-related] {grid-template-columns:repeat(4,minmax(0,1fr))}
+.ai-cards[data-related] a {grid-column:auto}
+.ai-cards .ai-art {padding:12px 8%;border-radius:10px;background:#efede8}
+.ai-cards h3 {display:flex;justify-content:space-between;align-items:start;gap:10px;font:550 22px/1.25 var(--font-display);letter-spacing:-.035em}
+.ai-cards[data-related] h3 {font-size:18px}
+.ai-cards h3 svg {flex:none;margin-top:5px;color:var(--color-link)}
+.ai-cards p {margin-top:8px;font-size:15px;line-height:1.65;color:var(--color-graphite);text-wrap:pretty}
+.ai-cards .ai-card-example {color:var(--color-ink)}
+.ai-cards a:is(:hover,:focus-visible) h3 {color:var(--color-link)}
+
+.ai-departments {background:#efede8}
+.ai-departments dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4%;margin-top:36px}
+.ai-departments dl>div {display:flex;flex-direction:column;padding-block:24px 28px;border-top:1px solid #cfccc4}
+.ai-departments dt,.ai-control dt,.ai-fit h3 {font:550 20px/1.3 var(--font-display);letter-spacing:-.03em}
+.ai-departments dd {margin-top:8px;font-size:15px;line-height:1.65;color:var(--color-graphite);text-wrap:pretty}
+.ai-departments .ai-decision {margin-top:auto;padding-top:16px;font-weight:550;color:var(--color-ink)}
+.ai-decision span {display:block;font-size:13px;font-weight:400;color:var(--color-graphite)}
+
+.ai-fit {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;margin-top:36px}
+.ai-fit li {display:flex;gap:14px;padding-block:14px;border-top:1px solid var(--line);line-height:1.5}
+.ai-fit ul {margin-top:16px}
+.ai-fit li svg {flex:none;margin-top:3px;color:var(--color-link)}
+.ai-fit div+div li svg {color:var(--color-graphite)}
+.ai-control {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 6%;margin-top:36px}
+.ai-control.ai-uses {grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 4%;margin-top:28px}
+.ai-control dd {margin-top:8px;line-height:1.7;color:var(--color-graphite);text-wrap:pretty}
+.ai-stages {margin-top:36px;border-bottom:1px solid #ffffff30}
+.ai-stages li {display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr);gap:8px 4%;padding-block:26px;border-top:1px solid #ffffff30}
+.ai-stages li>span {font:550 32px/1 var(--font-display);color:#ff9d65}
+.ai-stages h3 {font:550 21px/1.25 var(--font-display);letter-spacing:-.03em}
+.ai-stages p {line-height:1.65;color:#d4d3cf;text-wrap:pretty}
+.ai-stages h3+p {margin-top:8px}
+.ai-stages b {display:block;font-size:14px;font-weight:500;color:#ffad7e}
+.ai-questions {align-items:start}
+.ai-note {margin-top:16px;font-size:13px}
+.ai-run [data-slot=tabs-list] {grid-template-columns:repeat(4,minmax(0,1fr))}
+.ai-run dt {flex:none}
+.ai-builds {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6%;align-items:start}
+.ai-builds dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;margin-top:28px}
+.ai-builds dt {font:550 18px/1.3 var(--font-display);letter-spacing:-.03em;margin-bottom:6px}
+.ai-builds dd {font-size:15px;line-height:1.65;color:var(--color-graphite);text-wrap:pretty}
+.ai-builds .partner-example h3 {margin-top:0}
+.ai-builds li {display:flex;gap:12px;padding-block:12px;border-top:1px solid var(--line);line-height:1.5}
+.ai-builds li svg {flex:none;margin-top:3px;color:var(--color-link)}
+.division-section.ai-steps h2 {font-size:clamp(26px,2.45vw,34px)}
+.ai-steps {--light:#ff9d65;--shade:var(--color-link)}
+@media(prefers-reduced-motion:no-preference) {
+  .system-layer {transition:transform .45s cubic-bezier(.2,.8,.25,1),filter .3s}
+  .ai-layers summary svg,.ai-cards h3 svg {transition:transform .2s ease-out}
+  .ai-cards a:is(:hover,:focus-visible) h3 svg {transform:translateX(4px)}
+  /* Cards stay still until the pointer or focus reaches them. */
+  .ai-cards :is(.division-art__lift,.division-art__lead,.division-art__check) {animation:none}
+}
+@media(max-width:900px) {
+  .ai-builds {grid-template-columns:minmax(0,1fr);gap:32px}
+  .ai-system .frame {grid-template-columns:minmax(0,1fr)}
+  .system-art {position:static;max-height:520px;order:-1}
+  .ai-cards,.ai-cards[data-related] {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ai-cards a,.ai-cards:not([data-related]) a:nth-child(-n+2) {grid-column:auto}
+  .ai-departments dl {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px) {
+  .ai-hero {grid-template-columns:minmax(0,1fr);min-height:0}
+  .ai-hero .ai-art {width:100%;margin:12px 0 0}
+  .ai-intro {grid-template-columns:minmax(0,1fr)}
+  .ai-intro p {font-size:16px}
+  .ai-control.ai-uses {grid-template-columns:minmax(0,1fr)}
+  .ai-table {margin-top:28px}
+  .ai-table thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .ai-table :is(tbody,tr,tbody th,td) {display:block;width:auto!important}
+  .ai-table tr {border-top:1px solid var(--line);padding-block:18px}
+  .ai-table :is(tbody th,td) {border:0;padding:0}
+  .ai-table td {display:grid!important;grid-template-columns:100px minmax(0,1fr);gap:12px;margin-top:10px}
+  .ai-table td::before {content:attr(data-label);font-size:13px;font-weight:400;color:var(--color-graphite)}
+  .ai-stages li {grid-template-columns:32px minmax(0,1fr)}
+  .ai-stages li>p {grid-column:2;margin-top:8px}
+}
+@media(max-width:640px) {
+  .ai-builds dl,.ai-fit,.ai-control,.ai-departments dl {grid-template-columns:minmax(0,1fr)}
+  .ai-fit {gap:32px}
+  .ai-cards,.ai-cards[data-related] {grid-template-columns:minmax(0,1fr);gap:36px}
+}
+[data-theme=dark] .ai-departments {background:#17191c}
+[data-theme=dark] .ai-departments dl>div {border-color:#3a3d42}
+[data-theme=dark] .ai-cards .ai-art {background:#24272b}

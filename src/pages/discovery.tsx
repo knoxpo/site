@@ -9,6 +9,7 @@ import {
 import { useEffect, useRef } from 'react';
 import { externalLink, href, linkProps } from '@/data/routes';
 import { contacts, launchArticle, publications, services } from '@/data/content';
+import { aiServices } from '@/data/ai-services';
 import { researchProjects, upcoming } from '@/data/projects';
 import { ProjectMark } from '@/components/brand';
 import { Link } from '@/components/link';
@@ -21,7 +22,7 @@ export function Brief() {
   const drafts = useDeltaValue(draftsSignal);
   useEffect(()=>{
     const id = new URLSearchParams(location.search).get('service');
-    const service = services.find(item => item.id === id);
+    const service = [...services, ...aiServices].find(item => item.id === id);
     if (service) draftsSignal.set({engineering:service.brief});
     const product = upcoming.find(item => item.id === new URLSearchParams(location.search).get('product'));
     if (product) draftsSignal.set({partnerships:'I’d like to join the early beta for '+product.title+'.\nWhat does our business do?\nHow do we handle this today?'});

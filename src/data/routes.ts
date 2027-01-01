@@ -1,11 +1,12 @@
 import { createRouteMatcher, defineRoutes } from '@joinbud/router';
+import { aiPages } from '@/data/ai-services';
 import { projectPages, upcoming } from '@/data/projects';
 
 export const sections = [
-  { id: 'home', path: '/', title: 'Knowledge into power.', label: 'Home', description: 'Knoxpo researches computing systems, builds software for clients and develops products for businesses.' },
-  { id: 'research', path: '/research/', title: 'Knoxpo Research', label: 'Research', description: 'Explore embedded systems, reactive software and database tools through Auris Micro OS, JoinBud and Unified DB.' },
-  { id: 'engineering', path: '/engineering/', title: 'Knoxpo Engineering', label: 'Engineering', description: 'Explore Knoxpo’s software solutions, engineering services, technologies and industries, then plan a first release with our team.' },
-  { id: 'ventures', path: '/ventures/', title: 'Knoxpo Ventures', label: 'Ventures', description: 'Explore Bidancer and preview Knoxpo’s upcoming products for bookkeeping, project management, contract creation and electronic signatures.' },
+  { id: 'home', path: '/', title: 'Knowledge into power.', seoTitle: 'Knoxpo | Software research, engineering and ventures', label: 'Home', description: 'Knoxpo is a software company in Surat and Mumbai, India: computing research, custom software development with AI integration, and business products.' },
+  { id: 'research', path: '/research/', title: 'Knoxpo Research', seoTitle: 'Knoxpo Research | Embedded systems, developer and database tools', label: 'Research', description: 'Explore embedded systems, reactive software and database tools through Auris Micro OS, JoinBud and Unified DB.' },
+  { id: 'engineering', path: '/engineering/', title: 'Knoxpo Engineering', seoTitle: 'Knoxpo Engineering | Software development and AI integration', label: 'Engineering', description: 'Custom software development from Knoxpo: web, mobile, cloud and IoT, plus AI agents, RAG and workflow automation. Plan a first release with our team.' },
+  { id: 'ventures', path: '/ventures/', title: 'Knoxpo Ventures', seoTitle: 'Knoxpo Ventures | B2B marketplace and business software', label: 'Ventures', description: 'Explore Bidancer and preview Knoxpo’s upcoming products for bookkeeping, project management, contract creation and electronic signatures.' },
   { id: 'publications', path: '/publications/', title: 'Research notes and benchmarks.', label: 'Publications', description: 'See how we test Auris Micro OS, inspect the measurements and read the design decisions behind JoinBud.' },
   { id: 'about', path: '/about/', title: 'Where Knoxpo began.', label: 'About', description: 'We started by building software for clients. Today we also investigate the systems underneath that software and run a business platform of our own.' },
   { id: 'contact', path: '/contact/', title: 'Contact Knoxpo', label: 'Contact', description: 'Reach our teams in Surat and Mumbai about a software project, a research question, a partnership or a career at Knoxpo.' },
@@ -25,7 +26,7 @@ const policies = [
   { id: 'terms-and-conditions', path: '/terms-and-conditions/', title: 'Terms & Conditions', label: 'Knoxpo', description: 'Knoxpo’s terms and conditions.' },
 ] as const;
 
-export const pages = [...sections, ...articles, ...projectPages, ...upcoming, ...policies];
+export const pages = [...sections, ...aiPages, ...articles, ...projectPages, ...upcoming, ...policies];
 export type Page = (typeof pages)[number];
 
 export const legacy = {
@@ -36,6 +37,23 @@ export const legacy = {
   '/contact-us/': '/contact/',
   '/vendor-partners/': '/partnerships/',
   '/privacy-policy-2/': '/privacy-policy/',
+  '/terms-and-conditions-v2/': '/terms-and-conditions/',
+  '/home/': '/',
+  '/blog/': '/insights/',
+  '/career/': '/careers/',
+  '/faq/': '/contact/',
+  '/software-development-service/': '/engineering/#services',
+  '/full-stack-development/': '/engineering/#services',
+  '/web-development/': '/engineering/#services',
+  '/mobile-development/': '/engineering/#services',
+  '/cloud-solution/': '/engineering/#services',
+  '/ui-ux-design-development/': '/engineering/#services',
+  '/data-science-analytics-service/': '/engineering/#services',
+  '/generative-ai-integration-service/': '/engineering/ai/',
+  '/iot-development/': '/engineering/#services',
+  '/qa-testing/': '/engineering/#services',
+  '/mvp-acceleration/': '/engineering/#solutions',
+  '/enterprise-modernization/': '/engineering/#solutions',
 } as const;
 
 // Every page is one JoinBud route under the deployment base; anything else is the 404 page.
@@ -50,6 +68,7 @@ export function createMatcher(base: string, load?: (page?: Page) => Promise<unkn
 
 export function documentTitle(page?: Page) {
   if (!page) return 'Page unavailable | Knoxpo';
+  if ('seoTitle' in page) return page.seoTitle;
   if (page.title.startsWith('Knoxpo ')) return page.title;
   return page.title + ' | ' + ('division' in page ? 'Knoxpo ' + page.label : 'Knoxpo');
 }

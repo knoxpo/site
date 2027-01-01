@@ -1,19 +1,30 @@
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Heart } from 'lucide-react';
 import { Assembly } from '@/art/assembly';
-import { publications } from '@/data/content';
+import { publications, sponsorUrl } from '@/data/content';
 import { MotionMark } from '@/components/motion-mark';
-import { href, linkProps } from '@/data/routes';
+import { externalLink, href, linkProps } from '@/data/routes';
 import { Showcase, ProjectDirectory } from '@/components/showcase';
 import { ProjectMark } from '@/components/brand';
 import { bidancer, researchProjects, upcoming } from '@/data/projects';
 import { solutions } from '@/data/engineering-catalog';
 import { Link } from '@/components/link';
 
-const built = [
-  ...researchProjects.map(item=>({...item, status:'Open source'})),
-  {...bidancer, status:'Live'},
-  ...upcoming.map(item=>({...item, description:item.summary, status:'Early beta soon'})),
-];
+// What we study in the open, then what we run or are building as products.
+const work = [
+  {
+    icon:'research', name:'Research', path:'/research/', cta:'All research',
+    text:'Open-source projects that explore a hard technical question. Anyone can read the code and try them.',
+    stages:[{label:'Researching in the open', items:researchProjects.map(item=>({...item, summary:item.description}))}],
+  },
+  {
+    icon:'ventures', name:'Ventures', path:'/ventures/', cta:'All ventures',
+    text:'Our own products for businesses. One is open to buyers and suppliers today, and four more are on the way.',
+    stages:[
+      {label:'Live now', items:[{...bidancer, summary:bidancer.description}]},
+      {label:'Building next · Early beta soon', items:upcoming},
+    ],
+  },
+] as const;
 
 const loop = [
   ['engineering','Engineering finds the problem','Client projects show us which problems keep coming back: a device that drops a task, a screen that redraws too much, a schema nobody dares to change.'],
@@ -40,13 +51,28 @@ export function Home({ base }: { base: string }) {
       <Showcase base={base}/>
       <section className="frame division-section home-built" aria-labelledby="built-title">
         <p className="eyebrow"><span/>Projects and products</p>
-        <h2 id="built-title">What we’ve built, and what’s next</h2>
-        <div>{built.map(item=><Link key={item.id} href={href(base,item.path)}>
-          <ProjectMark base={base} id={item.id}/>
-          <span className="eyebrow">{item.domain} · {item.status}</span>
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-        </Link>)}</div>
+        <h2 id="built-title">What we research, and what we bring to market</h2>
+        {work.map(({icon,name,path,cta,text,stages})=><section key={icon} className="work-group" aria-labelledby={'work-'+icon}>
+          <div className="work-intro">
+            <MotionMark name={icon}/>
+            <h3 id={'work-'+icon}>{name}</h3>
+            <p>{text}</p>
+            <Link className="text-link" href={href(base,path)}>{cta} <ArrowRight aria-hidden size={15}/></Link>
+            {icon==='research' && <div className="work-sponsor">
+              <p>Want to support the work? Sponsors and contributors are welcome.</p>
+              <a className="button" href={sponsorUrl} {...externalLink}><Heart aria-hidden size={16}/>Sponsor on GitHub</a>
+            </div>}
+          </div>
+          <div className="work-stages">{stages.map(({label,items})=><div key={label} className="work-stage" data-count={items.length}>
+            <p className="work-label">{label}</p>
+            <div>{items.map(item=><Link key={item.id} className="work-item" href={href(base,item.path)}>
+              <ProjectMark base={base} id={item.id}/>
+              <span className="eyebrow">{item.domain}</span>
+              <h4>{item.title}</h4>
+              <p>{item.summary}</p>
+            </Link>)}</div>
+          </div>)}</div>
+        </section>)}
       </section>
       <section className="feature-ink">
         <div className="frame division-section division-split">

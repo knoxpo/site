@@ -79,6 +79,19 @@ export function DesktopNav({base,local,currentLink}:DesktopNavProps) {
     menu.scrollTop=0;
     return ()=>observer.disconnect();
   },[current]);
+  // One underline for the whole bar, so it slides when the current link changes.
+  useLayoutEffect(()=>{
+    const bar=nav.current!;
+    const place=()=>{
+      const item=[...bar.children].find(child=>child.matches('.local-link[aria-current],.nav-group:has(.nav-label [aria-current])')) as HTMLElement|undefined;
+      if (item) bar.style.setProperty('--line-x',item.offsetLeft+item.offsetWidth/2-10+'px');
+      bar.dataset.line=item?'on':'off';
+    };
+    place();
+    const observer=new ResizeObserver(place);
+    observer.observe(bar);
+    return ()=>observer.disconnect();
+  },[currentLink]);
   function track(item:HTMLElement) {
     const bar=nav.current!;
     // Current links already have an underline. Keep the hover fill off them.

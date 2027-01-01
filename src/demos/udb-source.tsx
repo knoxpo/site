@@ -92,8 +92,8 @@ export function UdbSource() {
   const file = useDeltaValue(fileSignal);
   return <figure className="term">
     <figcaption className="term-bar">
-      {(Object.keys(files) as File[]).map(name =>
-        <button key={name} type="button" aria-pressed={name === file} onClick={() => fileSignal.set(name)}>{name}</button>)}
+      <div className="term-tabs">{(Object.keys(files) as File[]).map(name =>
+        <button key={name} type="button" aria-pressed={name === file} onClick={() => fileSignal.set(name)}>{name}</button>)}</div>
       <span>Store example</span>
     </figcaption>
     <ol className="term-screen term-code" tabIndex={0} aria-label={file}>
