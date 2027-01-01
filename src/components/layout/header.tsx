@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { localMenus, useCurrentLink } from '@/components/layout/active-nav';
 import { DesktopNav } from '@/components/layout/navigation';
 import { Search } from '@/components/layout/search';
+import { SiteTools } from '@/components/layout/site-tools';
 import { Wordmark } from '@/components/layout/wordmark';
 import { Arrow, Link } from '@/components/link';
 import { MotionMark } from '@/components/motion-mark';
@@ -87,7 +88,8 @@ export function Header({ base, page, fresh }: { base: string; page?: Page; fresh
       <Link className="header-contact" href={href(base,contact)} aria-current={currentLink('/contact/')}>Contact <Arrow /></Link>
       <details className="mobile-nav" onToggle={event => isOpen.set(event.currentTarget.open)}>
         <summary aria-label={open?'Close menu':'Open menu'}><span /></summary>
-        <nav aria-label="Mobile main" onClick={e=>{if ((e.target as Element).closest("a")) e.currentTarget.closest("details")!.open=false;}}>
+        <div className="menu-panel" onClick={e=>{if ((e.target as Element).closest("a")) e.currentTarget.closest("details")!.open=false;}}>
+        <nav aria-label="Mobile main">
           {division ? <div className="local-menu">
             {local.map(([name,url])=><Link key={name} href={href(base,url)} aria-current={currentLink(url)}>{name}<Arrow/></Link>)}
           </div> : <>
@@ -99,6 +101,8 @@ export function Header({ base, page, fresh }: { base: string; page?: Page; fresh
             <div className="menu-more">{[...company,...library].map(link)}</div>
           </>}
         </nav>
+        <div className="menu-tools"><SiteTools base={base}/></div>
+        </div>
       </details>
     </div>
   </header>;

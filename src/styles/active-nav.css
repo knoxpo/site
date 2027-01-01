@@ -8,6 +8,19 @@
   background:var(--color-signal);pointer-events:none;
 }
 .header .nav-label:has(a[aria-current]) svg {color:currentColor}
+/* Once the page is running, one shared line slides between links instead. */
+.header .desktop-nav[data-line]>*::after,.header .desktop-nav[data-line] .nav-label::after {content:none!important}
+.header .desktop-nav[data-line]::after {
+  content:'';position:absolute;left:0;top:calc(50% + 18px);width:20px;height:2px;border-radius:2px;
+  background:var(--color-signal);pointer-events:none;transform:translateX(var(--line-x,0px));
+}
+.header .desktop-nav[data-line=off]::after {opacity:0}
+@media(prefers-reduced-motion:no-preference) {
+  .header .desktop-nav[data-line]::after {transition:transform .32s cubic-bezier(.2,.76,.28,1),opacity .16s}
+  /* Arrive after the links do. */
+  .header[data-fresh] .desktop-nav[data-line=on]::after {animation:line-in .25s .7s backwards}
+  @keyframes line-in {from {opacity:0}}
+}
 /* Scrolling can change the active link while the pointer stays in place. */
 .desktop-nav:has(> .local-link[aria-current]:is(:hover,:focus-visible))::before {opacity:0}
 .header .flyout a[aria-current] {

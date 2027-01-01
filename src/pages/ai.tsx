@@ -1,9 +1,10 @@
-import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { useDeltaSignal, useDeltaValue } from '@joinbud/delta-react';
+import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, X } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { aiArt } from '@/art/ai-art';
-import { CatalogIllustration } from '@/art/catalog-illustration';
+import { AiArt, SystemArt } from '@/art/ai-art';
 import { AiCards } from '@/components/ai-cards';
 import { Link } from '@/components/link';
+import { departments, fit, layers, questions, shift, stages } from '@/data/ai-overview';
 import { aiOverview, type AiService as Service } from '@/data/ai-services';
 import { href } from '@/data/routes';
 import { AiRun } from '@/demos/ai-run';
@@ -11,7 +12,7 @@ import { AiRun } from '@/demos/ai-run';
 type Props = {base:string};
 
 function Hero({base,id,title,lead,parent,children}:Props & {
-  id:keyof typeof aiArt; title:string; lead:string; parent:{path:string;title:string}; children:ReactNode;
+  id:(typeof aiOverview | Service)['id']; title:string; lead:string; parent:{path:string;title:string}; children:ReactNode;
 }) {
   return <section className="frame division-hero ai-hero">
     <div>
@@ -20,7 +21,7 @@ function Hero({base,id,title,lead,parent,children}:Props & {
       <p>{lead}</p>
       <div className="actions">{children}</div>
     </div>
-    <div className="solution-drawing"><CatalogIllustration scene={aiArt[id]}/></div>
+    <AiArt id={id}/>
   </section>;
 }
 
@@ -54,50 +55,114 @@ function Steps({heading}:{heading:string}) {
   </section>;
 }
 
+function System() {
+  const selectedSignal = useDeltaSignal(3);
+  const selected = useDeltaValue(selectedSignal);
+  return <section className="feature-ink ai-system" id="system" aria-labelledby="system-heading">
+    <div className="frame division-section">
+      <div>
+        <h2 id="system-heading">What an agentic system is made of</h2>
+        <p className="ai-lede">A chatbot answers a question. An agentic system finishes a task, and it needs more than a model to do that safely. Open each layer to follow one case: a supplier’s invoice shows a higher price than the order.</p>
+        <div className="ai-layers">
+          {layers.map(([name,text,example],i)=>({name,text,example,i})).reverse().map(({name,text,example,i})=>
+            <details key={name} name="ai-layer" open={i===3} onToggle={event=>{if(event.currentTarget.open)selectedSignal.set(i)}}>
+              <summary>{name}<ChevronDown aria-hidden size={18}/></summary>
+              <p>{text}</p>
+              <p className="inline-example">{example}</p>
+            </details>)}
+        </div>
+      </div>
+      <SystemArt selected={selected}/>
+    </div>
+  </section>;
+}
+
 export function AiOverview({base}:Props) {
   return <>
     <Hero base={base} id={aiOverview.id} title={aiOverview.title} parent={{path:'/engineering/',title:'Knoxpo Engineering'}}
-      lead="Software no longer has to be written line by line. We help your business put AI agents to work on real tasks, so a small team can deliver what used to need a large one.">
+      lead="We design, build and test AI agents that carry out real work in your business, from software delivery to purchasing and quality. A small team can now deliver what used to need a large one, and your people still make the decisions.">
       <Link className="button" href={href(base,'/contact/#engineering')}>Discuss a workflow<ArrowRight size={16} aria-hidden/></Link>
-      <Link className="text-link" href="#services">AI services<ArrowDown size={16} aria-hidden/></Link>
+      <Link className="text-link" href="#system">See how it works<ArrowDown size={16} aria-hidden/></Link>
     </Hero>
-    <section className="feature-ink">
-      <div className="frame division-section division-split">
+    <section className="frame division-section" id="shift">
+      <div className="ai-intro">
+        <h2>The work has moved from writing to directing</h2>
         <div>
-          <p className="eyebrow"><span/>What has changed</p>
-          <h2>Engineering moved up a level</h2>
-        </div>
-        <div className="ai-shift">
-          <p>Coding agents can now write a feature, test it and fix what breaks. The engineering is still there. It has moved to choosing the right problem, giving agents what they need to know and judging the result.</p>
-          <p>The same shift is open to the rest of a business. Invoices, support questions and weekly reports all follow steps an agent can learn, with your team handling the decisions.</p>
+          <p>Software used to be limited by how many people could write it. Coding agents have changed that. They can read a codebase, write a feature, test it and correct their own mistakes.</p>
+          <p>The engineering hasn’t gone away. It now lies in choosing the right problem, setting the limits and judging the result. Here is how each stage changes.</p>
         </div>
       </div>
+      <table className="ai-table">
+        <thead><tr><th scope="col">Stage</th><th scope="col">Before</th><th scope="col">With agents</th><th scope="col">People decide</th></tr></thead>
+        <tbody>{shift.map(([stage,before,after,people])=><tr key={stage}>
+          <th scope="row">{stage}</th><td data-label="Before">{before}</td><td data-label="With agents">{after}</td><td data-label="People decide">{people}</td>
+        </tr>)}</tbody>
+      </table>
     </section>
+    <System/>
     <section className="frame division-section" id="services" aria-labelledby="ai-services-heading">
-      <p className="eyebrow"><span/>How we can help</p>
-      <h2 id="ai-services-heading">AI services</h2>
+      <div className="ai-intro">
+        <h2 id="ai-services-heading">AI services</h2>
+        <p>Most projects start with one of these and grow into the others. An automated workflow often needs document search, and both need evaluation.</p>
+      </div>
       <AiCards base={base}/>
     </section>
-    <section className="frame division-section division-split" id="control">
-      <div>
-        <p className="eyebrow"><span/>People in control</p>
+    <section className="ai-departments" id="departments">
+      <div className="frame division-section">
+        <div className="ai-intro">
+          <h2>Where agents can help a business like yours</h2>
+          <p>The best first task is rarely the most impressive one. It is the routine work that holds up skilled people every day.</p>
+        </div>
+        <dl>{departments.map(([name,work,decision])=><div key={name}>
+          <dt>{name}</dt><dd>{work}</dd><dd className="ai-decision"><span>Your team decides</span>{decision}</dd>
+        </div>)}</dl>
+      </div>
+    </section>
+    <section className="frame division-section" id="fit">
+      <div className="ai-intro">
+        <h2>Is your task a good fit?</h2>
+        <p>Not every process needs an agent. We would rather tell you that before the build than after it.</p>
+      </div>
+      <div className="ai-fit">
+        <div><h3>A strong candidate</h3><ul>{fit.good.map(text=><li key={text}><Check size={18} aria-hidden/>{text}</li>)}</ul></div>
+        <div><h3>Better solved another way</h3><ul>{fit.poor.map(text=><li key={text}><X size={18} aria-hidden/>{text}</li>)}</ul></div>
+      </div>
+    </section>
+    <section className="frame division-section" id="control">
+      <div className="ai-intro">
         <h2>Who checks the agent’s work?</h2>
         <p>Your team does, at the points that matter. We agree on these four things before an agent touches a live system.</p>
       </div>
+      <dl className="ai-control">{control.map(([name,text])=><div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+    <section className="feature-ink" id="process">
+      <div className="frame division-section">
+        <div className="ai-intro">
+          <h2>From one task to everyday use</h2>
+          <p>You can stop after any stage and keep what it produced.</p>
+        </div>
+        <ol className="ai-stages">{stages.map(([name,text,result],i)=><li key={name}>
+          <span aria-hidden>{i+1}</span><div><h3>{name}</h3><p>{text}</p></div><p><b>You receive</b>{result}</p>
+        </li>)}</ol>
+      </div>
+    </section>
+    <section className="frame division-section division-split ai-questions" id="questions">
+      <div>
+        <h2>Questions worth asking first</h2>
+        <p>If yours isn’t here, bring it to the first conversation.</p>
+      </div>
       <div className="engagements">
-        {control.map(([title,description],i)=><details key={title} open={i===0}>
-          <summary>{title}<ChevronDown aria-hidden size={18}/></summary>
-          <p>{description}</p>
+        {questions.map(([title,text],i)=><details key={title} open={i===0}>
+          <summary>{title}<ChevronDown aria-hidden size={18}/></summary><p>{text}</p>
         </details>)}
       </div>
     </section>
-    <Steps heading="Start with one workflow"/>
     <Invitation base={base} heading="Which task would you hand over first?" detail="Describe how it works today and where it slows down." label="Talk to engineering" path="/contact/#engineering"/>
   </>;
 }
 
 export function AiServicePage({base,service}:Props & {service:Service}) {
-  const {id,title,lead,run,builds,deliverables}=service;
+  const {id,title,lead,run,uses,builds,deliverables}=service;
   const contact='/contact/?service='+id+'#engineering';
   return <>
     <Hero base={base} id={id} title={title} lead={lead} parent={aiOverview}>
@@ -114,6 +179,10 @@ export function AiServicePage({base,service}:Props & {service:Service}) {
         </div>
         <AiRun run={run}/>
       </div>
+    </section>
+    <section className="frame division-section">
+      <h2>Where it helps</h2>
+      <dl className="ai-control ai-uses">{uses.map(([name,text])=><div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
     </section>
     <section className="frame division-section ai-builds">
       <div>

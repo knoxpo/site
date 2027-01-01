@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ClipboardList, GitBranch, PackageOpen, ShoppingBag } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ClipboardList, GitBranch, Heart, PackageOpen, ShoppingBag } from 'lucide-react';
 import { EngineeringCatalog } from '@/pages/engineering';
 import { UpcomingProducts } from '@/components/upcoming';
 import { DivisionArt } from '@/art/division-art';
@@ -9,7 +9,7 @@ import { UdbSource } from '@/demos/udb-source';
 import { auris, bidancer, joinbud, unified } from '@/data/projects';
 import { ProjectMark } from '@/components/brand';
 import { externalLink, href, linkProps } from '@/data/routes';
-import { publications, taglines } from '@/data/content';
+import { publications, sponsorUrl, taglines } from '@/data/content';
 import { Link } from '@/components/link';
 
 const heroes = {
@@ -58,11 +58,14 @@ function Hero({base,kind}:Props & {kind:keyof typeof heroes}) {
   </section>;
 }
 
-function Invitation({base,heading,detail,label,path}:Props & {heading:string;detail:string;label:string;path:string}) {
+function Invitation({base,heading,detail,label,path,sponsor}:Props & {heading:string;detail:string;label:string;path:string;sponsor?:boolean}) {
   return <section className="contact-band division-invite">
     <div className="frame">
       <div><h2>{heading}</h2><p>{detail}</p></div>
-      <Link className="button" href={href(base,path)}>{label}<ArrowRight aria-hidden size={16}/></Link>
+      <div className="actions">
+        <Link className="button" href={href(base,path)}>{label}<ArrowRight aria-hidden size={16}/></Link>
+        {sponsor && <a className="button" href={sponsorUrl} {...externalLink}><Heart aria-hidden size={16}/>Sponsor on GitHub</a>}
+      </div>
     </div>
   </section>;
 }
@@ -128,7 +131,7 @@ function Lab({base}:Props) {
               <a className="text-link" href={project.url} {...externalLink}>Project site<ArrowUpRight size={15} aria-hidden/></a>
             </div>
           </div>
-          <div className="lab-stage project-example feature-ink"><Demo base={base}/></div>
+          <div className="lab-stage"><Demo base={base}/></div>
         </div>
       </article>)}
     </section>
@@ -180,7 +183,7 @@ export function Research({base}:Props) {
         </details>)}
       </div>
     </section>
-    <Invitation base={base} heading="Can you reproduce a result?" detail="Share the board, build or dataset you tested and what you observed." label="Contact research" path="/contact/#research"/>
+    <Invitation base={base} heading="Take part in the research" detail="Repeat a test and tell us what you observed, contribute code, or sponsor the open-source work." label="Contact research" path="/contact/#research" sponsor/>
   </>;
 }
 

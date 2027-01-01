@@ -4,7 +4,7 @@ import { pages } from '../src/data/routes';
 import { suite, upcoming, projectPages } from '../src/data/projects';
 import { industries, industryExamples, services, solutions, technologies } from '../src/data/engineering-catalog';
 import { aiOverview, aiPages, aiServices } from '../src/data/ai-services';
-import { aiArt } from '../src/art/ai-art';
+import { arms, reach, sequences } from '../src/art/art-motion';
 import { catalogAnimation } from '../src/art/catalog-animation';
 import { industryArt } from '../src/art/industry-art';
 import { serviceArt } from '../src/art/service-art';
@@ -194,16 +194,25 @@ test('each Engineering entry has an example and a distinct animated illustration
     ...industries.map(name => ({ example: industryExamples[name], scene: industryArt[name] })),
   ];
   const animations = new Set<string>();
-  const scenes = [...entries.map(item => item.scene), ...Object.values(aiArt)];
-  for (const { example } of entries) expect(engineering).toContain(example);
-  for (const scene of scenes) {
+  for (const { example, scene } of entries) {
+    expect(engineering).toContain(example);
     const data = JSON.stringify(catalogAnimation(scene));
     expect(data).toContain('"a":1');
     // JSON serializes nonfinite coordinates as null.
     expect(data).not.toContain('null');
     animations.add(data);
   }
-  expect(animations.size).toBe(scenes.length);
+  expect(animations.size).toBe(entries.length);
+});
+
+test('hero drawings contain every part their sequences move, and arms return to rest', () => {
+  const heroes = [...aiPages, ...(['engineering', 'research', 'ventures'] as const).map(id => ({ id, path: `/${id}/` }))];
+  for (const { id, path } of heroes) {
+    const parts = new Set([...html(path).split('division-hero')[1].split('</section>')[0].matchAll(/data-part="([^"]+)"/g)].flatMap(match => match[1].split(' ')));
+    expect(sequences[id].length).toBeGreaterThanOrEqual(3);
+    for (const { part } of sequences[id].flat()) expect(parts).toContain(part);
+  }
+  for (const joints of Object.values(arms)) for (const angle of reach(joints, 0, 0)) expect(angle).toBeCloseTo(0);
 });
 
 test('AI services have a sample run, a contact brief and a place under Engineering', () => {
@@ -211,6 +220,7 @@ test('AI services have a sample run, a contact brief and a place under Engineeri
   for (const page of aiPages) {
     expect(html('/engineering/')).toContain('href="' + base + page.path.slice(1) + '"');
     expect(html(aiOverview.path)).toContain('href="' + base + page.path.slice(1) + '"');
+    expect(html(page.path).split('ai-hero')[1].split('</section>')[0]).toContain('data-art="' + page.id + '"');
     const data = JSON.parse(html(page.path).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
     expect(data.mainEntity['@type']).toBe('Service');
     expect(data.breadcrumb.itemListElement.map((item: { item: string }) => item.item)).toEqual(
@@ -347,7 +357,13 @@ test('llms.txt lists every page once and the footer links to each social profile
   }
   const home = html('/');
   const footer = home.match(/<footer\b.*?<\/footer>/s)![0];
-  for (const [, url] of socials) expect(footer).toContain('href="' + url + '"');
+  const menu = home.match(/class="menu-tools".*?<\/details>/s)![0];
+  for (const block of [footer, menu]) {
+    for (const [, url] of socials) expect(block).toContain('href="' + url + '"');
+    expect(block).toContain('href="mailto:');
+    expect(block).toContain('class="theme-switch"');
+  }
+  for (const path of ['/', '/research/']) expect(html(path), path).toContain('href="https://github.com/sponsors/knoxpo"');
   expect(footer).toContain(encodeURIComponent(origin + base + 'llms.txt'));
   const data = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
   expect(data.sameAs).toEqual(socials.map(([, url]) => url));

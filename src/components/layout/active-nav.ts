@@ -11,7 +11,6 @@ export const localMenus = {
   engineering: [
     ['AI',aiOverview.path],['Solutions','/engineering/#solutions'],['Services','/engineering/#services'],
     ['Technologies','/engineering/#technologies'],['Industries','/engineering/#industries'],
-    ['Project planner','/engineering/#capabilities'],
   ],
   ventures: [bidancer,{title:'Business Suite',path:suite.path},...upcoming].map(product=>[product.title.replace(/^Knoxpo /,''),product.path] as const),
 } as const;
@@ -58,7 +57,7 @@ export function useCurrentLink(page?: Page) {
     // fragment jump. Leave history restoration and reload positions alone.
     const targetElement = () => location.hash ? document.getElementById(location.hash.slice(1)) : null;
     const initial = targetElement();
-    if (initial && window.scrollY === 0 && [...ranges.keys()].some(element => element.contains(initial))) {
+    if (initial && window.scrollY === 0) {
       const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
       if (navigation?.type === 'navigate') initial.scrollIntoView({ behavior: 'instant' });
     }

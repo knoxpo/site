@@ -260,8 +260,9 @@ summary::-webkit-details-marker { display:none; }
 .footer-brand .footer-tools p {margin:0;font-size:13px;line-height:1.4;max-width:none;color:var(--color-ink);font-weight:550}
 .footer-tools .icon-row {margin-bottom:6px}
 .icon-row {display:flex;gap:8px}
-.directory .icon-row a {display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:#ffffff80}
-.directory .icon-row a:is(:hover,:focus-visible) {border-color:var(--color-signal);color:var(--color-link)}
+/* Scoped twice so the general footer link sizes cannot stretch the circles. */
+:is(.directory,.menu-tools) .icon-row a {display:grid;place-items:center;flex:none;width:36px;height:36px;min-height:0;border-radius:50%;border:1px solid var(--edge);background:#ffffff80}
+:is(.directory,.menu-tools) .icon-row a:is(:hover,:focus-visible) {border-color:var(--color-signal);color:var(--color-link)}
 .footer-main .wordmark img {width:132px}
 .directory a {display:inline-flex;align-items:center;gap:6px;min-height:34px;width:fit-content;transition:color .18s}
 .footer-main nav a {display:flex}
@@ -592,6 +593,7 @@ html {scroll-padding-top:64px}
 @media(max-width:760px){
   .planner {grid-template-columns:1fr;gap:16px}
   .directory a {min-height:40px}
+  .footer-bottom a[href="#main"] {width:40px;height:40px}
 }
 
 /* Base UI can mount two panels during a transition. Reserve the tallest panel's
@@ -645,7 +647,7 @@ html {scroll-padding-top:64px}
   .mobile-nav[open] summary span::before {transform:translateY(3.3px) rotate(45deg)}
   .mobile-nav[open] summary span::after {transform:translateY(-3.3px) rotate(-45deg)}
   .header:has(.mobile-nav[open])::before {content:"";position:absolute;top:100%;left:0;width:100%;height:calc(100dvh - 61px);background:#0d0e1242;z-index:-1}
-  .mobile-nav nav {
+  .menu-panel {
     position:absolute;inset:100% 0 auto;max-height:calc(100dvh - 62px);overflow-y:auto;
     overscroll-behavior:contain;padding:8px var(--gutter) max(18px,env(safe-area-inset-bottom));
     background:var(--color-paper);border-top:1px solid #18181b17;
@@ -660,9 +662,15 @@ html {scroll-padding-top:64px}
   .menu-divisions .motion-mark {width:32px;height:32px;padding:3px;border-radius:9px;background:#fff0e4}
   .menu-divisions a>svg {margin-left:auto;color:#99512e;margin-right:4px}
   .menu-more {display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:8px;padding-top:12px;border-top:1px solid #18181b17}
+  .menu-tools {--edge:#22252d26;margin-top:14px;padding-top:10px;border-top:1px solid #18181b17;font-size:14px;color:var(--color-graphite)}
+  .menu-tools>a {display:inline-flex;align-items:center;gap:9px;min-height:44px}
+  .menu-tools>a:is(:hover,:focus-visible) {color:var(--color-link)}
+  .menu-tools .footer-tools {margin-top:6px}
+  .menu-tools .footer-tools p {font-size:13px;color:var(--color-ink);font-weight:550}
+  :is(.directory,.menu-tools) .icon-row a {width:40px;height:40px}
   @media(prefers-reduced-motion:no-preference){
     .mobile-nav summary span::before,.mobile-nav summary span::after {transition:transform .18s ease}
-    .mobile-nav[open] nav {animation:unfold .18s ease-out}
+    .mobile-nav[open] .menu-panel {animation:unfold .18s ease-out}
     @keyframes unfold {from{opacity:0;transform:translateY(-6px)}}
   }
 }

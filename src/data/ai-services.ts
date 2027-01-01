@@ -31,6 +31,11 @@ export const aiServices = [
           details: [['Requested', 'Rename one function'], ['Decision', 'Approved'], ['Release', 'Started by the engineer']] },
       ],
     },
+    uses: [
+      ['Legacy updates', 'Move an old production-planning screen to the web, one tested piece at a time.'],
+      ['Internal tools', 'Build the small approval or lookup app that never reaches the top of the IT list.'],
+      ['Steady maintenance', 'Keep libraries current and clear small bugs while engineers work on the next release.'],
+    ],
     builds: [
       ['Coding agent setup', 'Connect agents to your repository, tests and issue tracker, with written guidance on how your codebase works.'],
       ['Agents for your product', 'Build agents that use your own APIs to complete a task for a customer or a colleague.'],
@@ -61,6 +66,11 @@ export const aiServices = [
           details: [['Source', 'None found'], ['Sent to', 'HR team'], ['Afterwards', 'HR adds the answer']] },
       ],
     },
+    uses: [
+      ['Service and maintenance', 'A technician asks for the torque setting on a pump and gets the page from its manual.'],
+      ['Quality and compliance', 'An auditor asks which procedure covers a batch and sees the version in force.'],
+      ['Sales support', 'A salesperson checks whether a product meets a customer’s specification before quoting.'],
+    ],
     builds: [
       ['Document search', 'Prepare PDFs, wikis, tickets and database records so the right passage can be found by meaning or exact term.'],
       ['Assistants with sources', 'Answer staff or customer questions with a link to the passage behind each answer.'],
@@ -91,6 +101,11 @@ export const aiServices = [
           details: [['Options', 'Approve, query or reject'], ['Chosen', 'Query the price'], ['Recorded', 'Who decided, and when']] },
       ],
     },
+    uses: [
+      ['Accounts payable', 'Match each supplier invoice with its order and delivery note, then pass differences to accounts.'],
+      ['Quotations', 'Turn an emailed enquiry into a draft quote using your price list and stock.'],
+      ['Delivery exceptions', 'Spot a late shipment, gather the order details and draft an update for the customer.'],
+    ],
     builds: [
       ['Process mapping', 'Sit with the people who do the work, then mark which steps are routine and which need judgement.'],
       ['Document handling', 'Read invoices, forms and emails, and check what was read against your records.'],
@@ -121,6 +136,11 @@ export const aiServices = [
           details: [['Totals', 'Match finance'], ['Cause', 'Added by the manager'], ['Saved as', 'Monthly store report']] },
       ],
     },
+    uses: [
+      ['Production', 'A plant manager asks which line lost the most hours last week and sees the downtime records.'],
+      ['Purchasing', 'A buyer compares what each supplier promised with when the goods arrived.'],
+      ['Finance', 'A controller asks which customers now pay later than they did last quarter.'],
+    ],
     builds: [
       ['Shared definitions', 'Agree what “sales” or “active customer” means once, so every answer uses the same rule.'],
       ['Questions in plain language', 'Turn a question into a query people can inspect, with read-only access to the data.'],
@@ -151,6 +171,11 @@ export const aiServices = [
           details: [['Missing', 'The 30-day refund rule'], ['Next step', 'Fix and retest'], ['Kept', 'Both results']] },
       ],
     },
+    uses: [
+      ['Before launch', 'Check an assistant against questions your team has already answered, including the awkward ones.'],
+      ['When a model changes', 'Run the same cases on a new model before switching, so you can see what improves and what breaks.'],
+      ['Supplier comparison', 'Score two AI products on your own documents instead of relying on their demos.'],
+    ],
     builds: [
       ['Test sets', 'Collect everyday, difficult and risky examples from real work, and agree what a good result looks like.'],
       ['Scoring', 'Use exact checks where possible, AI graders where useful and people to confirm that the graders agree with them.'],
