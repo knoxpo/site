@@ -11,10 +11,21 @@ function escapeHtml(value: string) {
   }[char] ?? char));
 }
 
+function jsonLd(data: object) {
+  return '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', ...data })
+    .replace(/</g, '\\u003c') + '</script>';
+}
+
+function breadcrumbs(trail: string[][]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+  };
+}
+
 function projectMetadata(project: Project | Upcoming, root: string, image: string) {
   const url = href(root, project.path);
-  const data = {
-    '@context': 'https://schema.org',
+  return jsonLd({
     '@type': 'WebPage',
     url, name: project.title, description: project.description, image,
     mainEntity: 'url' in project ? {
@@ -23,16 +34,27 @@ function projectMetadata(project: Project | Upcoming, root: string, image: strin
         : { '@type': 'WebSite' }),
       name: project.title, url: project.url,
     } : undefined,
-    breadcrumb: {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        ['Knoxpo', root],
-        ['Knoxpo ' + project.label, href(root, '/' + project.division + '/')],
-        [project.title, url],
-      ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
-    },
-  };
-  return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
+    breadcrumb: breadcrumbs([
+      ['Knoxpo', root],
+      ['Knoxpo ' + project.label, href(root, '/' + project.division + '/')],
+      [project.title, url],
+    ]),
+  });
+}
+
+// The home page names the company and its divisions; every other page says where it sits.
+function siteMetadata(page: Page, root: string) {
+  if (page.id !== 'home') return jsonLd(breadcrumbs([['Knoxpo', root], [page.title, href(root, page.path)]]));
+  return [
+    jsonLd({
+      '@type': 'Organization', '@id': root + '#organization', name: 'Knoxpo',
+      legalName: 'Knoxpo Solutions Pvt. Ltd.', url: root, logo: root + 'knoxpo.png',
+      email: contacts[0].email, description: page.description, sameAs: socials.map(([, url]) => url),
+      department: sections.filter((item) => ['research', 'engineering', 'ventures'].includes(item.id))
+        .map((item) => ({ '@type': 'Organization', name: item.title, url: href(root, item.path) })),
+    }),
+    jsonLd({ '@type': 'WebSite', name: 'Knoxpo', url: root, publisher: { '@id': root + '#organization' } }),
+  ].join('\n  ');
 }
 
 function metadata(page: Page | undefined, base: string, origin: string) {
@@ -48,6 +70,7 @@ function metadata(page: Page | undefined, base: string, origin: string) {
     '<title>' + title + '</title>',
     '<meta name="description" content="' + description + '">',
     '<link rel="canonical" href="' + canonical + '">',
+    '<meta name="robots" content="index, follow, max-image-preview:large">',
     '<meta property="og:site_name" content="Knoxpo">',
     '<meta property="og:type" content="' + (page.id === 'embedded-validation' || page.id === 'one-knoxpo' ? 'article' : 'website') + '">',
     '<meta property="og:title" content="' + title + '">',
@@ -57,11 +80,7 @@ function metadata(page: Page | undefined, base: string, origin: string) {
     '<meta property="og:image:alt" content="' + escapeHtml(alt) + '">',
     '<meta name="twitter:card" content="summary_large_image">',
     ...(project ? [projectMetadata(project, origin + base, image)] : []),
-    ...(page.id === 'home' ? ['<script type="application/ld+json">' + JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'Organization', name: 'Knoxpo',
-      legalName: 'Knoxpo Solutions Pvt. Ltd.', url: origin + base, logo: origin + base + 'knoxpo.png',
-      email: contacts[0].email, description: page.description, sameAs: socials.map(([, url]) => url),
-    }) + '</script>'] : []),
+    ...(project ? [] : [siteMetadata(page, origin + base)]),
   ].join('\n  ');
 }
 

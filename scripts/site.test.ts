@@ -330,3 +330,18 @@ test('llms.txt lists every page once and the footer links to each social profile
   const data = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
   expect(data.sameAs).toEqual(socials.map(([, url]) => url));
 });
+
+test('every page is indexable with its own title, description and structured data', () => {
+  const seen = new Set<string>();
+  for (const { path } of pages) {
+    const source = html(path);
+    const title = source.match(/<title>(.*?)<\/title>/)![1];
+    const description = source.match(/<meta name="description" content="(.*?)">/)![1];
+    expect(seen.has(title) || seen.has(description)).toBe(false);
+    seen.add(title).add(description);
+    expect(source).toContain('content="index, follow, max-image-preview:large"');
+    expect(() => JSON.parse(source.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1])).not.toThrow();
+  }
+  expect(html('/')).toContain('<title>Knoxpo | Software research, engineering and ventures</title>');
+  expect(files.get('404.html')).toContain('noindex');
+});
